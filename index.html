@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHONGPOY RENTAL — Digital Camera Booking (25 Models)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Kanit:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           Y2K PASTEL PINK & PEARL RETRO BROWSER THEME STYLES
+           ========================================================================== */
+        :root {
+            --pearl-border: #fffdfd;
+            --accent-pink: #ec4899;
+            --accent-rose: #f43f5e;
+            --ink-soft: #3b2f38;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            color: var(--ink-soft);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0) 32%),
+                radial-gradient(circle at 88% 18%, rgba(244, 182, 212, 0.48) 0%, rgba(244, 182, 212, 0) 38%),
+                radial-gradient(circle at 75% 82%, rgba(221, 214, 254, 0.48) 0%, rgba(221, 214, 254, 0) 40%),
+                linear-gradient(155deg, #fff7fa 0%, #fce7f3 48%, #f5e8ff 100%);
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(circle at 18% 42%, rgba(255, 255, 255, 0.88) 2px, transparent 3px),
+                radial-gradient(circle at 82% 36%, rgba(255, 255, 255, 0.92) 2.5px, transparent 4px),
+                radial-gradient(circle at 34% 78%, rgba(255, 255, 255, 0.82) 2px, transparent 3px),
+                radial-gradient(circle at 68% 64%, rgba(255, 255, 255, 0.86) 1.5px, transparent 2.5px);
+        }
+
+        .app-layer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .y2k-script-title {
+            font-family: 'Alex Brush', 'Pacifico', cursive;
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.96);
+            text-shadow:
+                0 0 14px rgba(244, 114, 182, 0.35),
+                0 4px 12px rgba(219, 39, 119, 0.14);
+            letter-spacing: 0.02em;
+            line-height: 1.05;
+        }
+
+        .y2k-outline-label {
+            color: #ffffff;
+            -webkit-text-stroke: 1px rgba(236, 72, 153, 0.55);
+            text-shadow:
+                0 2px 10px rgba(255, 255, 255, 0.95),
+                0 3px 8px rgba(236, 72, 153, 0.18);
+        }
+
+        .y2k-window {
+            background: rgba(255, 255, 255, 0.93);
+            backdrop-filter: blur(12px);
+            border-radius: 22px;
+            border: 2.5px solid #ffffff;
+            box-shadow:
+                0 12px 30px -8px rgba(236, 72, 153, 0.18),
+                0 2px 6px rgba(0, 0, 0, 0.04),
+                inset 0 0 0 1px rgba(249, 168, 212, 0.45);
+        }
+
+        .y2k-window-header {
+            background: linear-gradient(90deg, #fff1f7 0%, #fce7f3 50%, #f3e8ff 100%);
+            border-bottom: 1.5px solid rgba(244, 114, 182, 0.25);
+        }
+
+        .y2k-scroll::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .y2k-scroll::-webkit-scrollbar-track {
+            background: #fdf2f8;
+            border-radius: 999px;
+        }
+        .y2k-scroll::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #f9a8d4, #f472b6);
+            border-radius: 999px;
+            border: 2px solid #fdf2f8;
+        }
+
+        .pearl-ring {
+            box-shadow:
+                0 0 0 3px #ffffff,
+                0 0 0 5px rgba(244, 114, 182, 0.35),
+                0 8px 20px rgba(236, 72, 153, 0.18);
+        }
+
+        /* Sample review photo tone filters */
+        .tone-warm-glow { background: linear-gradient(145deg, #ffe8d6 0%, #f6c6a8 45%, #d99b78 100%); }
+        .tone-peach-soft { background: linear-gradient(150deg, #fff0e5 0%, #f8d0be 50%, #e4a895 100%); }
+        .tone-dreamy-pink { background: linear-gradient(145deg, #ffe4f1 0%, #f5bdd8 52%, #d494b8 100%); }
+        .tone-flash-y2k { background: radial-gradient(circle at 45% 32%, #fff8eb 0%, #e5b899 42%, #4a353b 100%); }
+        .tone-retro-ccd { background: linear-gradient(155deg, #eef6f7 0%, #d8e5e8 50%, #9fb3ba 100%); }
+        .tone-cool-mint { background: linear-gradient(145deg, #e8f8f5 0%, #c8ebe4 55%, #8ec5bc 100%); }
+        .tone-mocha-film { background: linear-gradient(150deg, #f5e6dc 0%, #d6b29b 50%, #8c624b 100%); }
+        .tone-fresh-day { background: linear-gradient(150deg, #fff9ec 0%, #fae0b8 50%, #c7d9b7 100%); }
+        .tone-rose-pink { background: linear-gradient(150deg, #fff0f6 0%, #f7c6da 50%, #db8ab0 100%); }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+
+        .float-cute {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300 max-w-[92vw] w-max">
+        <div class="y2k-window px-4 py-2.5 rounded-full flex items-center gap-2.5 text-sm font-medium text-pink-800 shadow-lg">
+            <span id="toast-icon">💖</span>
+            <span id="toast-text">บันทึกเรียบร้อยแล้ว</span>
+        </div>
+    </div>
+
+    <div class="app-layer max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+        <!-- ==================================================================
+             TOP BRAND HEADER
+             ================================================================== -->
+        <header class="text-center mb-6 sm:mb-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 border border-pink-200 text-[11px] sm:text-xs font-semibold tracking-wider text-pink-600 shadow-xs mb-2">
+                <span>✦</span>
+                <span>PHONGPOY RENTAL</span>
+                <span>✦</span>
+            </div>
+
+            <h1 class="y2k-script-title text-6xl sm:text-7xl md:text-8xl select-none">
+                Digital Camera
+            </h1>
+
+            <p class="mt-2 text-xs sm:text-sm text-pink-900/75 font-medium max-w-2xl mx-auto">
+                ระบบจองคิวกล้องดิจิตอลแบบเรียลไทม์ครบ 25 รุ่น • เช็กคิวว่าง คำนวณวัน-เวลาคืนกล้องอัตโนมัติ • โทนฟิล์ม Y2K สุดละมุน ✨
+            </p>
+
+            <!-- Navigation Tabs -->
+            <nav aria-label="เมนูหลัก" class="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                <button onclick="switchTab('catalog')" id="tab-catalog"
+                    class="nav-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-gradient-to-r from-pink-500 to-rose-400 text-white shadow-md shadow-pink-300/50">
+                    📷 รุ่นกล้อง & เรทราคา (25 รุ่น)
+                </button>
+                <button onclick="switchTab('booking')" id="tab-booking"
+                    class="nav-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/85 text-pink-800 border border-pink-200 hover:bg-pink-50">
+                    🗓️ จองคิว & เช็กคิวว่างเรียลไทม์
+                </button>
+                <button onclick="switchTab('history')" id="tab-history"
+                    class="nav-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/85 text-pink-800 border border-pink-200 hover:bg-pink-50 flex items-center gap-1.5">
+                    <span>📜 ประวัติการจอง</span>
+                    <span id="history-count-badge" class="px-2 py-0.5 text-[11px] rounded-full bg-pink-100 text-pink-700 font-bold">0</span>
+                </button>
+                <button onclick="openQuizModal()"
+                    class="px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-gradient-to-r from-purple-400 to-pink-400 text-white shadow-sm hover:opacity-95">
+                    🔮 ควิซค้นหากล้องที่ใช่
+                </button>
+            </nav>
+        </header>
+
+        <!-- ==================================================================
+             TAB 1: CAMERA CATALOG & RATE CARDS
+             ================================================================== -->
+        <section id="section-catalog" class="space-y-6">
+
+            <!-- Search & Filter Bar -->
+            <div class="y2k-window p-3.5 sm:p-4 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+                <div class="relative flex-1">
+                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-pink-400 text-sm">🔍</span>
+                    <input id="catalog-search" type="text" oninput="renderCatalog()"
+                        placeholder="ค้นหารุ่นกล้อง เช่น IXY 510, RICOH GR IIIX, FUJI XA2, COOLPIX, IXUS, IPHONE 5..."
+                        class="w-full pl-9 pr-4 py-2 rounded-full bg-pink-50/70 border border-pink-200 text-sm text-gray-700 placeholder-pink-400/80 focus:outline-none focus:border-pink-400 focus:bg-white transition">
+                </div>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+                    <button onclick="filterCatalog('all')" id="filter-all"
+                        class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs cursor-pointer bg-pink-500 text-white font-medium shadow-xs">
+                        ทั้งหมด (25)
+                    </button>
+                    <button onclick="filterCatalog('ixus-ixy')" id="filter-ixus-ixy"
+                        class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs cursor-pointer bg-white text-gray-600 border border-pink-200 hover:bg-pink-50">
+                        Canon IXY / IXUS (16)
+                    </button>
+                    <button onclick="filterCatalog('powershot')" id="filter-powershot"
+                        class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs cursor-pointer bg-white text-gray-600 border border-pink-200 hover:bg-pink-50">
+                        PowerShot (2)
+                    </button>
+                    <button onclick="filterCatalog('nikon-casio-iphone')" id="filter-nikon-casio-iphone"
+                        class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs cursor-pointer bg-white text-gray-600 border border-pink-200 hover:bg-pink-50">
+                        Nikon / Casio / iPhone (5)
+                    </button>
+                    <button onclick="filterCatalog('ricoh-fuji')" id="filter-ricoh-fuji"
+                        class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs cursor-pointer bg-white text-gray-600 border border-pink-200 hover:bg-pink-50">
+                        Ricoh / Fuji (2)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Camera Poster Cards Grid -->
+            <div id="camera-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 2: REAL-TIME BOOKING FORM & AVAILABILITY CALENDAR
+             ================================================================== -->
+        <section id="section-booking" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- Left Column: Booking Form (7 cols) -->
+                <div class="lg:col-span-7 y2k-window overflow-hidden">
+                    <div class="y2k-window-header px-4 py-2.5 flex items-center justify-between">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-pink-300 border border-pink-400/50"></span>
+                            <span class="w-3 h-3 rounded-full bg-rose-200 border border-rose-300/50"></span>
+                            <span class="w-3 h-3 rounded-full bg-purple-200 border border-purple-300/50"></span>
+                            <span class="ml-2 text-xs font-medium text-gray-500">booking_form.exe — จองคิวกล้องดิจิตอล</span>
+                        </div>
+                        <span class="text-[11px] text-pink-500 font-semibold">✨ Real-time Queue</span>
+                    </div>
+
+                    <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="p-5 sm:p-6 space-y-5">
+                        <!-- Step 1: Select Camera -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">1. เลือกรุ่นกล้องดิจิตอล (25 รุ่น) 📷</label>
+                            <div id="booking-camera-selector" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-64 overflow-y-auto y2k-scroll pr-1">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Select Package & Date/Time -->
+                        <div class="bg-pink-50/70 p-4 rounded-2xl border border-pink-200/80 space-y-3.5">
+                            <label class="block text-sm font-semibold text-gray-700">2. เลือกแพ็กเกจ & วัน-เวลารับคืนกล้อง 🗓️</label>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2" id="package-buttons">
+                                <!-- Populated via JS -->
+                            </div>
+
+                            <!-- Special Camera Perks / Add-ons -->
+                            <div id="special-camera-perk" class="hidden rounded-xl p-3 bg-white border border-pink-200 text-xs">
+                                <!-- Populated dynamically for Ricoh GR IIIX or Fuji XA2 -->
+                            </div>
+
+                            <div id="custom-days-wrapper" class="hidden pt-1">
+                                <label id="custom-days-label" class="block text-xs font-medium text-pink-700 mb-1">
+                                    จำนวนวันเช่า (4 วันขึ้นไป)
+                                </label>
+                                <input id="book-custom-days" type="number" min="4" max="30" value="4" onchange="updateBookingCalculation()" oninput="updateBookingCalculation()"
+                                    class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-pink-400">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-600 mb-1">วันที่รับกล้อง</label>
+                                    <input id="book-pickup-date" type="date" required onchange="updateBookingCalculation(); renderAvailabilityCalendar();"
+                                        class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-pink-400">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-600 mb-1">เวลารับกล้อง</label>
+                                    <input id="book-pickup-time" type="time" required onchange="updateBookingCalculation()"
+                                        class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-pink-400">
+                                </div>
+                            </div>
+
+                            <!-- Live Calculated Return & Price Banner -->
+                            <div class="bg-white rounded-xl p-3.5 border border-pink-200/90 space-y-2">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs sm:text-sm">
+                                    <span class="text-gray-600">กำหนดคืนกล้องอัตโนมัติ:</span>
+                                    <span id="calc-return-display" class="font-bold text-pink-600">-</span>
+                                </div>
+                                <div id="calc-addon-line" class="hidden flex items-center justify-between text-xs text-pink-700">
+                                    <span>ค่าแฟลชเสริม (FLASH +50/DAY):</span>
+                                    <span id="calc-addon-amount">+0 บาท</span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm sm:text-base pt-1 border-t border-pink-100">
+                                    <span class="font-semibold text-gray-700">ยอดค่าเช่าประเมิน:</span>
+                                    <span id="calc-price-display" class="text-lg font-bold text-rose-500">0 บาท</span>
+                                </div>
+                            </div>
+
+                            <!-- Real-time Availability Status Alert -->
+                            <div id="availability-status-box" class="rounded-xl p-3 text-xs sm:text-sm font-medium flex items-center gap-2 bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                <span>✅</span>
+                                <span id="availability-status-text">กำลังตรวจสอบคิวว่าง...</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Renter Info -->
+                        <div class="space-y-3">
+                            <label class="block text-sm font-semibold text-gray-700">3. ข้อมูลผู้จองคิว 💌</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs text-gray-600 mb-1">ชื่อ-นามสกุล หรือชื่อเล่น *</label>
+                                    <input id="book-name" type="text" required placeholder="เช่น น้องปอย / พิมพ์ชนก"
+                                        class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-pink-400">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-gray-600 mb-1">เบอร์โทรศัพท์ *</label>
+                                    <input id="book-phone" type="tel" required placeholder="08x-xxx-xxxx"
+                                        class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-pink-400">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs text-gray-600 mb-1">IG / LINE ID สำหรับส่งคิว</label>
+                                    <input id="book-social" type="text" placeholder="@ig_ของฉัน หรือ LINE ID"
+                                        class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-pink-400">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-gray-600 mb-1">วิธีรับ-คืนกล้อง</label>
+                                    <select id="book-delivery" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-pink-400">
+                                        <option value="นัดรับตามจุด / BTS / MRT">นัดรับตามจุด / BTS / MRT</option>
+                                        <option value="ส่งไรเดอร์ (Lalamove / Grab)">ส่งไรเดอร์ (Lalamove / Grab)</option>
+                                        <option value="รับเองหน้าร้าน PHONGPOY">รับเองหน้าร้าน PHONGPOY</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs text-gray-600 mb-1">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
+                                <input id="book-note" type="text" placeholder="เช่น ขอสายคล้องข้อมือสีชมพู / แนะนำทริคเปิดแฟลช"
+                                    class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-pink-400">
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submit-booking-btn"
+                            class="w-full py-3 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-400 to-pink-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-pink-300/50 hover:opacity-95 active:scale-[0.99] transition cursor-pointer">
+                            💖 ยืนยันการจองคิวกล้องดิจิตอล
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Real-Time Calendar & Queue List for Selected Camera (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="y2k-window overflow-hidden">
+                        <div class="y2k-window-header px-4 py-2.5 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-pink-800">🗓️ ปฏิทินคิวกล้อง (14 วันข้างหน้า)</span>
+                            <span id="calendar-cam-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-pink-500 text-white font-semibold">IXY 510 IS</span>
+                        </div>
+                        <div class="p-4 sm:p-5 space-y-4">
+                            <div class="flex items-center justify-between text-[11px] text-gray-600 bg-pink-50/70 px-3 py-2 rounded-xl border border-pink-100">
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-100 border border-emerald-300 inline-block"></span> ว่างทั้งวัน</span>
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-100 border border-amber-300 inline-block"></span> มีคิวบางช่วง</span>
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-rose-200 border border-rose-400 inline-block"></span> คิวเต็ม / ไม่ว่าง</span>
+                            </div>
+
+                            <div id="availability-calendar-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Existing Queues for Selected Camera -->
+                    <div class="y2k-window overflow-hidden">
+                        <div class="y2k-window-header px-4 py-2.5 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-pink-800">🕒 คิวที่ถูกจองแล้วของรุ่นนี้</span>
+                            <span id="selected-cam-queue-count" class="text-[11px] text-pink-600 font-semibold">0 คิว</span>
+                        </div>
+                        <div id="selected-camera-queues" class="p-4 space-y-2.5 max-h-72 overflow-y-auto y2k-scroll">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 3: BOOKING HISTORY & QUEUE MANAGEMENT
+             ================================================================== -->
+        <section id="section-history" class="hidden space-y-5">
+            <div class="y2k-window overflow-hidden">
+                <div class="y2k-window-header px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-bold text-pink-800">📜 ประวัติการจองคิวทั้งหมด</span>
+                        <span class="text-xs text-pink-500">(บันทึกอัตโนมัติในเบราว์เซอร์)</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="history-camera-filter" onchange="renderHistoryTable()"
+                            class="px-3 py-1.5 rounded-xl border border-pink-200 bg-white text-xs sm:text-sm focus:outline-none max-w-[210px]">
+                            <!-- Populated via JS -->
+                        </select>
+
+                        <select id="history-status-filter" onchange="renderHistoryTable()"
+                            class="px-3 py-1.5 rounded-xl border border-pink-200 bg-white text-xs sm:text-sm focus:outline-none">
+                            <option value="all">ทุกสถานะ</option>
+                            <option value="confirmed">จองคิวแล้ว</option>
+                            <option value="returned">คืนกล้องแล้ว</option>
+                            <option value="cancelled">ยกเลิกคิว</option>
+                        </select>
+
+                        <button onclick="resetDemoBookings()"
+                            class="px-3 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-semibold transition cursor-pointer">
+                            🔄 รีเซ็ตคิวตัวอย่าง
+                        </button>
+                    </div>
+                </div>
+
+                <div id="history-list-container" class="p-4 sm:p-5 space-y-3">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ======================================================================
+         MODAL 1: BOOKING RECEIPT / QUEUE CARD
+         ====================================================================== -->
+    <div id="receipt-modal" class="fixed inset-0 z-50 hidden bg-pink-950/35 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="y2k-window max-w-md w-full overflow-hidden">
+            <div class="y2k-window-header px-4 py-3 flex items-center justify-between">
+                <span class="text-xs sm:text-sm font-bold text-pink-800">🎀 ใบจองคิวกล้องดิจิตอล — PHONGPOY RENTAL</span>
+                <button onclick="closeReceiptModal()" class="w-7 h-7 rounded-full bg-white text-pink-600 font-bold text-xs hover:bg-pink-100 cursor-pointer">✕</button>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <div id="receipt-card-content" class="bg-gradient-to-br from-pink-50 via-white to-purple-50 rounded-2xl p-4 border-2 border-dashed border-pink-300 space-y-2.5 text-xs sm:text-sm">
+                    <!-- Populated via JS -->
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <button onclick="copyReceiptText()"
+                        class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-rose-400 text-white font-semibold text-xs sm:text-sm shadow-sm hover:opacity-95 cursor-pointer">
+                        📋 คัดลอกข้อความส่งร้าน (LINE / IG)
+                    </button>
+                    <button onclick="closeReceiptModal(); switchTab('history');"
+                        class="py-2.5 px-4 rounded-xl bg-pink-100 text-pink-800 font-semibold text-xs sm:text-sm hover:bg-pink-200 cursor-pointer">
+                        ดูประวัติการจอง
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         MODAL 2: CAMERA FINDER QUIZ
+         ====================================================================== -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden bg-pink-950/35 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="y2k-window max-w-lg w-full overflow-hidden">
+            <div class="y2k-window-header px-4 py-3 flex items-center justify-between">
+                <span class="text-xs sm:text-sm font-bold text-pink-800">🔮 ควิซค้นหากล้องดิจิตอลที่ใช่สำหรับคุณ</span>
+                <button onclick="closeQuizModal()" class="w-7 h-7 rounded-full bg-white text-pink-600 font-bold text-xs hover:bg-pink-100 cursor-pointer">✕</button>
+            </div>
+
+            <div id="quiz-body" class="p-5 space-y-4 max-h-[80vh] overflow-y-auto y2k-scroll">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         HIDDEN FILE INPUT FOR CUSTOM CAMERA / REVIEW PHOTO UPLOAD
+         ====================================================================== -->
+    <input type="file" id="photo-upload-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+
+    <script>
+        // ==================================================================
+        // 1. ALL 25 CAMERA MODELS & EXACT POSTER RATES
+        // ==================================================================
+        const CAMERAS = [
+            {
+                id: 'ixy510',
+                category: 'ixus-ixy',
+                name: 'CANON IXY 510 IS',
+                subtitle: 'สีแชมเปญโกลด์สุดหรู ผิวผ่องฉ่ำโกลว์',
+                vibeTag: 'ผิวโกลว์คุณหนู ✨',
+                toneDesc: 'โทนอุ่นละมุน ขับผิวขาวอมชมพู เปิดแฟลชกลางคืนหน้าฉ่ำไม่ลอย',
+                colorHex: '#d6c5a3',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                extraDayRate: 180,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'แสงธรรมชาติริมทะเล', filter: 'warm-glow', caption: 'ผิวเนียนใส ละมุนแบบสาวคาเฟ่', customImg: null },
+                    { title: 'ถ่ายกลางแจ้งแดดอ่อน', filter: 'peach-soft', caption: 'โทนอุ่นกำลังดี ไม่ติดเหลือง', customImg: null },
+                    { title: 'พอร์ตเทรตมุมเผลอ', filter: 'dreamy-pink', caption: 'ละลายหลังสวย โทนฟิล์ม Y2K', customImg: null }
+                ]
+            },
+            {
+                id: 'a640',
+                category: 'powershot',
+                name: 'CANON POWERSHOT A640',
+                subtitle: 'บอดี้คลาสสิก จอพับได้ สายวินเทจห้ามพลาด',
+                vibeTag: 'ฟิล์มญี่ปุ่นวินเทจ 🎞️',
+                toneDesc: 'ให้โทนภาพคมชัดสไตล์กล้องดิจิตอลยุค 2000s แท้ๆ เปิดแฟลชสาดผิวสวยมาก',
+                colorHex: '#27272a',
+                rates: { '3h': 120, '5h': 150, '1d': 200, '2d': 350, '3d': 490 },
+                extraDayRate: 150,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'เปิดแฟลชในร้านอาหาร', filter: 'flash-y2k', caption: 'แฟลชฉ่ำผิวขาวผ่อง ฉากหลังมืดเท่ๆ', customImg: null },
+                    { title: 'แสงธรรมชาติช่วงบ่าย', filter: 'retro-ccd', caption: 'โทนฟิล์มญี่ปุ่น ละมุนตาสุดๆ', customImg: null },
+                    { title: 'สตรีทพอร์ตเทรต', filter: 'cool-mint', caption: 'สีผิวธรรมชาติ คมชัดมีมิติ', customImg: null }
+                ]
+            },
+            {
+                id: 'ixus80',
+                category: 'ixus-ixy',
+                name: 'CANON IXUS 80 IS',
+                subtitle: 'สีน้ำตาลช็อกโกแลตสุดคิ้วท์ รุ่นฮิตตลอดกาล',
+                vibeTag: 'ละมุนเกาหลีเกาใจ 🤎',
+                toneDesc: 'โทนภาพนุ่มนวล ติดโทนฟิล์มนิดๆ ถ่ายในคาเฟ่หรือแสงน้อยสวยละมุนมาก',
+                colorHex: '#4a3228',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                extraDayRate: 180,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'คาเฟ่แสงกระจก', filter: 'mocha-film', caption: 'โทนน้ำตาลอุ่นๆ เข้ากับชุดเอิร์ธโทน', customImg: null },
+                    { title: 'พอร์ตเทรตระยะใกล้', filter: 'peach-soft', caption: 'หน้าเนียนใส เบลอฉากหลังกำลังดี', customImg: null },
+                    { title: 'ถ่ายคู่เครื่องดื่มในร้าน', filter: 'warm-glow', caption: 'สีภาพนุ่มนวล ฟีลสาวเกาหลี', customImg: null }
+                ]
+            },
+            {
+                id: 'ixus120',
+                category: 'ixus-ixy',
+                name: 'CANON IXUS 120 IS',
+                subtitle: 'สีดำสลิมบางเฉียบ พกง่าย ถ่ายคมสวยทุกมุม',
+                vibeTag: 'แฟลชฉ่ำสายปาร์ตี้ 🖤',
+                toneDesc: 'เลนส์มุมกว้างเก็บครบทั้งตัวและวิว เปิดแฟลชถ่ายกลางคืนหรือริมทะเลปังสุด',
+                colorHex: '#18181b',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                extraDayRate: 180,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'เอาท์ดอร์สวนสวย', filter: 'fresh-day', caption: 'สีสดใสธรรมชาติ ผิวขาวสว่าง', customImg: null },
+                    { title: 'คาเฟ่โทนมินิมอล', filter: 'flash-y2k', caption: 'ผิวผ่องออร่าจับทุกช็อต', customImg: null },
+                    { title: 'มุมสูงสไตล์ Y2K', filter: 'dreamy-pink', caption: 'เลนส์กว้างเก็บมุมเผลอได้น่ารักมาก', customImg: null }
+                ]
+            },
+            {
+                id: 'exz80',
+                category: 'nikon-casio-iphone',
+                name: 'CASIO EX Z80',
+                subtitle: 'สีชมพูโรสโกลด์หวานกรุบ สายหวานต้องรุ่นนี้!',
+                vibeTag: 'ฟรุ้งฟริ้งแก้มอมชมพู 🌸',
+                toneDesc: 'โหมด Beauty ผิวเนียนอมชมพูอัตโนมัติ บอดี้สีชมพูเมทัลลิกถ่ายรูปหน้ากระจกน่ารักมาก',
+                colorHex: '#d8aeb7',
+                rates: { '3h': 120, '5h': 150, '1d': 200, '2d': 350, '3d': 490 },
+                extraDayRate: 150,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'ริมแม่น้ำแสงแดดอุ่น', filter: 'rose-pink', caption: 'แก้มอมชมพูระเรื่อ ผิวเนียนกริบ', customImg: null },
+                    { title: 'แสงธรรมชาติในร้าน', filter: 'peach-soft', caption: 'โทนสว่างละมุน ฟุ้งนิดๆ สไตล์ Casio', customImg: null },
+                    { title: 'พอร์ตเทรตเต็มตัว', filter: 'warm-glow', caption: 'ขับผิวสว่างสดใส ไม่หมอง', customImg: null }
+                ]
+            },
+            {
+                id: 'ixy930',
+                category: 'ixus-ixy',
+                name: 'CANON IXY 930 IS',
+                subtitle: 'สีทองแชมเปญพรีเมียม ถ่ายแสงน้อยและดินเนอร์สวยมาก',
+                vibeTag: 'ดินเนอร์แสงสลัวฉ่ำๆ ✨',
+                toneDesc: 'เก็บรายละเอียดแสงไฟในร้านดินเนอร์หรือแสงยามเย็นได้ดี ผิวเนียนโกลว์ละมุน',
+                colorHex: '#cbb07a',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                extraDayRate: 180,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'ดินเนอร์ไฟสลัว', filter: 'flash-y2k', caption: 'ถ่ายในร้านไฟแดง/ไฟอุ่นผิวสวยมาก', customImg: null },
+                    { title: 'นั่งโต๊ะมุมชิล', filter: 'warm-glow', caption: 'โทนละมุนหรูหรา ฟีลสาวมั่น', customImg: null },
+                    { title: 'พอร์ตเทรตแสงไฟร้าน', filter: 'peach-soft', caption: 'หน้าผ่องใส ไม่ติดเขียวหรือฟ้า', customImg: null }
+                ]
+            },
+            {
+                id: 'ixus90',
+                category: 'ixus-ixy',
+                name: 'CANON IXUS 90 IS',
+                subtitle: 'บอดี้เงินเมทัลลิกสุดคลาสสิก โทนสดใสสไตล์ Y2K',
+                vibeTag: 'คลาสสิกใสๆ วัยรุ่น Y2K 🤍',
+                toneDesc: 'ให้โทนภาพสดใสสมดุล ถ่ายในบ้าน คาเฟ่ หรือแสงธรรมชาติก็ให้ฟีลน่ารักเป็นกันเอง',
+                colorHex: '#b4b8be',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                extraDayRate: 180,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'มุมทำอาหารในครัว', filter: 'fresh-day', caption: 'สีสดใสละมุน ฟีลโฮมคาเฟ่น่ารัก', customImg: null },
+                    { title: 'ถ่ายเผลอถือจานขนม', filter: 'peach-soft', caption: 'ผิวเนียนใสเป็นธรรมชาติ', customImg: null },
+                    { title: 'ยืนถือแก้วเครื่องดื่ม', filter: 'retro-ccd', caption: 'โทนสีละมุนตา ถ่ายสนุกมาก', customImg: null }
+                ]
+            },
+            {
+                id: 'a580',
+                category: 'powershot',
+                name: 'CANON POWERSHOT A580',
+                subtitle: 'บอดี้เงินคลาสสิก จับถนัดมือ โทนวินเทจละมุน',
+                vibeTag: 'สตรีทวินเทจราคาน่ารัก 📷',
+                toneDesc: 'กล้องคอมแพคตัวเก่งที่ให้โทนภาพฟิล์มยุคเก่าละมุนๆ ถ่ายกลางแจ้งหรือริมถนนสวยมาก',
+                colorHex: '#a1a1aa',
+                rates: { '3h': 120, '5h': 150, '1d': 200, '2d': 350, '3d': 490 },
+                extraDayRate: 150,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'ริมถนนแสงแดดอ่อน', filter: 'retro-ccd', caption: 'โทนวินเทจละมุน ถ่ายง่ายมาก', customImg: null },
+                    { title: 'ยกมือบังแดดถ่ายรูป', filter: 'warm-glow', caption: 'ผิวสว่างใส โทนฟิล์มกำลังดี', customImg: null },
+                    { title: 'ถ่ายครึ่งตัวกลางแจ้ง', filter: 'peach-soft', caption: 'คุ้มค่าเกินราคา ภาพสวยละมุน', customImg: null }
+                ]
+            },
+            {
+                id: 'ixus125',
+                category: 'ixus-ixy',
+                name: 'CANON IXUS 125 HS',
+                subtitle: 'สีฟ้าเทอร์ควอยซ์สดใส เซ็นเซอร์ HS ถ่ายแสงน้อยดีเยี่ยม',
+                vibeTag: 'ฟ้าสดใสไวบ์ซัมเมอร์ 💙',
+                toneDesc: 'สีบอดี้ฟ้าพาสเทลสะดุดตา ให้ภาพคมชัดสีสวย ถ่ายเอาท์ดอร์หรือตลาดสตรีทโทนอุ่นละมุน',
+                colorHex: '#18a8c8',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                extraDayRate: 180,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'เดินเล่นแสงแดดยามเย็น', filter: 'warm-glow', caption: 'โทนอุ่นละมุน ผิวเนียนสวย', customImg: null },
+                    { title: 'ถ่ายเต็มตัวริมถนน', filter: 'fresh-day', caption: 'เก็บรายละเอียดฉากหลังและตัวแบบครบ', customImg: null },
+                    { title: 'ถ่ายถือดอกบัวโทนอบอุ่น', filter: 'peach-soft', caption: 'ภาพคมชัด โทนละมุนน่ารัก', customImg: null }
+                ]
+            },
+            {
+                id: 'ixus800',
+                category: 'ixus-ixy',
+                name: 'CANON IXUS 800 IS',
+                subtitle: 'บอดี้เงินคลาสสิก รุ่นเก๋าโทนฟิล์มละมุน',
+                vibeTag: 'ฟิล์มเก๋าสายคาเฟ่ 🎞️',
+                toneDesc: 'ให้โทนภาพนุ่มนวลแบบกล้องดิจิตอลยุคแรกๆ ถ่ายในคาเฟ่หรือแสงธรรมชาติสวยมีเสน่ห์',
+                colorHex: '#cbd5e1',
+                rates: { '3h': 150, '5h': 180, '1d': 250, '2d': 400, '3d': 550 },
+                extraDayRate: 150,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'นั่งโซฟาในคาเฟ่', filter: 'mocha-film', caption: 'โทนสีนุ่มละมุน ฟีลคาเฟ่วินเทจ', customImg: null },
+                    { title: 'ใส่หมวกแก๊ปถ่ายรูป', filter: 'flash-y2k', caption: 'ผิวผ่องสวย คมชัดสไตล์ IXUS', customImg: null },
+                    { title: 'มุมหน้าร้านแสงร่ม', filter: 'retro-ccd', caption: 'โทนสีสบายตา ถ่ายง่ายมาก', customImg: null }
+                ]
+            },
+            {
+                id: 'iphone5',
+                category: 'nikon-casio-iphone',
+                name: 'IPHONE 5',
+                subtitle: 'ไอคอนิกสีเงิน-ขาว โทนฟิล์มดิจิตอลยุคแรกสุดฮิต',
+                vibeTag: 'Y2K / Early 2010s ไอคอนิก 🍏',
+                toneDesc: 'ให้โทนภาพเฉพาะตัวสไตล์กล้องมือถือยุคเก่า ถ่ายเซลฟี่หรือคาเฟ่ได้ฟีลย้อนยุคสุดคิ้วท์',
+                colorHex: '#e2e8f0',
+                rates: { '3h': 100, '5h': 120, '1d': 150, '2d': 200, '3d': 250 },
+                extraDayRate: 100,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'นั่งคาเฟ่ริมหน้าต่าง', filter: 'peach-soft', caption: 'โทนละมุนน่ารัก ราคาน่ารักมาก', customImg: null },
+                    { title: 'ถ่ายคู่ขนมและเครื่องดื่ม', filter: 'warm-glow', caption: 'ให้ฟีลภาพจำยุคเก่าสุดคิ้วท์', customImg: null },
+                    { title: 'เซลฟี่ยืดแขนสไตล์วินเทจ', filter: 'fresh-day', caption: 'มุมกล้องน่ารัก เอกลักษณ์เฉพาะตัว', customImg: null }
+                ]
+            },
+            {
+                id: 'ixus115',
+                category: 'ixus-ixy',
+                name: 'CANON IXUS 115 HS',
+                subtitle: 'สีบานเย็นชมพูสดใส 12.1MP ถ่ายสวยทุกมุม',
+                vibeTag: 'ชมพูบานเย็นสุดคิ้วท์ 🩷',
+                toneDesc: 'สีตัวเครื่องชมพูสดใสเข้าธีม Y2K สุดๆ ถ่ายในร้านหรือคาเฟ่ผิวเนียนสว่างน่ารัก',
+                colorHex: '#c026d3',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                extraDayRate: 180,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'นั่งมุมเคาน์เตอร์คาเฟ่', filter: 'dreamy-pink', caption: 'โทนสีละมุน ผิวขาวอมชมพู', customImg: null },
+                    { title: 'ชูสองนิ้วในร้านของตกแต่ง', filter: 'warm-glow', caption: 'ถ่ายสนุก สีภาพสดใสกำลังดี', customImg: null },
+                    { title: 'ถ่ายครึ่งตัวในร้าน', filter: 'peach-soft', caption: 'หน้าเนียนใส ละมุนมาก', customImg: null }
+                ]
+            },
+            {
+                id: 'ricohgr3x',
+                category: 'ricoh-fuji',
+                name: 'RICOH GR IIIX URBAN EDITION',
+                subtitle: 'รุ่นท็อปสตรีทพรีเมียม แถมฟรีแฟลช F1 • วันถัดไป +450 บาท',
+                vibeTag: 'สตรีทระดับโปร ฟรีแฟลช F1 ⚡',
+                toneDesc: 'เซ็นเซอร์ APS-C ระยะ 40mm Urban Edition โทนสีคมชัดมีมิติสูง แถมฟรีแฟลช F1 ในเซ็ต!',
+                colorHex: '#334155',
+                freeFlashLabel: 'ฟรีแฟลช F1',
+                rates: { '3h': 350, '5h': 450, '1d': 555, '2d': 1000, '3d': 1500 },
+                extraDayRate: 450,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'สตรีทโทนสีคมชัด', filter: 'retro-ccd', caption: 'รายละเอียดภาพคมกริบ โทนสีมีมิติ', customImg: null },
+                    { title: 'เปิดแฟลช F1 ถ่ายพอร์ตเทรต', filter: 'flash-y2k', caption: 'แฟลช F1 ถ่ายสวยมาก คุ้มสุดๆ', customImg: null },
+                    { title: 'ถ่ายคาเฟ่ & สตรีท', filter: 'warm-glow', caption: 'ไฟล์ภาพคุณภาพสูง ละลายหลังสวย', customImg: null }
+                ]
+            },
+            {
+                id: 'ixy3',
+                category: 'ixus-ixy',
+                name: 'CANON IXY 3 (IXUS 500 HS)',
+                subtitle: 'สีแดงเบอร์กันดีสุดฮอต ซูม 12x ถ่ายสตรีทและคาเฟ่ปัง',
+                vibeTag: 'แดงเชอร์รี่สุดฮอต ❤️',
+                toneDesc: 'บอดี้สีแดงเงาสุดโดดเด่น ถ่ายสตรีท มินิมาร์ท หรือคาเฟ่ให้โทนภาพคมชัดมีสไตล์',
+                colorHex: '#9f1239',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                extraDayRate: 180,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'ใส่หมวกขนสัตว์ถ่ายในห้อง', filter: 'flash-y2k', caption: 'โทนภาพคมชัด ฟีลสาวเท่ Y2K', customImg: null },
+                    { title: 'ถ่ายในร้านสะดวกซื้อ', filter: 'warm-glow', caption: 'สีสันสดใส เข้ากับไวบ์สตรีทมาก', customImg: null },
+                    { title: 'ถ่ายหน้าร้านยามเย็น', filter: 'dreamy-pink', caption: 'โทนละมุนสวย ถ่ายมุมไหนก็รอด', customImg: null }
+                ]
+            },
+            {
+                id: 'ixus105',
+                category: 'ixus-ixy',
+                name: 'CANON IXUS 105 IS',
+                subtitle: 'สีชมพูพาสเทลสุดละมุน 12.1MP ถ่ายพอร์ตเทรตสวยหวาน',
+                vibeTag: 'ชมพูพาสเทลหวานละมุน 🌷',
+                toneDesc: 'บอดี้สีชมพูละมุนน่ารักมาก ให้ภาพโทนสว่างละมุน ถ่ายเอาท์ดอร์หรือถือพร็อพสวยสุดๆ',
+                colorHex: '#d49aa8',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                extraDayRate: 180,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'ถ่ายเอาท์ดอร์ถือช่อดอกไม้', filter: 'rose-pink', caption: 'โทนสว่างละมุน ผิวขาวอมชมพู', customImg: null },
+                    { title: 'นั่งมุมกำแพงแสงธรรมชาติ', filter: 'peach-soft', caption: 'ภาพนุ่มนวล หวานละมุนมาก', customImg: null },
+                    { title: 'ถ่ายหันข้างรับแสงแดด', filter: 'warm-glow', caption: 'ขับผิวสว่างสดใส น่ารักทุกภาพ', customImg: null }
+                ]
+            },
+            {
+                id: 'coolpixl23',
+                category: 'nikon-casio-iphone',
+                name: 'NIKON COOLPIX L23',
+                subtitle: 'สีชมพูโรสโกลด์ 10.1MP ซูม 5x ถ่ายง่ายโทนละมุน',
+                vibeTag: 'ชมพูละมุนสายชิล 🌷',
+                toneDesc: 'โทนภาพสว่างนุ่มนวลแบบ Nikon Coolpix ถ่ายกลางแจ้งหรือสวนดอกไม้ได้สีละมุนสวย',
+                colorHex: '#cfa1a6',
+                rates: { '3h': 120, '5h': 150, '1d': 200, '2d': 350, '3d': 490 },
+                extraDayRate: 150,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'ระเบียงวิวสวนดอกไม้', filter: 'rose-pink', caption: 'โทนสว่างละมุน ผิวเนียนสวย', customImg: null },
+                    { title: 'ถ่ายหันข้างรับลมเย็นๆ', filter: 'peach-soft', caption: 'สีภาพนุ่มนวล ราคาน่ารัก', customImg: null },
+                    { title: 'เอามือจับผมถ่ายพอร์ตเทรต', filter: 'warm-glow', caption: 'ถ่ายง่าย มือใหม่ก็ใช้ได้สบาย', customImg: null }
+                ]
+            },
+            {
+                id: 'ixus75',
+                category: 'ixus-ixy',
+                name: 'CANON IXUS 75',
+                subtitle: 'บอดี้เงินคลาสสิก 7.1MP โทนฟิล์มวินเทจสุดฮิต',
+                vibeTag: 'ฟิล์มวินเทจ 7.1MP ละมุน 🎞️',
+                toneDesc: 'กล้องคอมแพคยอดฮิตที่ให้โทนสีละมุนเป็นธรรมชาติ ถ่ายริมน้ำหรือสวนสาธารณะสวยมาก',
+                colorHex: '#9ca3af',
+                rates: { '3h': 150, '5h': 180, '1d': 250, '2d': 400, '3d': 550 },
+                extraDayRate: 150,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'ริมสระน้ำแสงแดดอ่อน', filter: 'retro-ccd', caption: 'โทนฟิล์มละมุน ภาพสวยธรรมชาติ', customImg: null },
+                    { title: 'ถ่ายมุมสูงน่ารักๆ', filter: 'peach-soft', caption: 'ผิวเนียนใส โทนสีละมุนตา', customImg: null },
+                    { title: 'ถ่ายเต็มตัวบนสนามหญ้า', filter: 'fresh-day', caption: 'เก็บสีเขียวและสีผิวได้สวยสมดุล', customImg: null }
+                ]
+            },
+            {
+                id: 'fujixa2',
+                category: 'ricoh-fuji',
+                name: 'FUJI XA2',
+                subtitle: 'กล้องมิเรอร์เลสโทนฟูจิสุดละมุน (แฟลชเสริม FLASH +50/DAY)',
+                vibeTag: 'โทนฟูจิละมุนละไม 📷',
+                toneDesc: 'โทนสีฟูจิยอดนิยม ถ่ายคาเฟ่หรือพอร์ตเทรตละมุนมาก สามารถเลือกเพิ่มแฟลชเสริม FLASH +50/DAY ได้',
+                colorHex: '#52525b',
+                flashAddonPerDay: 50,
+                rates: { '3h': 150, '5h': 180, '1d': 250, '2d': 400, '3d': 550 },
+                extraDayRate: 150,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'นั่งคาเฟ่แสงธรรมชาติ', filter: 'warm-glow', caption: 'โทนสีฟูจิละมุน ละลายหลังสวย', customImg: null },
+                    { title: 'ถ่ายในร้านโทนไม้', filter: 'mocha-film', caption: 'สีผิวสวยละมุน ไม่ติดเหลืองจัด', customImg: null },
+                    { title: 'ถือแก้วในคาเฟ่', filter: 'peach-soft', caption: 'ไฟล์ภาพเนียนสวย ถ่ายเพลินมาก', customImg: null }
+                ]
+            },
+            {
+                id: 'ixy630f',
+                category: 'ixus-ixy',
+                name: 'CANON IXY 630 F',
+                subtitle: 'บอดี้เงินเมทัลลิกสวยหรู โทนละมุนถ่ายพอร์ตเทรตปัง',
+                vibeTag: 'เงินเมทัลลิกสายคาเฟ่ ✨',
+                toneDesc: 'บอดี้สีเงินเรียบหรู ให้ภาพโทนละมุนละไม ถ่ายในร้านหรือมุมทำงานศิลปะสวยน่ารักมาก',
+                colorHex: '#cbd5e1',
+                rates: { '3h': 180, '5h': 200, '1d': 300, '2d': 500, '3d': 650 },
+                extraDayRate: 150,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'ถ่ายในร้านแสงร่ม', filter: 'peach-soft', caption: 'ผิวเนียนใส โทนละมุนสวย', customImg: null },
+                    { title: 'ถ่ายคู่เพื่อนในร้าน', filter: 'warm-glow', caption: 'เก็บสีผิวสองคนได้สวยละมุนเท่ากัน', customImg: null },
+                    { title: 'มุมระบายสีในสวน', filter: 'fresh-day', caption: 'โทนภาพนุ่มนวล ฟีลอาร์ตๆ น่ารัก', customImg: null }
+                ]
+            },
+            {
+                id: 'coolpixs3300',
+                category: 'nikon-casio-iphone',
+                name: 'NIKON COOLPIX S3300',
+                subtitle: 'สีชมพูบานเย็น 16.0MP ซูม 6x บางเบาพกง่าย',
+                vibeTag: 'ชมพูสดใส 16MP คิ้วท์ 💖',
+                toneDesc: 'บอดี้ชมพูสดใส 16 ล้านพิกเซล ให้ภาพคมชัดโทนสว่างน่ารัก ถ่ายในร้านหรือคาเฟ่สวยมาก',
+                colorHex: '#db2777',
+                rates: { '3h': 120, '5h': 150, '1d': 200, '2d': 350, '3d': 490 },
+                extraDayRate: 150,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'นั่งคาเฟ่ริมหน้าต่างไม้', filter: 'rose-pink', caption: 'โทนสว่างละมุน ผิวเนียนสวย', customImg: null },
+                    { title: 'ถ่ายมุมนั่งบนเก้าอี้', filter: 'peach-soft', caption: 'สีภาพน่ารัก ราคาน่ารักมาก', customImg: null },
+                    { title: 'ถ่ายคู่ชุดชาในร้าน', filter: 'warm-glow', caption: 'ภาพคมชัด ละมุนตาสุดๆ', customImg: null }
+                ]
+            },
+            {
+                id: 'ixy50s',
+                category: 'ixus-ixy',
+                name: 'CANON IXY 50 S (IXUS 1000 HS)',
+                subtitle: 'สีน้ำตาลเข้มพรีเมียม ซูม 10x โทนละมุนคาเฟ่',
+                vibeTag: 'น้ำตาลเข้มละมุนคาเฟ่ 🤎',
+                toneDesc: 'บอดี้สีน้ำตาลเข้มสุดหรู ให้ภาพโทนละมุนอบอุ่น ถ่ายคาเฟ่แสงส่องหรือมุมชิคๆ สวยมาก',
+                colorHex: '#5c3a28',
+                rates: { '3h': 180, '5h': 200, '1d': 300, '2d': 500, '3d': 650 },
+                extraDayRate: 150,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'คาเฟ่ซุ้มโค้งแสงแดด', filter: 'mocha-film', caption: 'โทนอุ่นละมุน เข้ากับแสงแดดมาก', customImg: null },
+                    { title: 'ยืนรับแสงข้างหน้าต่าง', filter: 'warm-glow', caption: 'ผิวโกลว์สวย โทนภาพละมุน', customImg: null },
+                    { title: 'นั่งโต๊ะในคาเฟ่', filter: 'peach-soft', caption: 'สีภาพนุ่มนวล ถ่ายสวยทุกมุม', customImg: null }
+                ]
+            },
+            {
+                id: 'ixus750',
+                category: 'ixus-ixy',
+                name: 'CANON IXUS 750',
+                subtitle: 'สีแชมเปญเงินคลาสสิก 7.1MP โทนฟิล์มวินเทจยอดนิยม',
+                vibeTag: 'วินเทจแชมเปญ 7.1MP ✨',
+                toneDesc: 'กล้องดิจิตอลคลาสสิกที่ให้โทนฟิล์มละมุนสบายตา ถ่ายในบ้านหรือสวนแสงธรรมชาติสวยมาก',
+                colorHex: '#c8bfb0',
+                rates: { '3h': 150, '5h': 180, '1d': 250, '2d': 400, '3d': 550 },
+                extraDayRate: 150,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'นั่งข้างหน้าต่างในห้อง', filter: 'warm-glow', caption: 'โทนฟิล์มละมุน ผิวเนียนสวย', customImg: null },
+                    { title: 'เดินเล่นในสวนสีเขียว', filter: 'fresh-day', caption: 'สีเขียวและโทนผิวสมดุลละมุน', customImg: null },
+                    { title: 'ถ่ายนั่งบนทางเดินในสวน', filter: 'peach-soft', caption: 'ภาพละมุนน่ารัก ฟีลวินเทจ', customImg: null }
+                ]
+            },
+            {
+                id: 'ixy10s',
+                category: 'ixus-ixy',
+                name: 'CANON IXY 10 S',
+                subtitle: 'สีม่วงพาสเทลสุดหายาก 14.1MP ละมุนขั้นสุด',
+                vibeTag: 'ม่วงพาสเทลแรร์ไอเทม 💜',
+                toneDesc: 'บอดี้สีม่วงพาสเทลสุดน่ารักหายากมาก ให้ภาพคมชัดโทนละมุน ถ่ายริมน้ำหรือเที่ยวทริปสวยปัง',
+                colorHex: '#b388b8',
+                rates: { '3h': 180, '5h': 200, '1d': 300, '2d': 500, '3d': 650 },
+                extraDayRate: 150,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'เดินเล่นริมแม่น้ำท้องฟ้าใส', filter: 'dreamy-pink', caption: 'โทนภาพละมุน น่ารักมาก', customImg: null },
+                    { title: 'ถ่ายครึ่งตัวริมน้ำ', filter: 'warm-glow', caption: 'ผิวสว่างใส เข้ากับบรรยากาศมาก', customImg: null },
+                    { title: 'ถ่ายริมทางเดินริมน้ำ', filter: 'peach-soft', caption: 'บอดี้สีม่วงน่ารัก โทนภาพละมุน', customImg: null }
+                ]
+            },
+            {
+                id: 'ixy32s',
+                category: 'ixus-ixy',
+                name: 'CANON IXY 32 S',
+                subtitle: 'สีเงินเมทัลลิกโฉบเฉี่ยว โทนภาพใสละมุนสไตล์ IXY',
+                vibeTag: 'เงินเมทัลลิกโทนใสละมุน 🤍',
+                toneDesc: 'ดีไซน์โค้งมนสวยทันสมัย ให้โทนภาพใสสะอาดละมุน ถ่ายในคาเฟ่หรือมุมสวนสวยน่ารัก',
+                colorHex: '#94a3b8',
+                rates: { '3h': 180, '5h': 200, '1d': 300, '2d': 500, '3d': 650 },
+                extraDayRate: 150,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'นั่งเก้าอี้หวายในคาเฟ่', filter: 'fresh-day', caption: 'โทนภาพใสละมุน สบายตามาก', customImg: null },
+                    { title: 'นั่งโซฟาในมุมสวน', filter: 'warm-glow', caption: 'ผิวเนียนสวย โทนละมุน', customImg: null },
+                    { title: 'ถ่ายมุมนั่งชิลในร้าน', filter: 'peach-soft', caption: 'ถ่ายง่าย ภาพน่ารักทุกช็อต', customImg: null }
+                ]
+            },
+            {
+                id: 'ixy30s',
+                category: 'ixus-ixy',
+                name: 'CANON IXY 30 S',
+                subtitle: 'สีเหลืองมัสตาร์ดสดใสสะดุดตา โทนละมุนคาเฟ่',
+                vibeTag: 'เหลืองมัสตาร์ดสุดจี๊ด 💛',
+                toneDesc: 'บอดี้สีเหลืองสดใสโดดเด่นไม่ซ้ำใคร ให้ภาพโทนละมุนน่ารัก ถ่ายคาเฟ่หรือถือแก้วมัทฉะสวยมาก',
+                colorHex: '#eab308',
+                rates: { '3h': 180, '5h': 200, '1d': 300, '2d': 500, '3d': 650 },
+                extraDayRate: 150,
+                customCameraImg: null,
+                reviews: [
+                    { title: 'ถือแก้วเครื่องดื่มในคาเฟ่', filter: 'warm-glow', caption: 'สีเหลืองน่ารักมาก โทนภาพละมุน', customImg: null },
+                    { title: 'นั่งโซฟาในคาเฟ่โทนอุ่น', filter: 'peach-soft', caption: 'ผิวเนียนใส โทนละมุนกำลังดี', customImg: null },
+                    { title: 'ถ่ายหน้าร้านแสงธรรมชาติ', filter: 'fresh-day', caption: 'ถ่ายรูปสนุก โทนสีละมุนมาก', customImg: null }
+                ]
+            }
+        ];
+
+        const PACKAGES = [
+            { id: '3h', label: '3 ชม.', fullLabel: '3 ชั่วโมง', type: 'รายชั่วโมง', hours: 3 },
+            { id: '5h', label: '5 ชม.', fullLabel: '5 ชั่วโมง', type: 'รายชั่วโมง', hours: 5 },
+            { id: '1d', label: '1 วัน', fullLabel: '1 วัน', type: 'รายวัน', days: 1 },
+            { id: '2d', label: '2 วัน', fullLabel: '2 วัน', type: 'รายวัน', days: 2 },
+            { id: '3d', label: '3 วัน', fullLabel: '3 วัน', type: 'รายวัน', days: 3 },
+            { id: 'custom', label: '4 วัน+', fullLabel: '4 วันขึ้นไป', type: 'รายวัน', days: 4 }
+        ];
+
+        // ==================================================================
+        // 2. APPLICATION STATE & STORAGE
+        // ==================================================================
+        const STORAGE_KEY = 'phongpoy_rental_bookings_25_v1';
+        let bookings = [];
+        let selectedCameraId = 'ixy510';
+        let selectedPackageId = '1d';
+        let includeFujiFlashAddon = false;
+        let catalogFilter = 'all';
+        let uploadTarget = null;
+        let lastReceiptText = '';
+
+        function getRelativeDateStr(offsetDays) {
+            const d = new Date();
+            d.setDate(d.getDate() + offsetDays);
+            return d.toISOString().split('T')[0];
+        }
+
+        function createDefaultBookings() {
+            return [
+                {
+                    id: 'PP-2001',
+                    cameraId: 'ixy510',
+                    cameraName: 'CANON IXY 510 IS',
+                    packageId: '1d',
+                    packageLabel: '1 วัน (รายวัน)',
+                    flashAddon: false,
+                    pickupDate: getRelativeDateStr(1),
+                    pickupTime: '10:00',
+                    returnDate: getRelativeDateStr(2),
+                    returnTime: '10:00',
+                    price: 270,
+                    customerName: 'น้องมายด์',
+                    phone: '081-234-5678',
+                    social: '@mindy.y2k',
+                    delivery: 'นัดรับตามจุด / BTS / MRT',
+                    note: 'ไปถ่ายคาเฟ่ริมแม่น้ำ',
+                    status: 'confirmed',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'PP-2002',
+                    cameraId: 'ricohgr3x',
+                    cameraName: 'RICOH GR IIIX URBAN EDITION',
+                    packageId: '1d',
+                    packageLabel: '1 วัน (รายวัน) • ฟรีแฟลช F1',
+                    flashAddon: false,
+                    pickupDate: getRelativeDateStr(0),
+                    pickupTime: '12:00',
+                    returnDate: getRelativeDateStr(1),
+                    returnTime: '12:00',
+                    price: 555,
+                    customerName: 'คุณพราว',
+                    phone: '089-876-5432',
+                    social: '@praww.snap',
+                    delivery: 'ส่งไรเดอร์ (Lalamove / Grab)',
+                    note: 'ขอแฟลช F1 ตามโปรโมชั่น',
+                    status: 'confirmed',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'PP-2003',
+                    cameraId: 'fujixa2',
+                    cameraName: 'FUJI XA2',
+                    packageId: '2d',
+                    packageLabel: '2 วัน (รายวัน) + FLASH +50/DAY',
+                    flashAddon: true,
+                    pickupDate: getRelativeDateStr(2),
+                    pickupTime: '10:30',
+                    returnDate: getRelativeDateStr(4),
+                    returnTime: '10:30',
+                    price: 500,
+                    customerName: 'น้องใบเฟิร์น',
+                    phone: '086-555-1212',
+                    social: '@baifern.film',
+                    delivery: 'รับเองหน้าร้าน PHONGPOY',
+                    note: 'เพิ่มแฟลช 2 วัน (+100 บาท)',
+                    status: 'confirmed',
+                    createdAt: new Date().toISOString()
+                }
+            ];
+        }
+
+        function loadBookings() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        bookings = parsed;
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.warn('Storage read fallback:', err);
+            }
+            bookings = createDefaultBookings();
+            saveBookings();
+        }
+
+        function saveBookings() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+            } catch (err) {
+                console.warn('Storage save warning:', err);
+            }
+            updateHistoryBadge();
+        }
+
+        function updateHistoryBadge() {
+            const badge = document.getElementById('history-count-badge');
+            if (badge) {
+                badge.textContent = bookings.length;
+            }
+        }
+
+        function resetDemoBookings() {
+            bookings = createDefaultBookings();
+            saveBookings();
+            renderHistoryTable();
+            renderAvailabilityCalendar();
+            renderSelectedCameraQueues();
+            updateBookingCalculation();
+            showToast('รีเซ็ตคิวตัวอย่างเรียบร้อยแล้ว ✨');
+        }
+
+        // ==================================================================
+        // 3. TOAST & TAB NAVIGATION
+        // ==================================================================
+        let toastTimer = null;
+        function showToast(message, icon = '💖') {
+            const banner = document.getElementById('toast-banner');
+            const textEl = document.getElementById('toast-text');
+            const iconEl = document.getElementById('toast-icon');
+            if (!banner || !textEl) return;
+
+            textEl.textContent = message;
+            if (iconEl) iconEl.textContent = icon;
+            banner.classList.remove('hidden');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 3000);
+        }
+
+        function switchTab(tabName) {
+            const sections = {
+                catalog: document.getElementById('section-catalog'),
+                booking: document.getElementById('section-booking'),
+                history: document.getElementById('section-history')
+            };
+
+            Object.entries(sections).forEach(([key, el]) => {
+                if (el) el.classList.toggle('hidden', key !== tabName);
+            });
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-pink-500', 'to-rose-400', 'text-white', 'shadow-md', 'shadow-pink-300/50');
+                btn.classList.add('bg-white/85', 'text-pink-800', 'border', 'border-pink-200', 'hover:bg-pink-50');
+            });
+
+            const activeBtn = document.getElementById('tab-' + tabName);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white/85', 'text-pink-800', 'border', 'border-pink-200', 'hover:bg-pink-50');
+                activeBtn.classList.add('bg-gradient-to-r', 'from-pink-500', 'to-rose-400', 'text-white', 'shadow-md', 'shadow-pink-300/50');
+            }
+
+            if (tabName === 'booking') {
+                renderBookingCameraSelector();
+                renderPackageButtons();
+                renderSpecialCameraPerk();
+                updateBookingCalculation();
+                renderAvailabilityCalendar();
+                renderSelectedCameraQueues();
+            } else if (tabName === 'history') {
+                renderHistoryTable();
+            } else if (tabName === 'catalog') {
+                renderCatalog();
+            }
+        }
+
+        // ==================================================================
+        // 4. DATE/TIME, PRICING & REAL-TIME CONFLICT ENGINE
+        // ==================================================================
+        function getRentalDaysCount(pkgId, customDays = 4) {
+            if (pkgId === 'custom') return Math.max(4, parseInt(customDays) || 4);
+            if (pkgId === '2d') return 2;
+            if (pkgId === '3d') return 3;
+            return 1; // 3h, 5h, 1d count as 1 day unit for daily flash add-on
+        }
+
+        function calculateReturnDateTime(pickupDate, pickupTime, pkgId, customDays = 4) {
+            if (!pickupDate || !pickupTime) {
+                return { startMs: 0, endMs: 0, retDate: '', retTime: '', formattedReturn: '-' };
+            }
+            const start = new Date(`${pickupDate}T${pickupTime}:00`);
+            if (isNaN(start.getTime())) {
+                return { startMs: 0, endMs: 0, retDate: '', retTime: '', formattedReturn: '-' };
+            }
+
+            const end = new Date(start.getTime());
+            const pkg = PACKAGES.find(p => p.id === pkgId);
+            if (pkgId === 'custom') {
+                end.setDate(end.getDate() + Math.max(4, parseInt(customDays) || 4));
+            } else if (pkg && pkg.hours) {
+                end.setHours(end.getHours() + pkg.hours);
+            } else if (pkg && pkg.days) {
+                end.setDate(end.getDate() + pkg.days);
+            } else {
+                end.setDate(end.getDate() + 1);
+            }
+
+            const retDate = end.toISOString().split('T')[0];
+            const retTime = end.toTimeString().slice(0, 5);
+            const thaiDate = end.toLocaleDateString('th-TH', {
+                weekday: 'short',
+                day: 'numeric',
+                month: 'short',
+                year: '2-digit'
+            });
+
+            return {
+                startMs: start.getTime(),
+                endMs: end.getTime(),
+                retDate,
+                retTime,
+                formattedReturn: `${thaiDate} เวลา ${retTime} น.`
+            };
+        }
+
+        function calculateBasePrice(camera, pkgId, customDays = 4) {
+            if (!camera) return 0;
+            if (pkgId === 'custom') {
+                const days = Math.max(4, parseInt(customDays) || 4);
+                return camera.rates['3d'] + (days - 3) * (camera.extraDayRate || 180);
+            }
+            return camera.rates[pkgId] || camera.rates['1d'];
+        }
+
+        function calculateFlashAddonPrice(camera, pkgId, customDays = 4, flashChecked = false) {
+            if (!camera || !camera.flashAddonPerDay || !flashChecked) return 0;
+            const daysCount = getRentalDaysCount(pkgId, customDays);
+            return daysCount * camera.flashAddonPerDay;
+        }
+
+        function calculateTotalPrice(camera, pkgId, customDays = 4, flashChecked = false) {
+            return calculateBasePrice(camera, pkgId, customDays) +
+                   calculateFlashAddonPrice(camera, pkgId, customDays, flashChecked);
+        }
+
+        function findConflictingBooking(cameraId, startMs, endMs, ignoreBookingId = null) {
+            if (!startMs || !endMs) return null;
+            return bookings.find(b => {
+                if (b.cameraId !== cameraId) return false;
+                if (b.status === 'cancelled' || b.status === 'returned') return false;
+                if (ignoreBookingId && b.id === ignoreBookingId) return false;
+
+                const bStart = new Date(`${b.pickupDate}T${b.pickupTime}:00`).getTime();
+                const bEnd = new Date(`${b.returnDate}T${b.returnTime}:00`).getTime();
+                if (isNaN(bStart) || isNaN(bEnd)) return false;
+
+                return startMs < bEnd && endMs > bStart;
+            }) || null;
+        }
+
+        function getDayOccupancy(cameraId, dateStr) {
+            const dayStart = new Date(`${dateStr}T00:00:00`).getTime();
+            const dayEnd = new Date(`${dateStr}T23:59:59`).getTime();
+
+            const matching = bookings.filter(b => {
+                if (b.cameraId !== cameraId) return false;
+                if (b.status === 'cancelled' || b.status === 'returned') return false;
+                const bStart = new Date(`${b.pickupDate}T${b.pickupTime}:00`).getTime();
+                const bEnd = new Date(`${b.returnDate}T${b.returnTime}:00`).getTime();
+                return dayStart < bEnd && dayEnd > bStart;
+            });
+
+            if (matching.length === 0) return 'free';
+            const coversFullDay = matching.some(b => {
+                const bStart = new Date(`${b.pickupDate}T${b.pickupTime}:00`).getTime();
+                const bEnd = new Date(`${b.returnDate}T${b.returnTime}:00`).getTime();
+                return bStart <= dayStart && bEnd >= dayEnd;
+            });
+            return coversFullDay ? 'busy' : 'partial';
+        }
+
+        // ==================================================================
+        // 5. CUSTOM SVG CAMERA ILLUSTRATIONS FOR ALL 25 MODELS
+        // ==================================================================
+        function renderCameraArtwork(cam) {
+            if (cam.customCameraImg) {
+                return `
+                    <div class="relative w-36 h-36 sm:w-40 sm:h-40 mx-auto rounded-2xl overflow-hidden pearl-ring bg-white">
+                        <img src="${cam.customCameraImg}" alt="${cam.name}" class="w-full h-full object-cover">
+                    </div>
+                `;
+            }
+
+            // Ricoh GR IIIX Urban Edition (with F1 flash on top & blue lens ring)
+            if (cam.id === 'ricohgr3x') {
+                return `
+                <svg viewBox="0 0 220 185" class="w-40 h-36 sm:w-44 sm:h-40 mx-auto drop-shadow-lg float-cute">
+                    <rect x="78" y="16" width="54" height="24" rx="5" fill="#18181b" stroke="#52525b" stroke-width="1.5"/>
+                    <rect x="86" y="21" width="38" height="14" rx="2" fill="#e4e4e7"/>
+                    <rect x="92" y="40" width="26" height="6" rx="2" fill="#3f3f46"/>
+                    <rect x="22" y="48" width="176" height="106" rx="14" fill="#27272a" stroke="#09090b" stroke-width="2"/>
+                    <rect x="24" y="54" width="44" height="94" rx="10" fill="#3f3f46"/>
+                    <circle cx="126" cy="101" r="37" fill="#18181b" stroke="#3b82f6" stroke-width="2.5"/>
+                    <circle cx="126" cy="101" r="25" fill="#09090b"/>
+                    <circle cx="126" cy="101" r="13" fill="#172554"/>
+                    <circle cx="121" cy="96" r="4" fill="rgba(147,197,253,0.75)"/>
+                    <text x="172" y="142" fill="#d4d4d8" font-size="9" font-weight="bold">GR</text>
+                </svg>`;
+            }
+
+            // Fuji XA2 (with flash unit above & silver/black mirrorless body)
+            if (cam.id === 'fujixa2') {
+                return `
+                <svg viewBox="0 0 220 185" class="w-40 h-36 sm:w-44 sm:h-40 mx-auto drop-shadow-lg float-cute">
+                    <rect x="64" y="14" width="48" height="28" rx="5" fill="#27272a" stroke="#52525b" stroke-width="1.5"/>
+                    <rect x="72" y="20" width="32" height="16" rx="2" fill="#f4f4f5"/>
+                    <rect x="22" y="48" width="176" height="98" rx="12" fill="#18181b" stroke="#09090b" stroke-width="2"/>
+                    <rect x="22" y="48" width="176" height="24" rx="10" fill="#d4d4d8"/>
+                    <text x="166" y="64" text-anchor="middle" fill="#18181b" font-size="8.5" font-weight="bold">X-A2</text>
+                    <circle cx="112" cy="102" r="36" fill="#27272a" stroke="#71717a" stroke-width="2"/>
+                    <circle cx="112" cy="102" r="24" fill="#09090b"/>
+                    <circle cx="112" cy="102" r="13" fill="#1e1b4b"/>
+                    <circle cx="107" cy="97" r="4" fill="rgba(255,255,255,0.75)"/>
+                </svg>`;
+            }
+
+            // iPhone 5 (Classic silver & white back)
+            if (cam.id === 'iphone5') {
+                return `
+                <svg viewBox="0 0 180 200" class="w-32 h-36 sm:w-36 sm:h-40 mx-auto drop-shadow-lg float-cute">
+                    <rect x="44" y="18" width="92" height="164" rx="16" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                    <rect x="52" y="42" width="76" height="116" fill="#f8fafc"/>
+                    <circle cx="62" cy="30" r="4" fill="#1e293b"/>
+                    <circle cx="74" cy="30" r="2.2" fill="#fef08a"/>
+                    <path d="M90 86 C85 86 82 90 82 95 C82 100 86 105 90 105 C94 105 98 100 98 95 C98 90 95 86 90 86 Z" fill="#1e293b"/>
+                    <text x="90" y="138" text-anchor="middle" fill="#64748b" font-size="8" font-weight="bold">iPhone</text>
+                </svg>`;
+            }
+
+            // Boxy classic compacts (a640, exz80, a580, coolpixl23, coolpixs3300)
+            const boxyIds = ['a640', 'exz80', 'a580', 'coolpixl23', 'coolpixs3300'];
+            if (boxyIds.includes(cam.id)) {
+                const isLightBody = ['a580', 'exz80', 'coolpixl23', 'coolpixs3300'].includes(cam.id);
+                const labelFill = isLightBody ? '#1e293b' : '#ffffff';
+                return `
+                <svg viewBox="0 0 220 175" class="w-40 h-36 sm:w-44 sm:h-40 mx-auto drop-shadow-lg float-cute">
+                    <defs>
+                        <linearGradient id="boxyGrad_${cam.id}" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="${cam.colorHex}"/>
+                            <stop offset="100%" stop-color="#18181b" stop-opacity="0.35"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="20" y="38" width="180" height="98" rx="14" fill="url(#boxyGrad_${cam.id})" stroke="#64748b" stroke-width="1.8"/>
+                    <rect x="64" y="33" width="22" height="6" rx="2" fill="#d4d4d8"/>
+                    <rect x="148" y="48" width="22" height="10" rx="2" fill="#f8fafc" stroke="#94a3b8"/>
+                    <text x="58" y="64" text-anchor="middle" fill="${labelFill}" font-weight="bold" font-size="10">${cam.name.split(' ')[0]}</text>
+                    <circle cx="128" cy="90" r="35" fill="#e4e4e7" stroke="#52525b" stroke-width="2"/>
+                    <circle cx="128" cy="90" r="24" fill="#27272a"/>
+                    <circle cx="128" cy="90" r="14" fill="#09090b"/>
+                    <circle cx="123" cy="85" r="3.5" fill="rgba(255,255,255,0.75)"/>
+                </svg>`;
+            }
+
+            // Slim vertical IXY / IXUS models (all remaining 17 models)
+            const isDarkBg = ['ixus80', 'ixus120', 'ixy3', 'ixy50s'].includes(cam.id);
+            const brandColor = isDarkBg ? '#ffffff' : '#1e293b';
+            const subColor = isDarkBg ? '#f5d0c5' : '#475569';
+            return `
+            <svg viewBox="0 0 200 200" class="w-36 h-36 sm:w-40 sm:h-40 mx-auto drop-shadow-lg float-cute">
+                <defs>
+                    <linearGradient id="slimGrad_${cam.id}" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${cam.colorHex}"/>
+                        <stop offset="100%" stop-color="#0f172a" stop-opacity="0.28"/>
+                    </linearGradient>
+                </defs>
+                <g transform="rotate(12 100 100)">
+                    <rect x="50" y="24" width="100" height="152" rx="16" fill="url(#slimGrad_${cam.id})" stroke="#64748b" stroke-width="1.8"/>
+                    <text x="100" y="55" text-anchor="middle" fill="${brandColor}" font-family="serif" font-weight="bold" font-size="12">Canon</text>
+                    <text x="100" y="70" text-anchor="middle" fill="${subColor}" font-size="7.5" font-weight="bold">${cam.name.replace('CANON ', '')}</text>
+                    <circle cx="100" cy="116" r="35" fill="#e4e4e7" stroke="#52525b" stroke-width="2"/>
+                    <circle cx="100" cy="116" r="24" fill="#27272a"/>
+                    <circle cx="100" cy="116" r="14" fill="#09090b"/>
+                    <circle cx="95" cy="111" r="4" fill="rgba(255,255,255,0.75)"/>
+                    <rect x="132" y="132" width="7" height="22" rx="2" fill="#f8fafc"/>
+                </g>
+            </svg>`;
+        }
+
+        // ==================================================================
+        // 6. RENDER CAMERA CATALOG (Poster Window Style)
+        // ==================================================================
+        function filterCatalog(mode) {
+            catalogFilter = mode;
+            document.querySelectorAll('.filter-chip').forEach(btn => {
+                btn.classList.remove('bg-pink-500', 'text-white', 'font-medium', 'shadow-xs');
+                btn.classList.add('bg-white', 'text-gray-600', 'border', 'border-pink-200', 'hover:bg-pink-50');
+            });
+            const active = document.getElementById('filter-' + mode);
+            if (active) {
+                active.classList.remove('bg-white', 'text-gray-600', 'border', 'border-pink-200', 'hover:bg-pink-50');
+                active.classList.add('bg-pink-500', 'text-white', 'font-medium', 'shadow-xs');
+            }
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('camera-grid');
+            if (!grid) return;
+
+            const query = (document.getElementById('catalog-search')?.value || '').trim().toLowerCase();
+            const todayStr = getRelativeDateStr(0);
+
+            const filtered = CAMERAS.filter(cam => {
+                const matchesCat = catalogFilter === 'all' || cam.category === catalogFilter;
+                const matchesQuery = !query ||
+                    cam.name.toLowerCase().includes(query) ||
+                    cam.subtitle.toLowerCase().includes(query) ||
+                    cam.vibeTag.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full y2k-window p-8 text-center space-y-2">
+                        <div class="text-3xl">🫧</div>
+                        <div class="font-semibold text-pink-800">ไม่พบรุ่นกล้องที่ค้นหา</div>
+                        <div class="text-xs text-gray-500">ลองพิมพ์คำค้นหาอื่นหรือกดดูกล้องทั้งหมดได้เลย</div>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(cam => {
+                const occToday = getDayOccupancy(cam.id, todayStr);
+                const statusBadge = occToday === 'free'
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200">● ว่างวันนี้</span>`
+                    : occToday === 'partial'
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-700 border border-amber-200">◐ มีคิวบางช่วงวันนี้</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700 border border-rose-200">● คิวเต็มวันนี้</span>`;
+
+                const specialTagHtml = cam.freeFlashLabel
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-pink-500 to-rose-400 text-white shadow-2xs">⚡ ${cam.freeFlashLabel}</span>`
+                    : cam.flashAddonPerDay
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-700 border border-purple-200">⚡ FLASH +${cam.flashAddonPerDay}/DAY</span>`
+                    : '';
+
+                const extraDayNote = cam.id === 'ricohgr3x'
+                    ? `<div class="text-[11px] font-semibold text-pink-600 pt-0.5">วันถัดไป +${cam.extraDayRate} บาท</div>`
+                    : '';
+
+                const reviewHtml = cam.reviews.map((rev, idx) => {
+                    const photoContent = rev.customImg
+                        ? `<img src="${rev.customImg}" alt="${rev.title}" class="w-full h-full object-cover">`
+                        : `
+                            <div class="w-full h-full tone-${rev.filter} flex flex-col items-center justify-between p-2 text-center relative">
+                                <span class="self-end text-[9px] px-1.5 py-0.5 rounded-full bg-white/75 text-gray-700 font-medium">Y2K</span>
+                                <div class="my-auto">
+                                    <div class="text-lg">📸</div>
+                                    <div class="text-[10px] font-bold text-gray-800 leading-tight mt-0.5">${rev.title}</div>
+                                </div>
+                                <div class="text-[9px] text-gray-700/90 leading-tight line-clamp-2 bg-white/65 rounded-md px-1 py-0.5 w-full">${rev.caption}</div>
+                            </div>
+                        `;
+
+                    return `
+                        <div class="group relative aspect-square rounded-xl overflow-hidden border-2 border-white shadow-sm bg-pink-50">
+                            ${photoContent}
+                            <button type="button" onclick="triggerPhotoUpload('${cam.id}', ${idx})"
+                                title="อัปโหลดรูปตัวอย่างของรุ่นนี้"
+                                class="opacity-0 group-hover:opacity-100 focus:opacity-100 transition absolute inset-x-1 bottom-1 py-1 rounded-lg bg-black/65 text-white text-[10px] font-medium cursor-pointer">
+                                📤 เปลี่ยนรูป
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                <article class="flex flex-col space-y-3">
+                    <!-- Model Title Header -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="y2k-outline-label text-xl sm:text-2xl font-bold tracking-wide">${cam.name}</h2>
+                                ${statusBadge}
+                                ${specialTagHtml}
+                            </div>
+                            <p class="text-xs text-pink-900/70 mt-0.5">${cam.subtitle} • <span class="font-medium text-pink-600">${cam.vibeTag}</span></p>
+                        </div>
+                        <button type="button" onclick="triggerPhotoUpload('${cam.id}', null)"
+                            class="text-[11px] px-2.5 py-1 rounded-full bg-white/85 hover:bg-white text-pink-700 border border-pink-200 font-medium cursor-pointer">
+                            🖼️ อัปโหลดรูปกล้อง
+                        </button>
+                    </div>
+
+                    <!-- Retro Y2K Browser Window -->
+                    <div class="y2k-window overflow-hidden">
+                        <div class="y2k-window-header px-3.5 py-2 flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-pink-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-200"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-purple-200"></span>
+                            </div>
+                            <span class="text-[11px] text-gray-500 font-medium">rate_card.window</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-12 items-center">
+                            <!-- Camera Visual Pane -->
+                            <div class="sm:col-span-6 p-4 sm:p-5 flex flex-col items-center justify-center bg-gradient-to-b from-white/70 to-pink-50/50 border-b sm:border-b-0 sm:border-r border-pink-100">
+                                ${renderCameraArtwork(cam)}
+                                <p class="mt-2 text-[11px] text-center text-gray-600 leading-relaxed max-w-[230px]">
+                                    ${cam.toneDesc}
+                                </p>
+                            </div>
+
+                            <!-- Hourly & Daily Rate Pane -->
+                            <div class="sm:col-span-6 p-4 sm:p-5 text-center space-y-2.5">
+                                <div>
+                                    <div class="y2k-outline-label text-base sm:text-lg font-bold">รายชั่วโมง</div>
+                                    <div class="mt-1 space-y-0.5 text-sm sm:text-base text-gray-700 font-medium">
+                                        <div>3 ชั่วโมง <span class="font-bold text-gray-900">${cam.rates['3h'].toLocaleString()}</span></div>
+                                        <div>5 ชั่วโมง <span class="font-bold text-gray-900">${cam.rates['5h'].toLocaleString()}</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="pt-1 border-t border-pink-100">
+                                    <div class="y2k-outline-label text-base sm:text-lg font-bold">รายวัน</div>
+                                    <div class="mt-1 space-y-0.5 text-sm sm:text-base text-gray-700 font-medium">
+                                        <div>1 วัน <span class="font-bold text-gray-900">${cam.rates['1d'].toLocaleString()}</span></div>
+                                        <div>2 วัน <span class="font-bold text-gray-900">${cam.rates['2d'].toLocaleString()}</span></div>
+                                        <div>3 วัน <span class="font-bold text-gray-900">${cam.rates['3d'].toLocaleString()}</span></div>
+                                        ${extraDayNote}
+                                    </div>
+                                </div>
+
+                                <button type="button" onclick="selectCameraAndBook('${cam.id}')"
+                                    class="mt-2 w-full py-2 px-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-400 text-white text-xs sm:text-sm font-bold shadow-sm hover:opacity-95 active:scale-[0.99] transition cursor-pointer">
+                                    จองคิวรุ่นนี้เลย 💖
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REVIEW SECTION -->
+                    <div class="px-1">
+                        <div class="text-center text-[11px] font-semibold tracking-wider text-pink-800/75 uppercase mb-2">
+                            REVIEW ${cam.name}
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            ${reviewHtml}
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function selectCameraAndBook(cameraId) {
+            selectedCameraId = cameraId;
+            if (cameraId !== 'fujixa2') {
+                includeFujiFlashAddon = false;
+            }
+            switchTab('booking');
+            showToast(`เลือกรุ่น ${CAMERAS.find(c => c.id === cameraId)?.name || ''} แล้ว 📷`);
+        }
+
+        // ==================================================================
+        // 7. PHOTO UPLOAD HANDLER
+        // ==================================================================
+        function triggerPhotoUpload(cameraId, reviewIndex) {
+            uploadTarget = { cameraId, reviewIndex };
+            const input = document.getElementById('photo-upload-input');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file || !uploadTarget) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const cam = CAMERAS.find(c => c.id === uploadTarget.cameraId);
+                if (!cam) return;
+
+                if (uploadTarget.reviewIndex === null || uploadTarget.reviewIndex === undefined) {
+                    cam.customCameraImg = e.target.result;
+                    showToast(`อัปเดตรูปกล้อง ${cam.name} แล้ว ✨`);
+                } else if (cam.reviews[uploadTarget.reviewIndex]) {
+                    cam.reviews[uploadTarget.reviewIndex].customImg = e.target.result;
+                    showToast(`อัปเดตรูปรีวิวของ ${cam.name} แล้ว 📸`);
+                }
+                renderCatalog();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ==================================================================
+        // 8. BOOKING FORM, REAL-TIME CALENDAR & QUEUE MANAGEMENT
+        // ==================================================================
+        function renderBookingCameraSelector() {
+            const container = document.getElementById('booking-camera-selector');
+            if (!container) return;
+
+            container.innerHTML = CAMERAS.map(cam => {
+                const isSelected = cam.id === selectedCameraId;
+                return `
+                    <button type="button" onclick="chooseBookingCamera('${cam.id}')"
+                        class="p-2.5 rounded-2xl border text-left transition flex items-center gap-2.5 cursor-pointer ${
+                            isSelected
+                                ? 'bg-pink-50 border-pink-400 ring-2 ring-pink-300/60'
+                                : 'bg-white border-pink-100 hover:border-pink-300'
+                        }">
+                        <span class="w-4 h-4 rounded-full shrink-0 border border-black/15" style="background:${cam.colorHex}"></span>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-gray-800 truncate">${cam.name}</div>
+                            <div class="text-[11px] text-pink-600 font-medium">1 วัน ${cam.rates['1d'].toLocaleString()} บ. • 3 ชม. ${cam.rates['3h'].toLocaleString()} บ.</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function chooseBookingCamera(cameraId) {
+            selectedCameraId = cameraId;
+            if (cameraId !== 'fujixa2') {
+                includeFujiFlashAddon = false;
+            }
+            renderBookingCameraSelector();
+            renderPackageButtons();
+            renderSpecialCameraPerk();
+            updateBookingCalculation();
+            renderAvailabilityCalendar();
+            renderSelectedCameraQueues();
+        }
+
+        function renderPackageButtons() {
+            const container = document.getElementById('package-buttons');
+            const cam = CAMERAS.find(c => c.id === selectedCameraId) || CAMERAS[0];
+            if (!container) return;
+
+            container.innerHTML = PACKAGES.map(pkg => {
+                const active = pkg.id === selectedPackageId;
+                const priceLabel = pkg.id === 'custom'
+                    ? `3วัน+${cam.extraDayRate}/วัน`
+                    : `${cam.rates[pkg.id].toLocaleString()} บ.`;
+                return `
+                    <button type="button" onclick="choosePackage('${pkg.id}')"
+                        class="p-2 rounded-xl border text-center transition cursor-pointer ${
+                            active
+                                ? 'bg-pink-500 text-white border-pink-500 shadow-xs'
+                                : 'bg-white text-gray-700 border-pink-200 hover:bg-pink-50'
+                        }">
+                        <div class="text-xs font-bold">${pkg.label}</div>
+                        <div class="text-[10px] ${active ? 'text-pink-100' : 'text-pink-600 font-semibold'}">${priceLabel}</div>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('custom-days-wrapper').classList.toggle('hidden', selectedPackageId !== 'custom');
+        }
+
+        function renderSpecialCameraPerk() {
+            const box = document.getElementById('special-camera-perk');
+            const cam = CAMERAS.find(c => c.id === selectedCameraId) || CAMERAS[0];
+            if (!box) return;
+
+            if (cam.id === 'ricohgr3x') {
+                box.classList.remove('hidden');
+                box.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-pink-700">⚡ สิทธิพิเศษ RICOH GR IIIX URBAN EDITION: แถมฟรีแฟลช F1!</span>
+                        <span class="px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 font-semibold text-[11px]">ฟรีในเซ็ต</span>
+                    </div>
+                    <p class="text-[11px] text-gray-600 mt-1">เรทวันถัดไป +${cam.extraDayRate} บาท/วัน</p>
+                `;
+            } else if (cam.id === 'fujixa2') {
+                box.classList.remove('hidden');
+                box.innerHTML = `
+                    <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
+                        <span class="font-semibold text-gray-800">⚡ เพิ่มแฟลชเสริม FUJI XA2 (FLASH +${cam.flashAddonPerDay}/DAY)</span>
+                        <input id="book-fuji-flash" type="checkbox" ${includeFujiFlashAddon ? 'checked' : ''}
+                            onchange="toggleFujiFlash(this.checked)"
+                            class="w-4 h-4 accent-pink-500 cursor-pointer">
+                    </label>
+                `;
+            } else {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+            }
+        }
+
+        function toggleFujiFlash(checked) {
+            includeFujiFlashAddon = checked;
+            updateBookingCalculation();
+        }
+
+        function choosePackage(pkgId) {
+            selectedPackageId = pkgId;
+            renderPackageButtons();
+            updateBookingCalculation();
+        }
+
+        function updateBookingCalculation() {
+            const cam = CAMERAS.find(c => c.id === selectedCameraId) || CAMERAS[0];
+            const pDate = document.getElementById('book-pickup-date')?.value || '';
+            const pTime = document.getElementById('book-pickup-time')?.value || '';
+            const customDays = document.getElementById('book-custom-days')?.value || 4;
+
+            const calc = calculateReturnDateTime(pDate, pTime, selectedPackageId, customDays);
+            const addonPrice = calculateFlashAddonPrice(cam, selectedPackageId, customDays, includeFujiFlashAddon);
+            const totalPrice = calculateTotalPrice(cam, selectedPackageId, customDays, includeFujiFlashAddon);
+
+            const retEl = document.getElementById('calc-return-display');
+            const addonLineEl = document.getElementById('calc-addon-line');
+            const addonAmtEl = document.getElementById('calc-addon-amount');
+            const priceEl = document.getElementById('calc-price-display');
+
+            if (retEl) retEl.textContent = calc.formattedReturn;
+            if (addonLineEl && addonAmtEl) {
+                if (cam.id === 'fujixa2' && includeFujiFlashAddon && addonPrice > 0) {
+                    addonLineEl.classList.remove('hidden');
+                    addonAmtEl.textContent = `+${addonPrice.toLocaleString()} บาท`;
+                } else {
+                    addonLineEl.classList.add('hidden');
+                }
+            }
+            if (priceEl) priceEl.textContent = `${totalPrice.toLocaleString()} บาท`;
+
+            const statusBox = document.getElementById('availability-status-box');
+            const statusText = document.getElementById('availability-status-text');
+            const submitBtn = document.getElementById('submit-booking-btn');
+
+            const conflict = findConflictingBooking(cam.id, calc.startMs, calc.endMs);
+
+            if (conflict) {
+                if (statusBox) {
+                    statusBox.className = 'rounded-xl p-3 text-xs sm:text-sm font-medium flex items-center gap-2 bg-rose-50 text-rose-700 border border-rose-200';
+                }
+                if (statusText) {
+                    statusText.textContent = `คิวชนกับ #${conflict.id} (${conflict.pickupDate} ${conflict.pickupTime} - ${conflict.returnDate} ${conflict.returnTime}) กรุณาเลือกวันหรือเวลาอื่น`;
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            } else {
+                if (statusBox) {
+                    statusBox.className = 'rounded-xl p-3 text-xs sm:text-sm font-medium flex items-center gap-2 bg-emerald-50 text-emerald-700 border border-emerald-200';
+                }
+                if (statusText) {
+                    statusText.textContent = `คิวว่างพร้อมจอง! รุ่น ${cam.name} ในช่วงเวลาที่เลือกสามารถจองได้เลย`;
+                }
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+            }
+        }
+
+        function renderAvailabilityCalendar() {
+            const grid = document.getElementById('availability-calendar-grid');
+            const badge = document.getElementById('calendar-cam-badge');
+            const cam = CAMERAS.find(c => c.id === selectedCameraId) || CAMERAS[0];
+            if (!grid) return;
+
+            if (badge) badge.textContent = cam.name.replace(/^CANON\s+/, '');
+
+            const selectedDate = document.getElementById('book-pickup-date')?.value || '';
+            const items = [];
+
+            for (let i = 0; i < 14; i++) {
+                const dateStr = getRelativeDateStr(i);
+                const dObj = new Date(`${dateStr}T12:00:00`);
+                const label = dObj.toLocaleDateString('th-TH', {
+                    weekday: 'short',
+                    day: 'numeric',
+                    month: 'short'
+                });
+                const occ = getDayOccupancy(cam.id, dateStr);
+                const isPicked = selectedDate === dateStr;
+
+                let stateClasses = 'bg-emerald-50/90 border-emerald-200 text-emerald-800 hover:bg-emerald-100';
+                let statusLabel = 'ว่าง';
+                if (occ === 'partial') {
+                    stateClasses = 'bg-amber-50 border-amber-300 text-amber-800 hover:bg-amber-100';
+                    statusLabel = 'มีคิวบางช่วง';
+                } else if (occ === 'busy') {
+                    stateClasses = 'bg-rose-100 border-rose-300 text-rose-800';
+                    statusLabel = 'คิวเต็ม';
+                }
+
+                items.push(`
+                    <button type="button" onclick="pickCalendarDate('${dateStr}')"
+                        class="p-2.5 rounded-xl border text-left transition cursor-pointer ${stateClasses} ${isPicked ? 'ring-2 ring-pink-500' : ''}">
+                        <div class="text-xs font-bold">${label} ${i === 0 ? '<span class="text-[10px] font-normal">(วันนี้)</span>' : ''}</div>
+                        <div class="text-[11px] font-medium mt-0.5">${statusLabel}</div>
+                    </button>
+                `);
+            }
+
+            grid.innerHTML = items.join('');
+        }
+
+        function pickCalendarDate(dateStr) {
+            const dateInput = document.getElementById('book-pickup-date');
+            if (dateInput) {
+                dateInput.value = dateStr;
+                updateBookingCalculation();
+                renderAvailabilityCalendar();
+                showToast(`เลือกวันที่รับกล้อง ${dateStr} แล้ว 🗓️`);
+            }
+        }
+
+        function renderSelectedCameraQueues() {
+            const container = document.getElementById('selected-camera-queues');
+            const countEl = document.getElementById('selected-cam-queue-count');
+            if (!container) return;
+
+            const activeQueues = bookings.filter(b =>
+                b.cameraId === selectedCameraId && b.status !== 'cancelled'
+            );
+
+            if (countEl) countEl.textContent = `${activeQueues.length} คิว`;
+
+            if (activeQueues.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-6 text-xs text-gray-500">
+                        ยังไม่มีคิวที่จองไว้สำหรับรุ่นนี้ ว่างยาวๆ เลย ✨
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = activeQueues.map(b => `
+                <div class="p-3 rounded-xl bg-pink-50/70 border border-pink-200/80 flex items-center justify-between gap-2 text-xs">
+                    <div>
+                        <div class="font-bold text-gray-800">#${b.id} • ${b.customerName} <span class="text-pink-600">(${b.packageLabel})</span></div>
+                        <div class="text-gray-600 mt-0.5">รับ: ${b.pickupDate} ${b.pickupTime} → คืน: ${b.returnDate} ${b.returnTime}</div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                        b.status === 'returned'
+                            ? 'bg-slate-200 text-slate-700'
+                            : 'bg-pink-200/80 text-pink-800'
+                    }">${b.status === 'returned' ? 'คืนแล้ว' : 'จองแล้ว'}</span>
+                </div>
+            `).join('');
+        }
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+
+            const cam = CAMERAS.find(c => c.id === selectedCameraId) || CAMERAS[0];
+            const pDate = document.getElementById('book-pickup-date').value;
+            const pTime = document.getElementById('book-pickup-time').value;
+            const customDays = document.getElementById('book-custom-days').value;
+            const calc = calculateReturnDateTime(pDate, pTime, selectedPackageId, customDays);
+
+            const conflict = findConflictingBooking(cam.id, calc.startMs, calc.endMs);
+            if (conflict) {
+                showToast(`คิวชนกับ #${conflict.id} กรุณาเปลี่ยนวันหรือเวลารับกล้อง`, '⚠️');
+                return;
+            }
+
+            const pkgObj = PACKAGES.find(p => p.id === selectedPackageId);
+            let pkgLabel = selectedPackageId === 'custom'
+                ? `${customDays} วัน (รายวัน)`
+                : `${pkgObj.fullLabel} (${pkgObj.type})`;
+
+            const flashActive = cam.id === 'fujixa2' && includeFujiFlashAddon;
+            if (cam.freeFlashLabel) {
+                pkgLabel += ` • ${cam.freeFlashLabel}`;
+            } else if (flashActive) {
+                pkgLabel += ` + FLASH +${cam.flashAddonPerDay}/DAY`;
+            }
+
+            const newBooking = {
+                id: 'PP-' + Math.floor(1000 + Math.random() * 9000),
+                cameraId: cam.id,
+                cameraName: cam.name,
+                packageId: selectedPackageId,
+                packageLabel: pkgLabel,
+                flashAddon: flashActive,
+                pickupDate: pDate,
+                pickupTime: pTime,
+                returnDate: calc.retDate,
+                returnTime: calc.retTime,
+                price: calculateTotalPrice(cam, selectedPackageId, customDays, flashActive),
+                customerName: document.getElementById('book-name').value.trim(),
+                phone: document.getElementById('book-phone').value.trim(),
+                social: document.getElementById('book-social').value.trim(),
+                delivery: document.getElementById('book-delivery').value,
+                note: document.getElementById('book-note').value.trim(),
+                status: 'confirmed',
+                createdAt: new Date().toISOString()
+            };
+
+            bookings.unshift(newBooking);
+            saveBookings();
+
+            renderAvailabilityCalendar();
+            renderSelectedCameraQueues();
+            renderHistoryTable();
+            renderCatalog();
+            updateBookingCalculation();
+
+            openReceiptModal(newBooking);
+            showToast(`จองคิว ${cam.name} สำเร็จแล้ว! (#${newBooking.id})`);
+        }
+
+        // ==================================================================
+        // 9. BOOKING RECEIPT MODAL & COPY TO CLIPBOARD
+        // ==================================================================
+        function openReceiptModal(booking) {
+            const modal = document.getElementById('receipt-modal');
+            const box = document.getElementById('receipt-card-content');
+            if (!modal || !box) return;
+
+            box.innerHTML = `
+                <div class="flex items-center justify-between border-b border-pink-200 pb-2">
+                    <span class="font-bold text-pink-700">รหัสคิว: #${booking.id}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">ยืนยันคิวเรียบร้อย</span>
+                </div>
+                <div class="space-y-1 text-gray-700">
+                    <div><b>รุ่นกล้อง:</b> ${booking.cameraName}</div>
+                    <div><b>แพ็กเกจ:</b> ${booking.packageLabel}</div>
+                    <div><b>วัน-เวลารับ:</b> ${booking.pickupDate} เวลา ${booking.pickupTime} น.</div>
+                    <div><b>วัน-เวลาคืน:</b> ${booking.returnDate} เวลา ${booking.returnTime} น.</div>
+                    <div><b>ผู้จอง:</b> ${booking.customerName} (${booking.phone})</div>
+                    ${booking.social ? `<div><b>IG / LINE:</b> ${booking.social}</div>` : ''}
+                    <div><b>วิธีรับ-คืน:</b> ${booking.delivery}</div>
+                    ${booking.note ? `<div><b>หมายเหตุ:</b> ${booking.note}</div>` : ''}
+                </div>
+                <div class="pt-2 border-t border-pink-200 flex items-center justify-between font-bold text-base text-rose-500">
+                    <span>ยอดค่าเช่าประเมิน</span>
+                    <span>${Number(booking.price).toLocaleString()} บาท</span>
+                </div>
+            `;
+
+            lastReceiptText = [
+                `🎀 PHONGPOY RENTAL — ใบจองคิวกล้องดิจิตอล`,
+                `รหัสคิว: #${booking.id}`,
+                `รุ่นกล้อง: ${booking.cameraName}`,
+                `แพ็กเกจ: ${booking.packageLabel}`,
+                `รับกล้อง: ${booking.pickupDate} เวลา ${booking.pickupTime} น.`,
+                `คืนกล้อง: ${booking.returnDate} เวลา ${booking.returnTime} น.`,
+                `ผู้จอง: ${booking.customerName} (${booking.phone})`,
+                booking.social ? `IG/LINE: ${booking.social}` : null,
+                `วิธีรับ-คืน: ${booking.delivery}`,
+                booking.note ? `หมายเหตุ: ${booking.note}` : null,
+                `ยอดรวม: ${Number(booking.price).toLocaleString()} บาท`
+            ].filter(Boolean).join('\n');
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeReceiptModal() {
+            const modal = document.getElementById('receipt-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function copyReceiptText() {
+            if (!lastReceiptText) return;
+            const textarea = document.createElement('textarea');
+            textarea.value = lastReceiptText;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('คัดลอกใบจองคิวแล้ว นำไปวางใน LINE หรือ IG ได้เลย 📋');
+            } catch (err) {
+                showToast('ไม่สามารถคัดลอกอัตโนมัติได้', '⚠️');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // ==================================================================
+        // 10. BOOKING HISTORY MANAGEMENT
+        // ==================================================================
+        function populateHistoryCameraFilter() {
+            const sel = document.getElementById('history-camera-filter');
+            if (!sel) return;
+            sel.innerHTML = `<option value="all">ทุกรุ่นกล้อง (25 รุ่น)</option>` +
+                CAMERAS.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+        }
+
+        function renderHistoryTable() {
+            const container = document.getElementById('history-list-container');
+            if (!container) return;
+
+            const camFilter = document.getElementById('history-camera-filter')?.value || 'all';
+            const statusFilter = document.getElementById('history-status-filter')?.value || 'all';
+
+            const filtered = bookings.filter(b => {
+                const matchCam = camFilter === 'all' || b.cameraId === camFilter;
+                const matchStatus = statusFilter === 'all' || b.status === statusFilter;
+                return matchCam && matchStatus;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 space-y-2">
+                        <div class="text-3xl">🌸</div>
+                        <div class="text-sm font-semibold text-pink-800">ยังไม่มีรายการจองในหมวดนี้</div>
+                        <button onclick="switchTab('booking')" class="mt-2 px-4 py-2 rounded-full bg-pink-500 text-white text-xs font-semibold cursor-pointer">
+                            ไปจองคิวกล้องเลย
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(b => {
+                const statusInfo = b.status === 'returned'
+                    ? { label: 'คืนกล้องแล้ว', cls: 'bg-slate-100 text-slate-700 border-slate-200' }
+                    : b.status === 'cancelled'
+                    ? { label: 'ยกเลิกคิว', cls: 'bg-rose-100 text-rose-700 border-rose-200' }
+                    : { label: 'จองคิวแล้ว', cls: 'bg-emerald-100 text-emerald-700 border-emerald-200' };
+
+                return `
+                    <div class="p-4 rounded-2xl bg-white border border-pink-100 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="space-y-1 text-xs sm:text-sm">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-bold text-pink-700">#${b.id}</span>
+                                <span class="font-bold text-gray-800">${b.cameraName}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${statusInfo.cls}">${statusInfo.label}</span>
+                            </div>
+                            <div class="text-gray-600 text-xs">
+                                แพ็กเกจ: <b>${b.packageLabel}</b> • ยอด <b>${Number(b.price).toLocaleString()} บาท</b>
+                            </div>
+                            <div class="text-gray-600 text-xs">
+                                รับ: <b>${b.pickupDate} ${b.pickupTime}</b> → คืน: <b>${b.returnDate} ${b.returnTime}</b>
+                            </div>
+                            <div class="text-gray-500 text-xs">
+                                ผู้จอง: ${b.customerName} (${b.phone}) • ${b.delivery}
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button onclick='openReceiptModal(${JSON.stringify(b)})'
+                                class="px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 text-xs font-semibold cursor-pointer">
+                                🧾 ใบจอง
+                            </button>
+                            ${b.status === 'confirmed' ? `
+                                <button onclick="updateBookingStatus('${b.id}', 'returned')"
+                                    class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold cursor-pointer">
+                                    ✓ คืนกล้องแล้ว
+                                </button>
+                                <button onclick="updateBookingStatus('${b.id}', 'cancelled')"
+                                    class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold cursor-pointer">
+                                    ✕ ยกเลิกคิว
+                                </button>
+                            ` : ''}
+                            <button onclick="deleteBookingRecord('${b.id}')"
+                                class="px-2.5 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs font-semibold cursor-pointer">
+                                ลบ
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateBookingStatus(bookingId, newStatus) {
+            const target = bookings.find(b => b.id === bookingId);
+            if (!target) return;
+            target.status = newStatus;
+            saveBookings();
+            renderHistoryTable();
+            renderAvailabilityCalendar();
+            renderSelectedCameraQueues();
+            renderCatalog();
+            updateBookingCalculation();
+            showToast(`อัปเดตสถานะคิว #${bookingId} เรียบร้อยแล้ว`);
+        }
+
+        function deleteBookingRecord(bookingId) {
+            bookings = bookings.filter(b => b.id !== bookingId);
+            saveBookings();
+            renderHistoryTable();
+            renderAvailabilityCalendar();
+            renderSelectedCameraQueues();
+            renderCatalog();
+            updateBookingCalculation();
+            showToast(`ลบรายการ #${bookingId} แล้ว`);
+        }
+
+        // ==================================================================
+        // 11. CAMERA FINDER QUIZ MODAL
+        // ==================================================================
+        function openQuizModal() {
+            const modal = document.getElementById('quiz-modal');
+            const body = document.getElementById('quiz-body');
+            if (!modal || !body) return;
+
+            const choices = [
+                { id: 'ricohgr3x', title: '⚡ สตรีทระดับโปร แถมฟรีแฟลช F1 ถ่ายคมชัดมีมิติ', sub: 'RICOH GR IIIX URBAN EDITION' },
+                { id: 'fujixa2', title: '📷 โทนฟูจิละมุนละไม ถ่ายคาเฟ่สวย (แฟลชเสริม +50/DAY)', sub: 'FUJI XA2' },
+                { id: 'ixy510', title: '✨ ผิวโกลว์คุณหนู แชมเปญโกลด์สุดหรู', sub: 'CANON IXY 510 IS' },
+                { id: 'exz80', title: '🌸 สายหวานฟรุ้งฟริ้ง ชมพูโรสโกลด์ ราคาน่ารัก', sub: 'CASIO EX Z80' },
+                { id: 'ixus80', title: '🤎 ละมุนเกาหลีเกาใจ บอดี้ช็อกโกแลตสุดฮิต', sub: 'CANON IXUS 80 IS' },
+                { id: 'ixy3', title: '❤️ แดงเบอร์กันดีสุดฮอต สายสตรีท & คาเฟ่', sub: 'CANON IXY 3 (IXUS 500 HS)' },
+                { id: 'ixy10s', title: '💜 ม่วงพาสเทลแรร์ไอเทม น่ารักละมุนไม่ซ้ำใคร', sub: 'CANON IXY 10 S' },
+                { id: 'ixy30s', title: '💛 เหลืองมัสตาร์ดสดใสสะดุดตา ไวบ์คาเฟ่', sub: 'CANON IXY 30 S' },
+                { id: 'iphone5', title: '🍏 Y2K / Early 2010s ไอคอนิก ราคาย่อมเยาเริ่มต้น 100 บ.', sub: 'IPHONE 5' }
+            ];
+
+            body.innerHTML = `
+                <p class="text-xs sm:text-sm text-gray-700 font-medium">
+                    เลือกไวบ์หรือสไตล์ที่ใช่สำหรับคุณจาก 25 รุ่นของร้าน ✨
+                </p>
+                <div class="space-y-2">
+                    ${choices.map(ch => `
+                        <button onclick="showQuizResult('${ch.id}')" class="w-full p-3 rounded-2xl bg-pink-50/80 hover:bg-pink-100 border border-pink-200 text-left transition cursor-pointer">
+                            <div class="text-xs sm:text-sm font-bold text-gray-900">${ch.title}</div>
+                            <div class="text-[11px] text-pink-600 font-medium">${ch.sub}</div>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+        }
+
+        function showQuizResult(cameraId) {
+            const cam = CAMERAS.find(c => c.id === cameraId) || CAMERAS[0];
+            const body = document.getElementById('quiz-body');
+            if (!body) return;
+
+            body.innerHTML = `
+                <div class="bg-pink-50/80 rounded-2xl p-4 border border-pink-200 space-y-3 text-center">
+                    <div class="text-xs font-semibold text-pink-600">รุ่นที่ใช่สำหรับคุณคือ...</div>
+                    <div class="text-xl font-bold text-gray-900">${cam.name}</div>
+                    <div class="max-w-[160px] mx-auto">${renderCameraArtwork(cam)}</div>
+                    <p class="text-xs text-gray-700 leading-relaxed">${cam.toneDesc}</p>
+                    <div class="text-xs font-semibold text-pink-700 bg-white rounded-xl py-2 px-3 border border-pink-100">
+                        3 ชม. ${cam.rates['3h'].toLocaleString()} บ. • 5 ชม. ${cam.rates['5h'].toLocaleString()} บ. • 1 วัน ${cam.rates['1d'].toLocaleString()} บ.
+                    </div>
+                </div>
+                <div class="flex gap-2.5">
+                    <button onclick="openQuizModal()" class="px-4 py-2.5 rounded-xl bg-pink-100 text-pink-800 text-xs sm:text-sm font-semibold cursor-pointer">
+                        ทำควิซใหม่
+                    </button>
+                    <button onclick="closeQuizModal(); selectCameraAndBook('${cam.id}');" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-rose-400 text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
+                        จองคิว ${cam.name} เลย 💖
+                    </button>
+                </div>
+            `;
+        }
+
+        function closeQuizModal() {
+            const modal = document.getElementById('quiz-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        // ==================================================================
+        // 12. INITIALIZATION
+        // ==================================================================
+        function initApp() {
+            loadBookings();
+            updateHistoryBadge();
+            populateHistoryCameraFilter();
+
+            const dateInput = document.getElementById('book-pickup-date');
+            const timeInput = document.getElementById('book-pickup-time');
+            if (dateInput && !dateInput.value) {
+                dateInput.value = getRelativeDateStr(0);
+            }
+            if (timeInput && !timeInput.value) {
+                timeInput.value = '11:00';
+            }
+
+            renderCatalog();
+            renderBookingCameraSelector();
+            renderPackageButtons();
+            renderSpecialCameraPerk();
+            updateBookingCalculation();
+            renderAvailabilityCalendar();
+            renderSelectedCameraQueues();
+            renderHistoryTable();
+        }
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
