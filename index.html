@@ -2168,32 +2168,43 @@
         // ==================================================================
         // 12. INITIALIZATION
         // ==================================================================
-        function initApp() {
-            loadBookings();
-            updateHistoryBadge();
-            populateHistoryCameraFilter();
+        function applyRealtimeBookings(items) {
+  bookings = Array.isArray(items) ? items : [];
+  if (typeof updateHistoryBadge === 'function') updateHistoryBadge();
+  if (typeof populateHistoryCameraFilter === 'function') populateHistoryCameraFilter();
+  if (typeof updateBookingCalculation === 'function') updateBookingCalculation();
+  if (typeof renderAvailabilityCalendar === 'function') renderAvailabilityCalendar();
+  if (typeof renderSelectedCameraQueues === 'function') renderSelectedCameraQueues();
+  if (typeof renderHistoryTable === 'function') renderHistoryTable();
+}
 
-            const dateInput = document.getElementById('book-pickup-date');
-            const timeInput = document.getElementById('book-pickup-time');
-            if (dateInput && !dateInput.value) {
-                dateInput.value = getRelativeDateStr(0);
-            }
-            if (timeInput && !timeInput.value) {
-                timeInput.value = '11:00';
-            }
+function initApp() {
+  if (typeof loadBookings === 'function') loadBookings();
+  if (typeof updateHistoryBadge === 'function') updateHistoryBadge();
+  if (typeof populateHistoryCameraFilter === 'function') populateHistoryCameraFilter();
 
-            renderCatalog();
-            renderBookingCameraSelector();
-            renderPackageButtons();
-            renderSpecialCameraPerk();
-            updateBookingCalculation();
-            renderAvailabilityCalendar();
-            renderSelectedCameraQueues();
-            renderHistoryTable();
+  const dateInput = document.getElementById('book-pickup-date');
+  const timeInput = document.getElementById('book-pickup-time');
+  if (dateInput && !dateInput.value && typeof getRelativeDateStr === 'function') {
+    dateInput.value = getRelativeDateStr(0);
+  }
+  if (timeInput && !timeInput.value) {
+    timeInput.value = '11:00';
+  }
 
-            initRealtimeFirestore();
-        }
+  if (typeof renderCatalog === 'function') renderCatalog();
+  if (typeof renderBookingCameraSelector === 'function') renderBookingCameraSelector();
+  if (typeof renderPackageButtons === 'function') renderPackageButtons();
+  if (typeof renderSpecialCameraPerk === 'function') renderSpecialCameraPerk();
+  if (typeof updateBookingCalculation === 'function') updateBookingCalculation();
+  if (typeof renderAvailabilityCalendar === 'function') renderAvailabilityCalendar();
+  if (typeof renderSelectedCameraQueues === 'function') renderSelectedCameraQueues();
+  if (typeof renderHistoryTable === 'function') renderHistoryTable();
 
+  initRealtimeFirestore(applyRealtimeBookings);
+}
+
+window.onload = initApp;
         window.onload = initApp;
     </script>
 </body>
