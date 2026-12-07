@@ -820,7 +820,17 @@
         // 2. APPLICATION STATE & REAL-TIME FIRESTORE SYNC (+ LOCAL FALLBACK)
         // ==================================================================
         const STORAGE_KEY = 'phongpoy_rental_bookings_25_v1';
-        const DEFAULT_APP_ID = 'phongpoy-rental-25-models';
+        const FIRESTORE_COLLECTION_NAME = 'phongpoy_camera_bookings';
+        const USER_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyAvbauMF2lgI0BWkSSJnN6ekY5LcPaIybU",
+            authDomain: "jiwliwcamera-ca89d.firebaseapp.com",
+            projectId: "jiwliwcamera-ca89d",
+            storageBucket: "jiwliwcamera-ca89d.firebasestorage.app",
+            messagingSenderId: "710604616747",
+            appId: "1:710604616747:web:dfd87f029cb23a7070266e",
+            measurementId: "G-SX7KM9NPEE"
+        };
+
         let bookings = [];
         let selectedCameraId = 'ixy510';
         let selectedPackageId = '1d';
@@ -833,7 +843,8 @@
         let firestoreDb = null;
         let firestoreAuth = null;
         let firestoreUser = null;
-        let firestorePublicCol = null;
+        let firestoreBookingsCol = null;
+        let firestoreSdk = null;
         let unsubscribeBookingsListener = null;
         let isCloudSyncActive = false;
         let isSeedingDefaults = false;
@@ -945,17 +956,17 @@
             if (mode === 'live') {
                 if (badge) badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-2xs';
                 if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-                if (label) label.textContent = detailText || 'เรียลไทม์ข้ามทุกเครื่องเปิดใช้งานแล้ว (Firebase Firestore)';
-                if (histNote) histNote.textContent = '(ซิงก์คิวแบบเรียลไทม์ข้ามทุกเครื่องผ่านคลาวด์)';
+                if (label) label.textContent = detailText || 'ซิงก์คิวแบบเรียลไทม์ข้ามทุกเครื่องแล้ว (jiwliwcamera-ca89d)';
+                if (histNote) histNote.textContent = '(ซิงก์คิวแบบเรียลไทม์ข้ามทุกเครื่องผ่าน Firestore: jiwliwcamera-ca89d)';
             } else if (mode === 'fallback') {
                 if (badge) badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 shadow-2xs';
                 if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-                if (label) label.textContent = detailText || 'โหมดทดลองในเครื่อง (เพิ่ม Firebase Config เพื่อซิงก์ข้ามเครื่องสด)';
-                if (histNote) histNote.textContent = '(บันทึกในเครื่อง • เพิ่ม Firebase Config เพื่อซิงก์ข้ามเครื่อง)';
+                if (label) label.textContent = detailText || 'โหมดสำรองในเครื่อง (กำลังรอเชื่อมต่อ Firestore)';
+                if (histNote) histNote.textContent = '(บันทึกในเครื่อง • จะซิงก์เมื่อเชื่อมต่อ Firestore ได้)';
             } else {
                 if (badge) badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-pink-50 text-pink-800 border border-pink-200 shadow-2xs';
                 if (dot) dot.className = 'w-2 h-2 rounded-full bg-pink-400 animate-ping';
-                if (label) label.textContent = detailText || 'กำลังเชื่อมต่อระบบเรียลไทม์...';
+                if (label) label.textContent = detailText || 'กำลังเชื่อมต่อ Firestore (jiwliwcamera-ca89d)...';
             }
         }
 
@@ -970,92 +981,86 @@
 
         async function persistNewBooking(newBooking) {
             saveBookingsToLocal();
-            if (isCloudSyncActive && firestorePublicCol && firestoreUser) {
+            if (isCloudSyncActive && firestoreBookingsCol && firestoreSdk) {
                 try {
-                    const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
-                    await setDoc(doc(firestorePublicCol, newBooking.id), newBooking);
+                    const docRef = await firestoreSdk.addDoc(firestoreBookingsCol, newBooking);
+                    newBooking.firestoreDocId = docRef.id;
+                    saveBookingsToLocal();
                 } catch (err) {
-                    console.warn('Firestore write failed, kept in local preview:', err);
-                    showToast('บันทึกในเครื่องแล้ว (ขัดข้องชั่วคราวในการซิงก์คลาวด์)', '⚠️');
+                    console.warn('Firestore addDoc failed, kept in local cache:', err);
+                    showToast('บันทึกในเครื่องแล้ว (ขัดข้องชั่วคราวในการส่งขึ้น Firestore)', '⚠️');
                 }
             }
         }
 
         async function persistBookingUpdate(bookingObj) {
             saveBookingsToLocal();
-            if (isCloudSyncActive && firestorePublicCol && firestoreUser) {
+            if (isCloudSyncActive && firestoreBookingsCol && firestoreSdk) {
                 try {
-                    const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
-                    await setDoc(doc(firestorePublicCol, bookingObj.id), bookingObj, { merge: true });
+                    const targetDocId = bookingObj.firestoreDocId || bookingObj.id;
+                    await firestoreSdk.updateDoc(
+                        firestoreSdk.doc(firestoreDb, FIRESTORE_COLLECTION_NAME, targetDocId),
+                        { status: bookingObj.status }
+                    );
                 } catch (err) {
-                    console.warn('Firestore update failed:', err);
+                    console.warn('Firestore updateDoc failed:', err);
                 }
             }
         }
 
         async function persistBookingDelete(bookingId) {
+            const removed = bookings.find(b => b.id === bookingId);
             saveBookingsToLocal();
-            if (isCloudSyncActive && firestorePublicCol && firestoreUser) {
+            if (isCloudSyncActive && firestoreBookingsCol && firestoreSdk && removed) {
                 try {
-                    const { doc, deleteDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
-                    await deleteDoc(doc(firestorePublicCol, bookingId));
+                    const targetDocId = removed.firestoreDocId || removed.id;
+                    await firestoreSdk.deleteDoc(
+                        firestoreSdk.doc(firestoreDb, FIRESTORE_COLLECTION_NAME, targetDocId)
+                    );
                 } catch (err) {
-                    console.warn('Firestore delete failed:', err);
+                    console.warn('Firestore deleteDoc failed:', err);
                 }
             }
         }
 
         async function initRealtimeFirestore() {
-            setLiveSyncBadge('connecting', 'กำลังตรวจสอบการเชื่อมต่อเรียลไทม์...');
-
-            let parsedConfig = null;
-            try {
-                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    parsedConfig = typeof __firebase_config === 'string'
-                        ? JSON.parse(__firebase_config)
-                        : __firebase_config;
-                }
-            } catch (err) {
-                console.warn('Invalid __firebase_config:', err);
-            }
-
-            if (!parsedConfig || !parsedConfig.apiKey || !parsedConfig.projectId) {
-                isCloudSyncActive = false;
-                setLiveSyncBadge('fallback', 'โหมดทดลองในเครื่อง (เพิ่ม Firebase Config เพื่อซิงก์ข้ามเครื่องสด)');
-                return;
-            }
+            setLiveSyncBadge('connecting', 'กำลังเชื่อมต่อ Firestore (jiwliwcamera-ca89d)...');
 
             try {
-                const appId = typeof __app_id !== 'undefined' && __app_id ? __app_id : DEFAULT_APP_ID;
-                const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
-                const { getAuth, signInAnonymously, signInWithCustomToken } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
-                const { getFirestore, collection, doc, setDoc, onSnapshot } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+                const appMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+                const authMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+                const fsMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
 
-                const app = initializeApp(parsedConfig);
-                firestoreAuth = getAuth(app);
-                firestoreDb = getFirestore(app);
+                firestoreSdk = {
+                    collection: fsMod.collection,
+                    doc: fsMod.doc,
+                    addDoc: fsMod.addDoc,
+                    updateDoc: fsMod.updateDoc,
+                    deleteDoc: fsMod.deleteDoc,
+                    onSnapshot: fsMod.onSnapshot
+                };
 
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(firestoreAuth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(firestoreAuth);
+                const app = appMod.initializeApp(USER_FIREBASE_CONFIG);
+                firestoreAuth = authMod.getAuth(app);
+                firestoreDb = fsMod.getFirestore(app);
+
+                try {
+                    await authMod.signInAnonymously(firestoreAuth);
+                    firestoreUser = firestoreAuth.currentUser;
+                } catch (authErr) {
+                    console.warn('Anonymous auth fallback (proceeding with Firestore rules):', authErr);
                 }
 
-                firestoreUser = firestoreAuth.currentUser;
-                if (!firestoreUser) {
-                    throw new Error('Authentication did not return a user');
-                }
-
-                firestorePublicCol = collection(firestoreDb, 'artifacts', appId, 'public', 'data', 'camera_bookings');
+                firestoreBookingsCol = firestoreSdk.collection(firestoreDb, FIRESTORE_COLLECTION_NAME);
                 isCloudSyncActive = true;
-                setLiveSyncBadge('live', 'ซิงก์คิวแบบเรียลไทม์ข้ามทุกเครื่องแล้ว (Firestore Live)');
+                setLiveSyncBadge('live', 'ซิงก์คิวแบบเรียลไทม์ข้ามทุกเครื่องแล้ว (jiwliwcamera-ca89d)');
 
                 if (unsubscribeBookingsListener) {
                     unsubscribeBookingsListener();
                 }
 
-                unsubscribeBookingsListener = onSnapshot(
-                    firestorePublicCol,
+                unsubscribeBookingsListener = firestoreSdk.onSnapshot(
+                    firestoreBookingsCol,
                     async (snapshot) => {
                         if (snapshot.empty && !isSeedingDefaults) {
                             isSeedingDefaults = true;
@@ -1064,8 +1069,14 @@
                             saveBookingsToLocal();
                             refreshAllRealtimeViews();
                             for (const item of defaults) {
-                                await setDoc(doc(firestorePublicCol, item.id), item);
+                                try {
+                                    const createdRef = await firestoreSdk.addDoc(firestoreBookingsCol, item);
+                                    item.firestoreDocId = createdRef.id;
+                                } catch (seedErr) {
+                                    console.warn('Seed item skipped:', seedErr);
+                                }
                             }
+                            saveBookingsToLocal();
                             isSeedingDefaults = false;
                             return;
                         }
@@ -1074,7 +1085,10 @@
                         snapshot.forEach((docSnap) => {
                             const data = docSnap.data();
                             if (data && data.id) {
-                                cloudItems.push(data);
+                                cloudItems.push({
+                                    ...data,
+                                    firestoreDocId: docSnap.id
+                                });
                             }
                         });
 
@@ -1086,13 +1100,13 @@
                     (err) => {
                         console.warn('Firestore snapshot listener error:', err);
                         isCloudSyncActive = false;
-                        setLiveSyncBadge('fallback', 'สลับเป็นโหมดในเครื่องชั่วคราว (ตรวจสอบสิทธิ์ Firestore Rules)');
+                        setLiveSyncBadge('fallback', 'โหมดสำรองในเครื่อง (ตรวจสอบ Firestore Rules ของ jiwliwcamera-ca89d)');
                     }
                 );
             } catch (err) {
-                console.warn('Firebase initialization skipped / fallback to local:', err);
+                console.warn('Firebase initialization error, using local fallback:', err);
                 isCloudSyncActive = false;
-                setLiveSyncBadge('fallback', 'โหมดทดลองในเครื่อง (เพิ่ม Firebase Config เพื่อซิงก์ข้ามเครื่องสด)');
+                setLiveSyncBadge('fallback', 'โหมดสำรองในเครื่อง (ไม่สามารถเชื่อมต่อ Firestore ได้ชั่วคราว)');
             }
         }
 
@@ -1100,10 +1114,16 @@
             bookings = createDefaultBookings();
             saveBookingsToLocal();
             refreshAllRealtimeViews();
-            if (isCloudSyncActive && firestorePublicCol && firestoreUser) {
-                import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js').then(({ doc, setDoc }) => {
-                    bookings.forEach(item => setDoc(doc(firestorePublicCol, item.id), item));
-                }).catch(() => {});
+            if (isCloudSyncActive && firestoreBookingsCol && firestoreSdk) {
+                bookings.forEach(async (item) => {
+                    try {
+                        const ref = await firestoreSdk.addDoc(firestoreBookingsCol, item);
+                        item.firestoreDocId = ref.id;
+                        saveBookingsToLocal();
+                    } catch (e) {
+                        console.warn('Reset sync error:', e);
+                    }
+                });
             }
             showToast('รีเซ็ตคิวตัวอย่างเรียบร้อยแล้ว ✨');
         }
