@@ -161,6 +161,14 @@
                 ระบบจองคิวกล้องดิจิตอลแบบเรียลไทม์ครบ 25 รุ่น • เช็กคิวว่าง คำนวณวัน-เวลาคืนกล้องอัตโนมัติ • โทนฟิล์ม Y2K สุดละมุน ✨
             </p>
 
+            <!-- Live Cross-Device Sync Status Pill -->
+            <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+                <span id="live-sync-status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 shadow-2xs">
+                    <span id="live-sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <span id="live-sync-label">โหมดทดลองในเครื่อง (เพิ่ม Firebase Config เพื่อซิงก์ข้ามเครื่องสด)</span>
+                </span>
+            </div>
+
             <!-- Navigation Tabs -->
             <nav aria-label="เมนูหลัก" class="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                 <button onclick="switchTab('catalog')" id="tab-catalog"
@@ -398,9 +406,9 @@
         <section id="section-history" class="hidden space-y-5">
             <div class="y2k-window overflow-hidden">
                 <div class="y2k-window-header px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <span class="text-sm font-bold text-pink-800">📜 ประวัติการจองคิวทั้งหมด</span>
-                        <span class="text-xs text-pink-500">(บันทึกอัตโนมัติในเบราว์เซอร์)</span>
+                        <span id="history-mode-note" class="text-xs text-pink-500">(บันทึกในเครื่อง • เชื่อม Firebase จะซิงก์ทุกเครื่องอัตโนมัติ)</span>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
@@ -484,451 +492,335 @@
 
     <script>
         // ==================================================================
-        // 1. ALL 25 CAMERA MODELS & EXACT POSTER RATES
+        // 1. 25 DIGITAL CAMERA MODELS & PACKAGE DEFINITIONS
         // ==================================================================
+        const PACKAGES = [
+            { id: '3h', label: '3 ชม.', fullLabel: '3 ชั่วโมง', hours: 3, type: 'รายชั่วโมง' },
+            { id: '5h', label: '5 ชม.', fullLabel: '5 ชั่วโมง', hours: 5, type: 'รายชั่วโมง' },
+            { id: '1d', label: '1 วัน', fullLabel: '1 วัน', days: 1, type: 'รายวัน' },
+            { id: '2d', label: '2 วัน', fullLabel: '2 วัน', days: 2, type: 'รายวัน' },
+            { id: '3d', label: '3 วัน', fullLabel: '3 วัน', days: 3, type: 'รายวัน' },
+            { id: 'custom', label: '4 วัน+', fullLabel: '4 วันขึ้นไป', days: 4, type: 'รายวัน' }
+        ];
+
+        function makeReviews(modelShort, toneA, toneB, toneC) {
+            return [
+                { filter: toneA, title: `${modelShort} • 01`, caption: 'โทนละมุนแสงธรรมชาติ' },
+                { filter: toneB, title: `${modelShort} • 02`, caption: 'แฟลช Y2K ผิวโกลว์สวย' },
+                { filter: toneC, title: `${modelShort} • 03`, caption: 'คาเฟ่ & เอาต์ดอร์ฟินๆ' }
+            ];
+        }
+
         const CAMERAS = [
             {
                 id: 'ixy510',
-                category: 'ixus-ixy',
                 name: 'CANON IXY 510 IS',
-                subtitle: 'สีแชมเปญโกลด์สุดหรู ผิวผ่องฉ่ำโกลว์',
-                vibeTag: 'ผิวโกลว์คุณหนู ✨',
-                toneDesc: 'โทนอุ่นละมุน ขับผิวขาวอมชมพู เปิดแฟลชกลางคืนหน้าฉ่ำไม่ลอย',
-                colorHex: '#d6c5a3',
-                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                subtitle: '12.1 MEGA PIXELS • CHAMPAGNE GOLD',
+                category: 'ixus-ixy',
+                vibeTag: 'โทนแชมเปญโกลว์คุณหนู',
+                colorHex: '#d4c39e',
                 extraDayRate: 180,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'แสงธรรมชาติริมทะเล', filter: 'warm-glow', caption: 'ผิวเนียนใส ละมุนแบบสาวคาเฟ่', customImg: null },
-                    { title: 'ถ่ายกลางแจ้งแดดอ่อน', filter: 'peach-soft', caption: 'โทนอุ่นกำลังดี ไม่ติดเหลือง', customImg: null },
-                    { title: 'พอร์ตเทรตมุมเผลอ', filter: 'dreamy-pink', caption: 'ละลายหลังสวย โทนฟิล์ม Y2K', customImg: null }
-                ]
+                toneDesc: 'บอดี้สีแชมเปญทองละมุน ถ่ายผิวโกลว์ใสสไตล์วินเทจ Y2K',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                reviews: makeReviews('IXY 510', 'warm-glow', 'peach-soft', 'dreamy-pink')
             },
             {
                 id: 'a640',
-                category: 'powershot',
                 name: 'CANON POWERSHOT A640',
-                subtitle: 'บอดี้คลาสสิก จอพับได้ สายวินเทจห้ามพลาด',
-                vibeTag: 'ฟิล์มญี่ปุ่นวินเทจ 🎞️',
-                toneDesc: 'ให้โทนภาพคมชัดสไตล์กล้องดิจิตอลยุค 2000s แท้ๆ เปิดแฟลชสาดผิวสวยมาก',
-                colorHex: '#27272a',
+                subtitle: '10.0 MEGA PIXELS • CLASSIC COMPACT',
+                category: 'powershot',
+                vibeTag: 'คอมแพกต์คลาสสิกสีฟิล์มละมุน',
+                colorHex: '#2f3136',
+                extraDayRate: 140,
+                toneDesc: 'บอดี้ดำเงินสุดคลาสสิก ให้โทนสีนุ่มละมุนสไตล์กล้องดิจิตอลยุคต้น',
                 rates: { '3h': 120, '5h': 150, '1d': 200, '2d': 350, '3d': 490 },
-                extraDayRate: 150,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'เปิดแฟลชในร้านอาหาร', filter: 'flash-y2k', caption: 'แฟลชฉ่ำผิวขาวผ่อง ฉากหลังมืดเท่ๆ', customImg: null },
-                    { title: 'แสงธรรมชาติช่วงบ่าย', filter: 'retro-ccd', caption: 'โทนฟิล์มญี่ปุ่น ละมุนตาสุดๆ', customImg: null },
-                    { title: 'สตรีทพอร์ตเทรต', filter: 'cool-mint', caption: 'สีผิวธรรมชาติ คมชัดมีมิติ', customImg: null }
-                ]
+                reviews: makeReviews('A640', 'retro-ccd', 'warm-glow', 'fresh-day')
             },
             {
                 id: 'ixus80',
-                category: 'ixus-ixy',
                 name: 'CANON IXUS 80 IS',
-                subtitle: 'สีน้ำตาลช็อกโกแลตสุดคิ้วท์ รุ่นฮิตตลอดกาล',
-                vibeTag: 'ละมุนเกาหลีเกาใจ 🤎',
-                toneDesc: 'โทนภาพนุ่มนวล ติดโทนฟิล์มนิดๆ ถ่ายในคาเฟ่หรือแสงน้อยสวยละมุนมาก',
-                colorHex: '#4a3228',
-                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                subtitle: '8.0 MEGA PIXELS • CHOCOLATE BROWN',
+                category: 'ixus-ixy',
+                vibeTag: 'โทนน้ำตาลช็อกโกแลตเกาหลีเกาใจ',
+                colorHex: '#5c3424',
                 extraDayRate: 180,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'คาเฟ่แสงกระจก', filter: 'mocha-film', caption: 'โทนน้ำตาลอุ่นๆ เข้ากับชุดเอิร์ธโทน', customImg: null },
-                    { title: 'พอร์ตเทรตระยะใกล้', filter: 'peach-soft', caption: 'หน้าเนียนใส เบลอฉากหลังกำลังดี', customImg: null },
-                    { title: 'ถ่ายคู่เครื่องดื่มในร้าน', filter: 'warm-glow', caption: 'สีภาพนุ่มนวล ฟีลสาวเกาหลี', customImg: null }
-                ]
+                toneDesc: 'สีน้ำตาลช็อกโกแลตสุดฮิต ตัวเครื่องบางเบา ถ่ายคาเฟ่สวยละมุน',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                reviews: makeReviews('IXUS 80', 'mocha-film', 'peach-soft', 'warm-glow')
             },
             {
                 id: 'ixus120',
-                category: 'ixus-ixy',
                 name: 'CANON IXUS 120 IS',
-                subtitle: 'สีดำสลิมบางเฉียบ พกง่าย ถ่ายคมสวยทุกมุม',
-                vibeTag: 'แฟลชฉ่ำสายปาร์ตี้ 🖤',
-                toneDesc: 'เลนส์มุมกว้างเก็บครบทั้งตัวและวิว เปิดแฟลชถ่ายกลางคืนหรือริมทะเลปังสุด',
-                colorHex: '#18181b',
-                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                subtitle: '12.1 MEGA PIXELS • SLEEK BLACK',
+                category: 'ixus-ixy',
+                vibeTag: 'บอดี้ดำบางเฉียบแฟลชฉ่ำ',
+                colorHex: '#25262b',
                 extraDayRate: 180,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'เอาท์ดอร์สวนสวย', filter: 'fresh-day', caption: 'สีสดใสธรรมชาติ ผิวขาวสว่าง', customImg: null },
-                    { title: 'คาเฟ่โทนมินิมอล', filter: 'flash-y2k', caption: 'ผิวผ่องออร่าจับทุกช็อต', customImg: null },
-                    { title: 'มุมสูงสไตล์ Y2K', filter: 'dreamy-pink', caption: 'เลนส์กว้างเก็บมุมเผลอได้น่ารักมาก', customImg: null }
-                ]
+                toneDesc: 'ตัวเครื่องสีดำเงาดีไซน์บางเฉียบ ถ่ายแฟลชกลางคืนหรือกลางวันก็ปัง',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                reviews: makeReviews('IXUS 120', 'flash-y2k', 'fresh-day', 'cool-mint')
             },
             {
                 id: 'exz80',
-                category: 'nikon-casio-iphone',
                 name: 'CASIO EX Z80',
-                subtitle: 'สีชมพูโรสโกลด์หวานกรุบ สายหวานต้องรุ่นนี้!',
-                vibeTag: 'ฟรุ้งฟริ้งแก้มอมชมพู 🌸',
-                toneDesc: 'โหมด Beauty ผิวเนียนอมชมพูอัตโนมัติ บอดี้สีชมพูเมทัลลิกถ่ายรูปหน้ากระจกน่ารักมาก',
-                colorHex: '#d8aeb7',
+                subtitle: '8.1 MEGA PIXELS • BLUSH PINK',
+                category: 'nikon-casio-iphone',
+                vibeTag: 'สายหวานชมพูละมุนราคาน่ารัก',
+                colorHex: '#e6b8ad',
+                extraDayRate: 140,
+                toneDesc: 'บอดี้ชมพูพีชพาสเทลน่ารักมาก ใช้งานง่าย น้ำหนักเบาพกสะดวก',
                 rates: { '3h': 120, '5h': 150, '1d': 200, '2d': 350, '3d': 490 },
-                extraDayRate: 150,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'ริมแม่น้ำแสงแดดอุ่น', filter: 'rose-pink', caption: 'แก้มอมชมพูระเรื่อ ผิวเนียนกริบ', customImg: null },
-                    { title: 'แสงธรรมชาติในร้าน', filter: 'peach-soft', caption: 'โทนสว่างละมุน ฟุ้งนิดๆ สไตล์ Casio', customImg: null },
-                    { title: 'พอร์ตเทรตเต็มตัว', filter: 'warm-glow', caption: 'ขับผิวสว่างสดใส ไม่หมอง', customImg: null }
-                ]
+                reviews: makeReviews('EX Z80', 'dreamy-pink', 'rose-pink', 'peach-soft')
             },
             {
                 id: 'ixy930',
-                category: 'ixus-ixy',
                 name: 'CANON IXY 930 IS',
-                subtitle: 'สีทองแชมเปญพรีเมียม ถ่ายแสงน้อยและดินเนอร์สวยมาก',
-                vibeTag: 'ดินเนอร์แสงสลัวฉ่ำๆ ✨',
-                toneDesc: 'เก็บรายละเอียดแสงไฟในร้านดินเนอร์หรือแสงยามเย็นได้ดี ผิวเนียนโกลว์ละมุน',
-                colorHex: '#cbb07a',
-                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                subtitle: '12.1 MEGA PIXELS • WARM GOLD',
+                category: 'ixus-ixy',
+                vibeTag: 'โทนอุ่นละมุนถ่ายดินเนอร์ & คาเฟ่',
+                colorHex: '#c59b52',
                 extraDayRate: 180,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'ดินเนอร์ไฟสลัว', filter: 'flash-y2k', caption: 'ถ่ายในร้านไฟแดง/ไฟอุ่นผิวสวยมาก', customImg: null },
-                    { title: 'นั่งโต๊ะมุมชิล', filter: 'warm-glow', caption: 'โทนละมุนหรูหรา ฟีลสาวมั่น', customImg: null },
-                    { title: 'พอร์ตเทรตแสงไฟร้าน', filter: 'peach-soft', caption: 'หน้าผ่องใส ไม่ติดเขียวหรือฟ้า', customImg: null }
-                ]
+                toneDesc: 'บอดี้ทองแชมเปญเข้มสวยหรู เก็บรายละเอียดแสงและโทนผิวได้นวลตา',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                reviews: makeReviews('IXY 930', 'flash-y2k', 'warm-glow', 'mocha-film')
             },
             {
                 id: 'ixus90',
-                category: 'ixus-ixy',
                 name: 'CANON IXUS 90 IS',
-                subtitle: 'บอดี้เงินเมทัลลิกสุดคลาสสิก โทนสดใสสไตล์ Y2K',
-                vibeTag: 'คลาสสิกใสๆ วัยรุ่น Y2K 🤍',
-                toneDesc: 'ให้โทนภาพสดใสสมดุล ถ่ายในบ้าน คาเฟ่ หรือแสงธรรมชาติก็ให้ฟีลน่ารักเป็นกันเอง',
-                colorHex: '#b4b8be',
-                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                subtitle: '10.0 MEGA PIXELS • SILVER METAL',
+                category: 'ixus-ixy',
+                vibeTag: 'เมทัลลิกเงินวินเทจคลีนๆ',
+                colorHex: '#bfc5cc',
                 extraDayRate: 180,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'มุมทำอาหารในครัว', filter: 'fresh-day', caption: 'สีสดใสละมุน ฟีลโฮมคาเฟ่น่ารัก', customImg: null },
-                    { title: 'ถ่ายเผลอถือจานขนม', filter: 'peach-soft', caption: 'ผิวเนียนใสเป็นธรรมชาติ', customImg: null },
-                    { title: 'ยืนถือแก้วเครื่องดื่ม', filter: 'retro-ccd', caption: 'โทนสีละมุนตา ถ่ายสนุกมาก', customImg: null }
-                ]
+                toneDesc: 'บอดี้สีเงินเรียบเท่สไตล์ดิจิตอลยุค 2000s ให้ภาพคมชัดโทนสวย',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                reviews: makeReviews('IXUS 90', 'fresh-day', 'retro-ccd', 'warm-glow')
             },
             {
                 id: 'a580',
-                category: 'powershot',
                 name: 'CANON POWERSHOT A580',
-                subtitle: 'บอดี้เงินคลาสสิก จับถนัดมือ โทนวินเทจละมุน',
-                vibeTag: 'สตรีทวินเทจราคาน่ารัก 📷',
-                toneDesc: 'กล้องคอมแพคตัวเก่งที่ให้โทนภาพฟิล์มยุคเก่าละมุนๆ ถ่ายกลางแจ้งหรือริมถนนสวยมาก',
-                colorHex: '#a1a1aa',
+                subtitle: '8.0 MEGA PIXELS • SILVER CLASSIC',
+                category: 'powershot',
+                vibeTag: 'โทนละมุนสดใสราคาน่ารัก',
+                colorHex: '#cfd4da',
+                extraDayRate: 140,
+                toneDesc: 'บอดี้เงินคลาสสิกจับถนัดมือ ให้โทนภาพนุ่มละมุนสไตล์กล้องดิจิตอลเก่า',
                 rates: { '3h': 120, '5h': 150, '1d': 200, '2d': 350, '3d': 490 },
-                extraDayRate: 150,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'ริมถนนแสงแดดอ่อน', filter: 'retro-ccd', caption: 'โทนวินเทจละมุน ถ่ายง่ายมาก', customImg: null },
-                    { title: 'ยกมือบังแดดถ่ายรูป', filter: 'warm-glow', caption: 'ผิวสว่างใส โทนฟิล์มกำลังดี', customImg: null },
-                    { title: 'ถ่ายครึ่งตัวกลางแจ้ง', filter: 'peach-soft', caption: 'คุ้มค่าเกินราคา ภาพสวยละมุน', customImg: null }
-                ]
+                reviews: makeReviews('A580', 'fresh-day', 'peach-soft', 'retro-ccd')
             },
             {
-                id: 'ixus125',
-                category: 'ixus-ixy',
+                id: 'ixus125hs',
                 name: 'CANON IXUS 125 HS',
-                subtitle: 'สีฟ้าเทอร์ควอยซ์สดใส เซ็นเซอร์ HS ถ่ายแสงน้อยดีเยี่ยม',
-                vibeTag: 'ฟ้าสดใสไวบ์ซัมเมอร์ 💙',
-                toneDesc: 'สีบอดี้ฟ้าพาสเทลสะดุดตา ให้ภาพคมชัดสีสวย ถ่ายเอาท์ดอร์หรือตลาดสตรีทโทนอุ่นละมุน',
-                colorHex: '#18a8c8',
-                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                subtitle: '16.1 MEGA PIXELS • AQUA CYAN',
+                category: 'ixus-ixy',
+                vibeTag: 'ฟ้าสดใส Y2K โดดเด่นไม่ซ้ำใคร',
+                colorHex: '#00b4d8',
                 extraDayRate: 180,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'เดินเล่นแสงแดดยามเย็น', filter: 'warm-glow', caption: 'โทนอุ่นละมุน ผิวเนียนสวย', customImg: null },
-                    { title: 'ถ่ายเต็มตัวริมถนน', filter: 'fresh-day', caption: 'เก็บรายละเอียดฉากหลังและตัวแบบครบ', customImg: null },
-                    { title: 'ถ่ายถือดอกบัวโทนอบอุ่น', filter: 'peach-soft', caption: 'ภาพคมชัด โทนละมุนน่ารัก', customImg: null }
-                ]
+                toneDesc: 'สีฟ้าไซแอนสดใสสะดุดตา เซ็นเซอร์ HS ถ่ายแสงน้อยและกลางแจ้งได้สวย',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                reviews: makeReviews('IXUS 125 HS', 'cool-mint', 'warm-glow', 'fresh-day')
             },
             {
                 id: 'ixus800',
-                category: 'ixus-ixy',
                 name: 'CANON IXUS 800 IS',
-                subtitle: 'บอดี้เงินคลาสสิก รุ่นเก๋าโทนฟิล์มละมุน',
-                vibeTag: 'ฟิล์มเก๋าสายคาเฟ่ 🎞️',
-                toneDesc: 'ให้โทนภาพนุ่มนวลแบบกล้องดิจิตอลยุคแรกๆ ถ่ายในคาเฟ่หรือแสงธรรมชาติสวยมีเสน่ห์',
-                colorHex: '#cbd5e1',
+                subtitle: '6.0 MEGA PIXELS • RETRO SILVER',
+                category: 'ixus-ixy',
+                vibeTag: 'โทนฟิล์มดิจิตอลยุคแรกสุดละมุน',
+                colorHex: '#c8cdd3',
+                extraDayRate: 160,
+                toneDesc: 'บอดี้สีเงินคลาสสิก ให้สกินโทนละมุนนุ่มๆ สไตล์กล้องคอมแพกต์ยุคต้น',
                 rates: { '3h': 150, '5h': 180, '1d': 250, '2d': 400, '3d': 550 },
-                extraDayRate: 150,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'นั่งโซฟาในคาเฟ่', filter: 'mocha-film', caption: 'โทนสีนุ่มละมุน ฟีลคาเฟ่วินเทจ', customImg: null },
-                    { title: 'ใส่หมวกแก๊ปถ่ายรูป', filter: 'flash-y2k', caption: 'ผิวผ่องสวย คมชัดสไตล์ IXUS', customImg: null },
-                    { title: 'มุมหน้าร้านแสงร่ม', filter: 'retro-ccd', caption: 'โทนสีสบายตา ถ่ายง่ายมาก', customImg: null }
-                ]
+                reviews: makeReviews('IXUS 800', 'retro-ccd', 'mocha-film', 'fresh-day')
             },
             {
                 id: 'iphone5',
-                category: 'nikon-casio-iphone',
                 name: 'IPHONE 5',
-                subtitle: 'ไอคอนิกสีเงิน-ขาว โทนฟิล์มดิจิตอลยุคแรกสุดฮิต',
-                vibeTag: 'Y2K / Early 2010s ไอคอนิก 🍏',
-                toneDesc: 'ให้โทนภาพเฉพาะตัวสไตล์กล้องมือถือยุคเก่า ถ่ายเซลฟี่หรือคาเฟ่ได้ฟีลย้อนยุคสุดคิ้วท์',
-                colorHex: '#e2e8f0',
+                subtitle: '8 MP • SILVER & WHITE BACK',
+                category: 'nikon-casio-iphone',
+                vibeTag: 'ไวบ์ Y2K เรโทรสุดคลาสสิก',
+                colorHex: '#e5e7eb',
+                extraDayRate: 80,
+                toneDesc: 'ไอคอนิกยุค Y2K / Early 2010s ถ่ายรูปและวิดีโอให้ฟีลย้อนยุคสุดเก๋',
                 rates: { '3h': 100, '5h': 120, '1d': 150, '2d': 200, '3d': 250 },
-                extraDayRate: 100,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'นั่งคาเฟ่ริมหน้าต่าง', filter: 'peach-soft', caption: 'โทนละมุนน่ารัก ราคาน่ารักมาก', customImg: null },
-                    { title: 'ถ่ายคู่ขนมและเครื่องดื่ม', filter: 'warm-glow', caption: 'ให้ฟีลภาพจำยุคเก่าสุดคิ้วท์', customImg: null },
-                    { title: 'เซลฟี่ยืดแขนสไตล์วินเทจ', filter: 'fresh-day', caption: 'มุมกล้องน่ารัก เอกลักษณ์เฉพาะตัว', customImg: null }
-                ]
+                reviews: makeReviews('IPHONE 5', 'fresh-day', 'peach-soft', 'cool-mint')
             },
             {
-                id: 'ixus115',
-                category: 'ixus-ixy',
+                id: 'ixus115hs',
                 name: 'CANON IXUS 115 HS',
-                subtitle: 'สีบานเย็นชมพูสดใส 12.1MP ถ่ายสวยทุกมุม',
-                vibeTag: 'ชมพูบานเย็นสุดคิ้วท์ 🩷',
-                toneDesc: 'สีตัวเครื่องชมพูสดใสเข้าธีม Y2K สุดๆ ถ่ายในร้านหรือคาเฟ่ผิวเนียนสว่างน่ารัก',
-                colorHex: '#c026d3',
-                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                subtitle: '12.1 MEGA PIXELS • HOT MAGENTA',
+                category: 'ixus-ixy',
+                vibeTag: 'ชมพูบานเย็นสุดจี๊ดสไตล์ Y2K',
+                colorHex: '#d91b7e',
                 extraDayRate: 180,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'นั่งมุมเคาน์เตอร์คาเฟ่', filter: 'dreamy-pink', caption: 'โทนสีละมุน ผิวขาวอมชมพู', customImg: null },
-                    { title: 'ชูสองนิ้วในร้านของตกแต่ง', filter: 'warm-glow', caption: 'ถ่ายสนุก สีภาพสดใสกำลังดี', customImg: null },
-                    { title: 'ถ่ายครึ่งตัวในร้าน', filter: 'peach-soft', caption: 'หน้าเนียนใส ละมุนมาก', customImg: null }
-                ]
+                toneDesc: 'บอดี้สีชมพูบานเย็นสดใสเข้ากับธีม Y2K สุดๆ ถ่ายรูปสนุกได้ทุกโลเคชัน',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                reviews: makeReviews('IXUS 115 HS', 'dreamy-pink', 'rose-pink', 'warm-glow')
             },
             {
                 id: 'ricohgr3x',
-                category: 'ricoh-fuji',
                 name: 'RICOH GR IIIX URBAN EDITION',
-                subtitle: 'รุ่นท็อปสตรีทพรีเมียม แถมฟรีแฟลช F1 • วันถัดไป +450 บาท',
-                vibeTag: 'สตรีทระดับโปร ฟรีแฟลช F1 ⚡',
-                toneDesc: 'เซ็นเซอร์ APS-C ระยะ 40mm Urban Edition โทนสีคมชัดมีมิติสูง แถมฟรีแฟลช F1 ในเซ็ต!',
-                colorHex: '#334155',
-                freeFlashLabel: 'ฟรีแฟลช F1',
-                rates: { '3h': 350, '5h': 450, '1d': 555, '2d': 1000, '3d': 1500 },
+                subtitle: '24.2 MP • FREE FLASH F1 INCLUDED',
+                category: 'ricoh-fuji',
+                vibeTag: 'สตรีทระดับโปร • แถมฟรีแฟลช F1',
+                colorHex: '#27272a',
                 extraDayRate: 450,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'สตรีทโทนสีคมชัด', filter: 'retro-ccd', caption: 'รายละเอียดภาพคมกริบ โทนสีมีมิติ', customImg: null },
-                    { title: 'เปิดแฟลช F1 ถ่ายพอร์ตเทรต', filter: 'flash-y2k', caption: 'แฟลช F1 ถ่ายสวยมาก คุ้มสุดๆ', customImg: null },
-                    { title: 'ถ่ายคาเฟ่ & สตรีท', filter: 'warm-glow', caption: 'ไฟล์ภาพคุณภาพสูง ละลายหลังสวย', customImg: null }
-                ]
+                freeFlashLabel: 'ฟรีแฟลช F1',
+                toneDesc: 'เลนส์ระยะ 40mm โทนสตรีทคมชัดมีมิติ แถมฟรีแฟลช F1 • วันถัดไป +450 บาท',
+                rates: { '3h': 350, '5h': 450, '1d': 555, '2d': 1000, '3d': 1500 },
+                reviews: makeReviews('RICOH GR IIIX', 'flash-y2k', 'mocha-film', 'warm-glow')
             },
             {
                 id: 'ixy3',
-                category: 'ixus-ixy',
                 name: 'CANON IXY 3 (IXUS 500 HS)',
-                subtitle: 'สีแดงเบอร์กันดีสุดฮอต ซูม 12x ถ่ายสตรีทและคาเฟ่ปัง',
-                vibeTag: 'แดงเชอร์รี่สุดฮอต ❤️',
-                toneDesc: 'บอดี้สีแดงเงาสุดโดดเด่น ถ่ายสตรีท มินิมาร์ท หรือคาเฟ่ให้โทนภาพคมชัดมีสไตล์',
-                colorHex: '#9f1239',
-                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                subtitle: '10.1 MEGA PIXELS • CHERRY RED',
+                category: 'ixus-ixy',
+                vibeTag: 'แดงเบอร์กันดีสุดฮอตถ่ายสตรีท & คาเฟ่',
+                colorHex: '#b91c3c',
                 extraDayRate: 180,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'ใส่หมวกขนสัตว์ถ่ายในห้อง', filter: 'flash-y2k', caption: 'โทนภาพคมชัด ฟีลสาวเท่ Y2K', customImg: null },
-                    { title: 'ถ่ายในร้านสะดวกซื้อ', filter: 'warm-glow', caption: 'สีสันสดใส เข้ากับไวบ์สตรีทมาก', customImg: null },
-                    { title: 'ถ่ายหน้าร้านยามเย็น', filter: 'dreamy-pink', caption: 'โทนละมุนสวย ถ่ายมุมไหนก็รอด', customImg: null }
-                ]
+                toneDesc: 'สีแดงเชอร์รีสุดฮอต ซูมไกล 12x ถ่ายภาพสตรีทหรือพอร์ตเทรตได้สวยเด่น',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                reviews: makeReviews('IXY 3', 'flash-y2k', 'warm-glow', 'rose-pink')
             },
             {
                 id: 'ixus105',
-                category: 'ixus-ixy',
                 name: 'CANON IXUS 105 IS',
-                subtitle: 'สีชมพูพาสเทลสุดละมุน 12.1MP ถ่ายพอร์ตเทรตสวยหวาน',
-                vibeTag: 'ชมพูพาสเทลหวานละมุน 🌷',
-                toneDesc: 'บอดี้สีชมพูละมุนน่ารักมาก ให้ภาพโทนสว่างละมุน ถ่ายเอาท์ดอร์หรือถือพร็อพสวยสุดๆ',
-                colorHex: '#d49aa8',
-                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                subtitle: '12.1 MEGA PIXELS • SAKURA PINK',
+                category: 'ixus-ixy',
+                vibeTag: 'ชมพูซากุระพาสเทลละมุนตุ้น',
+                colorHex: '#e7a9be',
                 extraDayRate: 180,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'ถ่ายเอาท์ดอร์ถือช่อดอกไม้', filter: 'rose-pink', caption: 'โทนสว่างละมุน ผิวขาวอมชมพู', customImg: null },
-                    { title: 'นั่งมุมกำแพงแสงธรรมชาติ', filter: 'peach-soft', caption: 'ภาพนุ่มนวล หวานละมุนมาก', customImg: null },
-                    { title: 'ถ่ายหันข้างรับแสงแดด', filter: 'warm-glow', caption: 'ขับผิวสว่างสดใส น่ารักทุกภาพ', customImg: null }
-                ]
+                toneDesc: 'บอดี้สีชมพูซากุระละมุนน่ารัก ให้โทนภาพนวลหวานสไตล์กล้องดิจิตอล',
+                rates: { '3h': 180, '5h': 200, '1d': 270, '2d': 450, '3d': 600 },
+                reviews: makeReviews('IXUS 105', 'dreamy-pink', 'fresh-day', 'peach-soft')
             },
             {
                 id: 'coolpixl23',
-                category: 'nikon-casio-iphone',
                 name: 'NIKON COOLPIX L23',
-                subtitle: 'สีชมพูโรสโกลด์ 10.1MP ซูม 5x ถ่ายง่ายโทนละมุน',
-                vibeTag: 'ชมพูละมุนสายชิล 🌷',
-                toneDesc: 'โทนภาพสว่างนุ่มนวลแบบ Nikon Coolpix ถ่ายกลางแจ้งหรือสวนดอกไม้ได้สีละมุนสวย',
-                colorHex: '#cfa1a6',
+                subtitle: '10.1 MEGA PIXELS • ROSE PINK',
+                category: 'nikon-casio-iphone',
+                vibeTag: 'ชมพูกุหลาบละมุนถ่ายง่ายมาก',
+                colorHex: '#e5a4b4',
+                extraDayRate: 140,
+                toneDesc: 'บอดี้สีชมพูหวานๆ โหมด Easy Auto ใช้งานง่าย ให้โทนสีละมุนน่ารัก',
                 rates: { '3h': 120, '5h': 150, '1d': 200, '2d': 350, '3d': 490 },
-                extraDayRate: 150,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'ระเบียงวิวสวนดอกไม้', filter: 'rose-pink', caption: 'โทนสว่างละมุน ผิวเนียนสวย', customImg: null },
-                    { title: 'ถ่ายหันข้างรับลมเย็นๆ', filter: 'peach-soft', caption: 'สีภาพนุ่มนวล ราคาน่ารัก', customImg: null },
-                    { title: 'เอามือจับผมถ่ายพอร์ตเทรต', filter: 'warm-glow', caption: 'ถ่ายง่าย มือใหม่ก็ใช้ได้สบาย', customImg: null }
-                ]
+                reviews: makeReviews('COOLPIX L23', 'fresh-day', 'rose-pink', 'peach-soft')
             },
             {
                 id: 'ixus75',
-                category: 'ixus-ixy',
                 name: 'CANON IXUS 75',
-                subtitle: 'บอดี้เงินคลาสสิก 7.1MP โทนฟิล์มวินเทจสุดฮิต',
-                vibeTag: 'ฟิล์มวินเทจ 7.1MP ละมุน 🎞️',
-                toneDesc: 'กล้องคอมแพคยอดฮิตที่ให้โทนสีละมุนเป็นธรรมชาติ ถ่ายริมน้ำหรือสวนสาธารณะสวยมาก',
-                colorHex: '#9ca3af',
+                subtitle: '7.1 MEGA PIXELS • CLASSIC SILVER',
+                category: 'ixus-ixy',
+                vibeTag: 'โทนวินเทจคลาสสิกนวลละมุน',
+                colorHex: '#c2c7ce',
+                extraDayRate: 160,
+                toneDesc: 'รุ่นยอดฮิตสายวินเทจ ให้สีสันนุ่มนวลสบายตา ถ่ายพอร์ตเทรตสวยละมุน',
                 rates: { '3h': 150, '5h': 180, '1d': 250, '2d': 400, '3d': 550 },
-                extraDayRate: 150,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'ริมสระน้ำแสงแดดอ่อน', filter: 'retro-ccd', caption: 'โทนฟิล์มละมุน ภาพสวยธรรมชาติ', customImg: null },
-                    { title: 'ถ่ายมุมสูงน่ารักๆ', filter: 'peach-soft', caption: 'ผิวเนียนใส โทนสีละมุนตา', customImg: null },
-                    { title: 'ถ่ายเต็มตัวบนสนามหญ้า', filter: 'fresh-day', caption: 'เก็บสีเขียวและสีผิวได้สวยสมดุล', customImg: null }
-                ]
+                reviews: makeReviews('IXUS 75', 'retro-ccd', 'peach-soft', 'fresh-day')
             },
             {
                 id: 'fujixa2',
-                category: 'ricoh-fuji',
                 name: 'FUJI XA2',
-                subtitle: 'กล้องมิเรอร์เลสโทนฟูจิสุดละมุน (แฟลชเสริม FLASH +50/DAY)',
-                vibeTag: 'โทนฟูจิละมุนละไม 📷',
-                toneDesc: 'โทนสีฟูจิยอดนิยม ถ่ายคาเฟ่หรือพอร์ตเทรตละมุนมาก สามารถเลือกเพิ่มแฟลชเสริม FLASH +50/DAY ได้',
-                colorHex: '#52525b',
+                subtitle: 'MIRRORLESS • FLASH +50/DAY',
+                category: 'ricoh-fuji',
+                vibeTag: 'โทนฟูจิละมุน • แฟลชเสริม +50/DAY',
+                colorHex: '#d4d4d8',
+                extraDayRate: 160,
                 flashAddonPerDay: 50,
+                toneDesc: 'กล้องมิเรอร์เลสโทนสีฟูจิสุดละมุน เพิ่มแฟลชเสริมได้ในราคา FLASH +50/DAY',
                 rates: { '3h': 150, '5h': 180, '1d': 250, '2d': 400, '3d': 550 },
-                extraDayRate: 150,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'นั่งคาเฟ่แสงธรรมชาติ', filter: 'warm-glow', caption: 'โทนสีฟูจิละมุน ละลายหลังสวย', customImg: null },
-                    { title: 'ถ่ายในร้านโทนไม้', filter: 'mocha-film', caption: 'สีผิวสวยละมุน ไม่ติดเหลืองจัด', customImg: null },
-                    { title: 'ถือแก้วในคาเฟ่', filter: 'peach-soft', caption: 'ไฟล์ภาพเนียนสวย ถ่ายเพลินมาก', customImg: null }
-                ]
+                reviews: makeReviews('FUJI XA2', 'warm-glow', 'mocha-film', 'peach-soft')
             },
             {
                 id: 'ixy630f',
-                category: 'ixus-ixy',
                 name: 'CANON IXY 630 F',
-                subtitle: 'บอดี้เงินเมทัลลิกสวยหรู โทนละมุนถ่ายพอร์ตเทรตปัง',
-                vibeTag: 'เงินเมทัลลิกสายคาเฟ่ ✨',
-                toneDesc: 'บอดี้สีเงินเรียบหรู ให้ภาพโทนละมุนละไม ถ่ายในร้านหรือมุมทำงานศิลปะสวยน่ารักมาก',
-                colorHex: '#cbd5e1',
+                subtitle: '16.0 MEGA PIXELS • SILVER SLIM',
+                category: 'ixus-ixy',
+                vibeTag: 'บอดี้เงินเพรียวสวยโทนใสละมุน',
+                colorHex: '#d0d5dd',
+                extraDayRate: 190,
+                toneDesc: 'ตัวเครื่องสีเงินบางสวย ให้ภาพคมชัดโทนละมุน ถ่ายคนหรือคาเฟ่ก็ดูดี',
                 rates: { '3h': 180, '5h': 200, '1d': 300, '2d': 500, '3d': 650 },
-                extraDayRate: 150,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'ถ่ายในร้านแสงร่ม', filter: 'peach-soft', caption: 'ผิวเนียนใส โทนละมุนสวย', customImg: null },
-                    { title: 'ถ่ายคู่เพื่อนในร้าน', filter: 'warm-glow', caption: 'เก็บสีผิวสองคนได้สวยละมุนเท่ากัน', customImg: null },
-                    { title: 'มุมระบายสีในสวน', filter: 'fresh-day', caption: 'โทนภาพนุ่มนวล ฟีลอาร์ตๆ น่ารัก', customImg: null }
-                ]
+                reviews: makeReviews('IXY 630 F', 'fresh-day', 'warm-glow', 'peach-soft')
             },
             {
                 id: 'coolpixs3300',
-                category: 'nikon-casio-iphone',
                 name: 'NIKON COOLPIX S3300',
-                subtitle: 'สีชมพูบานเย็น 16.0MP ซูม 6x บางเบาพกง่าย',
-                vibeTag: 'ชมพูสดใส 16MP คิ้วท์ 💖',
-                toneDesc: 'บอดี้ชมพูสดใส 16 ล้านพิกเซล ให้ภาพคมชัดโทนสว่างน่ารัก ถ่ายในร้านหรือคาเฟ่สวยมาก',
-                colorHex: '#db2777',
+                subtitle: '16.0 MEGA PIXELS • VIBRANT PINK',
+                category: 'nikon-casio-iphone',
+                vibeTag: 'ชมพูสดใสสายคาเฟ่สุดคิวท์',
+                colorHex: '#e85d9a',
+                extraDayRate: 140,
+                toneDesc: 'บอดี้สีชมพูสดใสซูม 6x น้ำหนักเบา ถ่ายคาเฟ่หรือมุมโต๊ะอาหารน่ารักมาก',
                 rates: { '3h': 120, '5h': 150, '1d': 200, '2d': 350, '3d': 490 },
-                extraDayRate: 150,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'นั่งคาเฟ่ริมหน้าต่างไม้', filter: 'rose-pink', caption: 'โทนสว่างละมุน ผิวเนียนสวย', customImg: null },
-                    { title: 'ถ่ายมุมนั่งบนเก้าอี้', filter: 'peach-soft', caption: 'สีภาพน่ารัก ราคาน่ารักมาก', customImg: null },
-                    { title: 'ถ่ายคู่ชุดชาในร้าน', filter: 'warm-glow', caption: 'ภาพคมชัด ละมุนตาสุดๆ', customImg: null }
-                ]
+                reviews: makeReviews('COOLPIX S3300', 'rose-pink', 'warm-glow', 'peach-soft')
             },
             {
                 id: 'ixy50s',
-                category: 'ixus-ixy',
                 name: 'CANON IXY 50 S (IXUS 1000 HS)',
-                subtitle: 'สีน้ำตาลเข้มพรีเมียม ซูม 10x โทนละมุนคาเฟ่',
-                vibeTag: 'น้ำตาลเข้มละมุนคาเฟ่ 🤎',
-                toneDesc: 'บอดี้สีน้ำตาลเข้มสุดหรู ให้ภาพโทนละมุนอบอุ่น ถ่ายคาเฟ่แสงส่องหรือมุมชิคๆ สวยมาก',
-                colorHex: '#5c3a28',
+                subtitle: '10.0 MEGA PIXELS • ESPRESSO BROWN',
+                category: 'ixus-ixy',
+                vibeTag: 'น้ำตาลเอสเพรสโซ่หรูหราโทนละมุน',
+                colorHex: '#5a2e24',
+                extraDayRate: 190,
+                toneDesc: 'สีน้ำตาลเข้มสวยหรูมีสไตล์ ถ่ายภาพให้โทนอุ่นละมุนดูแพง',
                 rates: { '3h': 180, '5h': 200, '1d': 300, '2d': 500, '3d': 650 },
-                extraDayRate: 150,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'คาเฟ่ซุ้มโค้งแสงแดด', filter: 'mocha-film', caption: 'โทนอุ่นละมุน เข้ากับแสงแดดมาก', customImg: null },
-                    { title: 'ยืนรับแสงข้างหน้าต่าง', filter: 'warm-glow', caption: 'ผิวโกลว์สวย โทนภาพละมุน', customImg: null },
-                    { title: 'นั่งโต๊ะในคาเฟ่', filter: 'peach-soft', caption: 'สีภาพนุ่มนวล ถ่ายสวยทุกมุม', customImg: null }
-                ]
+                reviews: makeReviews('IXY 50 S', 'warm-glow', 'mocha-film', 'peach-soft')
             },
             {
                 id: 'ixus750',
-                category: 'ixus-ixy',
                 name: 'CANON IXUS 750',
-                subtitle: 'สีแชมเปญเงินคลาสสิก 7.1MP โทนฟิล์มวินเทจยอดนิยม',
-                vibeTag: 'วินเทจแชมเปญ 7.1MP ✨',
-                toneDesc: 'กล้องดิจิตอลคลาสสิกที่ให้โทนฟิล์มละมุนสบายตา ถ่ายในบ้านหรือสวนแสงธรรมชาติสวยมาก',
-                colorHex: '#c8bfb0',
+                subtitle: '7.1 MEGA PIXELS • CHAMPAGNE SILVER',
+                category: 'ixus-ixy',
+                vibeTag: 'วินเทจแชมเปญซิลเวอร์โทนฟิล์ม',
+                colorHex: '#cfc7bc',
+                extraDayRate: 160,
+                toneDesc: 'บอดี้โทนแชมเปญเงินสุดคลาสสิก ให้สีสันนุ่มละมุนสไตล์กล้องดิจิตอลยุคต้น',
                 rates: { '3h': 150, '5h': 180, '1d': 250, '2d': 400, '3d': 550 },
-                extraDayRate: 150,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'นั่งข้างหน้าต่างในห้อง', filter: 'warm-glow', caption: 'โทนฟิล์มละมุน ผิวเนียนสวย', customImg: null },
-                    { title: 'เดินเล่นในสวนสีเขียว', filter: 'fresh-day', caption: 'สีเขียวและโทนผิวสมดุลละมุน', customImg: null },
-                    { title: 'ถ่ายนั่งบนทางเดินในสวน', filter: 'peach-soft', caption: 'ภาพละมุนน่ารัก ฟีลวินเทจ', customImg: null }
-                ]
+                reviews: makeReviews('IXUS 750', 'fresh-day', 'retro-ccd', 'warm-glow')
             },
             {
                 id: 'ixy10s',
-                category: 'ixus-ixy',
                 name: 'CANON IXY 10 S',
-                subtitle: 'สีม่วงพาสเทลสุดหายาก 14.1MP ละมุนขั้นสุด',
-                vibeTag: 'ม่วงพาสเทลแรร์ไอเทม 💜',
-                toneDesc: 'บอดี้สีม่วงพาสเทลสุดน่ารักหายากมาก ให้ภาพคมชัดโทนละมุน ถ่ายริมน้ำหรือเที่ยวทริปสวยปัง',
-                colorHex: '#b388b8',
+                subtitle: '14.1 MEGA PIXELS • LILAC PINK',
+                category: 'ixus-ixy',
+                vibeTag: 'ชมพูลาเวนเดอร์พาสเทลแรร์ไอเทม',
+                colorHex: '#cfa3c7',
+                extraDayRate: 190,
+                toneDesc: 'บอดี้สีชมพูอมม่วงพาสเทลน่ารักมาก ถ่ายรูปให้โทนสวยหวานละมุน',
                 rates: { '3h': 180, '5h': 200, '1d': 300, '2d': 500, '3d': 650 },
-                extraDayRate: 150,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'เดินเล่นริมแม่น้ำท้องฟ้าใส', filter: 'dreamy-pink', caption: 'โทนภาพละมุน น่ารักมาก', customImg: null },
-                    { title: 'ถ่ายครึ่งตัวริมน้ำ', filter: 'warm-glow', caption: 'ผิวสว่างใส เข้ากับบรรยากาศมาก', customImg: null },
-                    { title: 'ถ่ายริมทางเดินริมน้ำ', filter: 'peach-soft', caption: 'บอดี้สีม่วงน่ารัก โทนภาพละมุน', customImg: null }
-                ]
+                reviews: makeReviews('IXY 10 S', 'dreamy-pink', 'cool-mint', 'rose-pink')
             },
             {
                 id: 'ixy32s',
-                category: 'ixus-ixy',
                 name: 'CANON IXY 32 S',
-                subtitle: 'สีเงินเมทัลลิกโฉบเฉี่ยว โทนภาพใสละมุนสไตล์ IXY',
-                vibeTag: 'เงินเมทัลลิกโทนใสละมุน 🤍',
-                toneDesc: 'ดีไซน์โค้งมนสวยทันสมัย ให้โทนภาพใสสะอาดละมุน ถ่ายในคาเฟ่หรือมุมสวนสวยน่ารัก',
-                colorHex: '#94a3b8',
+                subtitle: '12.1 MEGA PIXELS • METALLIC GRAY',
+                category: 'ixus-ixy',
+                vibeTag: 'เทาเมทัลลิกมินิมอลโทนละมุน',
+                colorHex: '#9ba1a8',
+                extraDayRate: 190,
+                toneDesc: 'บอดี้สีเทาเมทัลลิกเรียบหรู ให้ภาพโทนละมุนสบายตา ใช้งานคล่องตัว',
                 rates: { '3h': 180, '5h': 200, '1d': 300, '2d': 500, '3d': 650 },
-                extraDayRate: 150,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'นั่งเก้าอี้หวายในคาเฟ่', filter: 'fresh-day', caption: 'โทนภาพใสละมุน สบายตามาก', customImg: null },
-                    { title: 'นั่งโซฟาในมุมสวน', filter: 'warm-glow', caption: 'ผิวเนียนสวย โทนละมุน', customImg: null },
-                    { title: 'ถ่ายมุมนั่งชิลในร้าน', filter: 'peach-soft', caption: 'ถ่ายง่าย ภาพน่ารักทุกช็อต', customImg: null }
-                ]
+                reviews: makeReviews('IXY 32 S', 'fresh-day', 'mocha-film', 'peach-soft')
             },
             {
                 id: 'ixy30s',
-                category: 'ixus-ixy',
                 name: 'CANON IXY 30 S',
-                subtitle: 'สีเหลืองมัสตาร์ดสดใสสะดุดตา โทนละมุนคาเฟ่',
-                vibeTag: 'เหลืองมัสตาร์ดสุดจี๊ด 💛',
-                toneDesc: 'บอดี้สีเหลืองสดใสโดดเด่นไม่ซ้ำใคร ให้ภาพโทนละมุนน่ารัก ถ่ายคาเฟ่หรือถือแก้วมัทฉะสวยมาก',
-                colorHex: '#eab308',
+                subtitle: '10.0 MEGA PIXELS • SUNNY YELLOW',
+                category: 'ixus-ixy',
+                vibeTag: 'เหลืองสดใสสายคาเฟ่ & ซัมเมอร์',
+                colorHex: '#facc15',
+                extraDayRate: 190,
+                toneDesc: 'สีเหลืองสดใสสะดุดตา ถ่ายคู่กับคาเฟ่หรือแสงแดดให้ไวบ์สดใสมีชีวิตชีวา',
                 rates: { '3h': 180, '5h': 200, '1d': 300, '2d': 500, '3d': 650 },
-                extraDayRate: 150,
-                customCameraImg: null,
-                reviews: [
-                    { title: 'ถือแก้วเครื่องดื่มในคาเฟ่', filter: 'warm-glow', caption: 'สีเหลืองน่ารักมาก โทนภาพละมุน', customImg: null },
-                    { title: 'นั่งโซฟาในคาเฟ่โทนอุ่น', filter: 'peach-soft', caption: 'ผิวเนียนใส โทนละมุนกำลังดี', customImg: null },
-                    { title: 'ถ่ายหน้าร้านแสงธรรมชาติ', filter: 'fresh-day', caption: 'ถ่ายรูปสนุก โทนสีละมุนมาก', customImg: null }
-                ]
+                reviews: makeReviews('IXY 30 S', 'warm-glow', 'mocha-film', 'fresh-day')
             }
         ];
 
-        const PACKAGES = [
-            { id: '3h', label: '3 ชม.', fullLabel: '3 ชั่วโมง', type: 'รายชั่วโมง', hours: 3 },
-            { id: '5h', label: '5 ชม.', fullLabel: '5 ชั่วโมง', type: 'รายชั่วโมง', hours: 5 },
-            { id: '1d', label: '1 วัน', fullLabel: '1 วัน', type: 'รายวัน', days: 1 },
-            { id: '2d', label: '2 วัน', fullLabel: '2 วัน', type: 'รายวัน', days: 2 },
-            { id: '3d', label: '3 วัน', fullLabel: '3 วัน', type: 'รายวัน', days: 3 },
-            { id: 'custom', label: '4 วัน+', fullLabel: '4 วันขึ้นไป', type: 'รายวัน', days: 4 }
-        ];
-
         // ==================================================================
-        // 2. APPLICATION STATE & STORAGE
+        // 2. APPLICATION STATE & REAL-TIME FIRESTORE SYNC (+ LOCAL FALLBACK)
         // ==================================================================
         const STORAGE_KEY = 'phongpoy_rental_bookings_25_v1';
+        const DEFAULT_APP_ID = 'phongpoy-rental-25-models';
         let bookings = [];
         let selectedCameraId = 'ixy510';
         let selectedPackageId = '1d';
@@ -936,6 +828,15 @@
         let catalogFilter = 'all';
         let uploadTarget = null;
         let lastReceiptText = '';
+
+        // Firestore live sync state
+        let firestoreDb = null;
+        let firestoreAuth = null;
+        let firestoreUser = null;
+        let firestorePublicCol = null;
+        let unsubscribeBookingsListener = null;
+        let isCloudSyncActive = false;
+        let isSeedingDefaults = false;
 
         function getRelativeDateStr(offsetDays) {
             const d = new Date();
@@ -1015,6 +916,7 @@
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed)) {
                         bookings = parsed;
+                        updateHistoryBadge();
                         return;
                     }
                 }
@@ -1022,10 +924,10 @@
                 console.warn('Storage read fallback:', err);
             }
             bookings = createDefaultBookings();
-            saveBookings();
+            saveBookingsToLocal();
         }
 
-        function saveBookings() {
+        function saveBookingsToLocal() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
             } catch (err) {
@@ -1034,20 +936,175 @@
             updateHistoryBadge();
         }
 
-        function updateHistoryBadge() {
-            const badge = document.getElementById('history-count-badge');
-            if (badge) {
-                badge.textContent = bookings.length;
+        function setLiveSyncBadge(mode, detailText) {
+            const badge = document.getElementById('live-sync-status');
+            const dot = document.getElementById('live-sync-dot');
+            const label = document.getElementById('live-sync-label');
+            const histNote = document.getElementById('history-mode-note');
+
+            if (mode === 'live') {
+                if (badge) badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-2xs';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+                if (label) label.textContent = detailText || 'เรียลไทม์ข้ามทุกเครื่องเปิดใช้งานแล้ว (Firebase Firestore)';
+                if (histNote) histNote.textContent = '(ซิงก์คิวแบบเรียลไทม์ข้ามทุกเครื่องผ่านคลาวด์)';
+            } else if (mode === 'fallback') {
+                if (badge) badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 shadow-2xs';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                if (label) label.textContent = detailText || 'โหมดทดลองในเครื่อง (เพิ่ม Firebase Config เพื่อซิงก์ข้ามเครื่องสด)';
+                if (histNote) histNote.textContent = '(บันทึกในเครื่อง • เพิ่ม Firebase Config เพื่อซิงก์ข้ามเครื่อง)';
+            } else {
+                if (badge) badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-pink-50 text-pink-800 border border-pink-200 shadow-2xs';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-pink-400 animate-ping';
+                if (label) label.textContent = detailText || 'กำลังเชื่อมต่อระบบเรียลไทม์...';
+            }
+        }
+
+        function refreshAllRealtimeViews() {
+            updateHistoryBadge();
+            renderAvailabilityCalendar();
+            renderSelectedCameraQueues();
+            renderHistoryTable();
+            renderCatalog();
+            updateBookingCalculation();
+        }
+
+        async function persistNewBooking(newBooking) {
+            saveBookingsToLocal();
+            if (isCloudSyncActive && firestorePublicCol && firestoreUser) {
+                try {
+                    const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+                    await setDoc(doc(firestorePublicCol, newBooking.id), newBooking);
+                } catch (err) {
+                    console.warn('Firestore write failed, kept in local preview:', err);
+                    showToast('บันทึกในเครื่องแล้ว (ขัดข้องชั่วคราวในการซิงก์คลาวด์)', '⚠️');
+                }
+            }
+        }
+
+        async function persistBookingUpdate(bookingObj) {
+            saveBookingsToLocal();
+            if (isCloudSyncActive && firestorePublicCol && firestoreUser) {
+                try {
+                    const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+                    await setDoc(doc(firestorePublicCol, bookingObj.id), bookingObj, { merge: true });
+                } catch (err) {
+                    console.warn('Firestore update failed:', err);
+                }
+            }
+        }
+
+        async function persistBookingDelete(bookingId) {
+            saveBookingsToLocal();
+            if (isCloudSyncActive && firestorePublicCol && firestoreUser) {
+                try {
+                    const { doc, deleteDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+                    await deleteDoc(doc(firestorePublicCol, bookingId));
+                } catch (err) {
+                    console.warn('Firestore delete failed:', err);
+                }
+            }
+        }
+
+        async function initRealtimeFirestore() {
+            setLiveSyncBadge('connecting', 'กำลังตรวจสอบการเชื่อมต่อเรียลไทม์...');
+
+            let parsedConfig = null;
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    parsedConfig = typeof __firebase_config === 'string'
+                        ? JSON.parse(__firebase_config)
+                        : __firebase_config;
+                }
+            } catch (err) {
+                console.warn('Invalid __firebase_config:', err);
+            }
+
+            if (!parsedConfig || !parsedConfig.apiKey || !parsedConfig.projectId) {
+                isCloudSyncActive = false;
+                setLiveSyncBadge('fallback', 'โหมดทดลองในเครื่อง (เพิ่ม Firebase Config เพื่อซิงก์ข้ามเครื่องสด)');
+                return;
+            }
+
+            try {
+                const appId = typeof __app_id !== 'undefined' && __app_id ? __app_id : DEFAULT_APP_ID;
+                const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+                const { getAuth, signInAnonymously, signInWithCustomToken } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+                const { getFirestore, collection, doc, setDoc, onSnapshot } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+
+                const app = initializeApp(parsedConfig);
+                firestoreAuth = getAuth(app);
+                firestoreDb = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(firestoreAuth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(firestoreAuth);
+                }
+
+                firestoreUser = firestoreAuth.currentUser;
+                if (!firestoreUser) {
+                    throw new Error('Authentication did not return a user');
+                }
+
+                firestorePublicCol = collection(firestoreDb, 'artifacts', appId, 'public', 'data', 'camera_bookings');
+                isCloudSyncActive = true;
+                setLiveSyncBadge('live', 'ซิงก์คิวแบบเรียลไทม์ข้ามทุกเครื่องแล้ว (Firestore Live)');
+
+                if (unsubscribeBookingsListener) {
+                    unsubscribeBookingsListener();
+                }
+
+                unsubscribeBookingsListener = onSnapshot(
+                    firestorePublicCol,
+                    async (snapshot) => {
+                        if (snapshot.empty && !isSeedingDefaults) {
+                            isSeedingDefaults = true;
+                            const defaults = createDefaultBookings();
+                            bookings = defaults;
+                            saveBookingsToLocal();
+                            refreshAllRealtimeViews();
+                            for (const item of defaults) {
+                                await setDoc(doc(firestorePublicCol, item.id), item);
+                            }
+                            isSeedingDefaults = false;
+                            return;
+                        }
+
+                        const cloudItems = [];
+                        snapshot.forEach((docSnap) => {
+                            const data = docSnap.data();
+                            if (data && data.id) {
+                                cloudItems.push(data);
+                            }
+                        });
+
+                        cloudItems.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+                        bookings = cloudItems;
+                        saveBookingsToLocal();
+                        refreshAllRealtimeViews();
+                    },
+                    (err) => {
+                        console.warn('Firestore snapshot listener error:', err);
+                        isCloudSyncActive = false;
+                        setLiveSyncBadge('fallback', 'สลับเป็นโหมดในเครื่องชั่วคราว (ตรวจสอบสิทธิ์ Firestore Rules)');
+                    }
+                );
+            } catch (err) {
+                console.warn('Firebase initialization skipped / fallback to local:', err);
+                isCloudSyncActive = false;
+                setLiveSyncBadge('fallback', 'โหมดทดลองในเครื่อง (เพิ่ม Firebase Config เพื่อซิงก์ข้ามเครื่องสด)');
             }
         }
 
         function resetDemoBookings() {
             bookings = createDefaultBookings();
-            saveBookings();
-            renderHistoryTable();
-            renderAvailabilityCalendar();
-            renderSelectedCameraQueues();
-            updateBookingCalculation();
+            saveBookingsToLocal();
+            refreshAllRealtimeViews();
+            if (isCloudSyncActive && firestorePublicCol && firestoreUser) {
+                import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js').then(({ doc, setDoc }) => {
+                    bookings.forEach(item => setDoc(doc(firestorePublicCol, item.id), item));
+                }).catch(() => {});
+            }
             showToast('รีเซ็ตคิวตัวอย่างเรียบร้อยแล้ว ✨');
         }
 
@@ -1224,73 +1281,83 @@
                 `;
             }
 
-            // Ricoh GR IIIX Urban Edition (with F1 flash on top & blue lens ring)
+            // 13. Ricoh GR IIIX Urban Edition (charcoal black body, blue lens ring, top F1 flash)
             if (cam.id === 'ricohgr3x') {
                 return `
                 <svg viewBox="0 0 220 185" class="w-40 h-36 sm:w-44 sm:h-40 mx-auto drop-shadow-lg float-cute">
-                    <rect x="78" y="16" width="54" height="24" rx="5" fill="#18181b" stroke="#52525b" stroke-width="1.5"/>
-                    <rect x="86" y="21" width="38" height="14" rx="2" fill="#e4e4e7"/>
-                    <rect x="92" y="40" width="26" height="6" rx="2" fill="#3f3f46"/>
-                    <rect x="22" y="48" width="176" height="106" rx="14" fill="#27272a" stroke="#09090b" stroke-width="2"/>
-                    <rect x="24" y="54" width="44" height="94" rx="10" fill="#3f3f46"/>
-                    <circle cx="126" cy="101" r="37" fill="#18181b" stroke="#3b82f6" stroke-width="2.5"/>
-                    <circle cx="126" cy="101" r="25" fill="#09090b"/>
-                    <circle cx="126" cy="101" r="13" fill="#172554"/>
-                    <circle cx="121" cy="96" r="4" fill="rgba(147,197,253,0.75)"/>
-                    <text x="172" y="142" fill="#d4d4d8" font-size="9" font-weight="bold">GR</text>
+                    <rect x="76" y="14" width="56" height="24" rx="5" fill="#18181b" stroke="#52525b" stroke-width="1.5"/>
+                    <rect x="83" y="19" width="42" height="14" rx="2" fill="#f4f4f5"/>
+                    <line x1="90" y1="24" x2="118" y2="24" stroke="#a1a1aa" stroke-width="1.5"/>
+                    <line x1="90" y1="29" x2="118" y2="29" stroke="#a1a1aa" stroke-width="1.5"/>
+                    <rect x="92" y="38" width="24" height="6" rx="2" fill="#3f3f46"/>
+                    <rect x="20" y="46" width="180" height="110" rx="14" fill="#27272a" stroke="#09090b" stroke-width="2"/>
+                    <rect x="22" y="52" width="44" height="98" rx="10" fill="#3f3f46"/>
+                    <circle cx="126" cy="101" r="38" fill="#18181b" stroke="#3b82f6" stroke-width="2.5"/>
+                    <circle cx="126" cy="101" r="27" fill="#27272a" stroke="#52525b" stroke-width="1.2"/>
+                    <circle cx="126" cy="101" r="15" fill="#09090b"/>
+                    <circle cx="120" cy="95" r="4.5" fill="rgba(147,197,253,0.75)"/>
+                    <text x="172" y="143" fill="#e4e4e7" font-size="9.5" font-weight="bold">GR</text>
                 </svg>`;
             }
 
-            // Fuji XA2 (with flash unit above & silver/black mirrorless body)
+            // 18. Fuji XA2 (black & silver mirrorless body with detachable/top flash unit)
             if (cam.id === 'fujixa2') {
                 return `
                 <svg viewBox="0 0 220 185" class="w-40 h-36 sm:w-44 sm:h-40 mx-auto drop-shadow-lg float-cute">
-                    <rect x="64" y="14" width="48" height="28" rx="5" fill="#27272a" stroke="#52525b" stroke-width="1.5"/>
-                    <rect x="72" y="20" width="32" height="16" rx="2" fill="#f4f4f5"/>
-                    <rect x="22" y="48" width="176" height="98" rx="12" fill="#18181b" stroke="#09090b" stroke-width="2"/>
-                    <rect x="22" y="48" width="176" height="24" rx="10" fill="#d4d4d8"/>
-                    <text x="166" y="64" text-anchor="middle" fill="#18181b" font-size="8.5" font-weight="bold">X-A2</text>
-                    <circle cx="112" cy="102" r="36" fill="#27272a" stroke="#71717a" stroke-width="2"/>
-                    <circle cx="112" cy="102" r="24" fill="#09090b"/>
-                    <circle cx="112" cy="102" r="13" fill="#1e1b4b"/>
-                    <circle cx="107" cy="97" r="4" fill="rgba(255,255,255,0.75)"/>
+                    <rect x="64" y="12" width="48" height="28" rx="5" fill="#27272a" stroke="#52525b" stroke-width="1.5"/>
+                    <rect x="71" y="18" width="34" height="16" rx="2" fill="#f8fafc"/>
+                    <circle cx="80" cy="26" r="2.2" fill="#94a3b8"/>
+                    <circle cx="88" cy="26" r="2.2" fill="#94a3b8"/>
+                    <circle cx="96" cy="26" r="2.2" fill="#94a3b8"/>
+                    <rect x="20" y="46" width="180" height="102" rx="12" fill="#18181b" stroke="#09090b" stroke-width="2"/>
+                    <rect x="20" y="46" width="180" height="25" rx="10" fill="#d4d4d8"/>
+                    <rect x="52" y="41" width="18" height="6" rx="2" fill="#a1a1aa"/>
+                    <rect x="132" y="41" width="20" height="6" rx="2" fill="#a1a1aa"/>
+                    <text x="172" y="62" text-anchor="middle" fill="#18181b" font-size="8.5" font-weight="bold">X-A2</text>
+                    <circle cx="112" cy="103" r="37" fill="#27272a" stroke="#71717a" stroke-width="2"/>
+                    <circle cx="112" cy="103" r="25" fill="#09090b"/>
+                    <circle cx="112" cy="103" r="14" fill="#1e1b4b"/>
+                    <circle cx="106" cy="97" r="4.2" fill="rgba(255,255,255,0.75)"/>
                 </svg>`;
             }
 
-            // iPhone 5 (Classic silver & white back)
+            // 11. iPhone 5 (Classic silver aluminum & white glass back)
             if (cam.id === 'iphone5') {
                 return `
                 <svg viewBox="0 0 180 200" class="w-32 h-36 sm:w-36 sm:h-40 mx-auto drop-shadow-lg float-cute">
-                    <rect x="44" y="18" width="92" height="164" rx="16" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                    <rect x="44" y="16" width="92" height="168" rx="16" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
                     <rect x="52" y="42" width="76" height="116" fill="#f8fafc"/>
-                    <circle cx="62" cy="30" r="4" fill="#1e293b"/>
+                    <circle cx="62" cy="30" r="4.2" fill="#1e293b"/>
                     <circle cx="74" cy="30" r="2.2" fill="#fef08a"/>
-                    <path d="M90 86 C85 86 82 90 82 95 C82 100 86 105 90 105 C94 105 98 100 98 95 C98 90 95 86 90 86 Z" fill="#1e293b"/>
-                    <text x="90" y="138" text-anchor="middle" fill="#64748b" font-size="8" font-weight="bold">iPhone</text>
+                    <path d="M90 86 C85.5 86 82.5 90 82.5 95 C82.5 100.5 86 105 90 105 C94 105 97.5 100.5 97.5 95 C97.5 90 94.5 86 90 86 Z" fill="#1e293b"/>
+                    <text x="90" y="138" text-anchor="middle" fill="#64748b" font-size="8.5" font-weight="bold">iPhone</text>
                 </svg>`;
             }
 
-            // Boxy classic compacts (a640, exz80, a580, coolpixl23, coolpixs3300)
+            // Boxy / horizontal compact cameras (A640, EX Z80, A580, Coolpix L23, Coolpix S3300)
             const boxyIds = ['a640', 'exz80', 'a580', 'coolpixl23', 'coolpixs3300'];
             if (boxyIds.includes(cam.id)) {
                 const isLightBody = ['a580', 'exz80', 'coolpixl23', 'coolpixs3300'].includes(cam.id);
                 const labelFill = isLightBody ? '#1e293b' : '#ffffff';
+                const topBrand = cam.id.startsWith('coolpix') ? 'Nikon' : (cam.id === 'exz80' ? 'CASIO' : 'Canon');
+                const modelBadge = cam.id === 'coolpixl23' ? 'COOLPIX' : (cam.id === 'coolpixs3300' ? 'COOLPIX' : (cam.id === 'exz80' ? 'EXILIM' : cam.name.replace('CANON ', '')));
                 return `
                 <svg viewBox="0 0 220 175" class="w-40 h-36 sm:w-44 sm:h-40 mx-auto drop-shadow-lg float-cute">
                     <defs>
                         <linearGradient id="boxyGrad_${cam.id}" x1="0" y1="0" x2="1" y2="1">
                             <stop offset="0%" stop-color="${cam.colorHex}"/>
-                            <stop offset="100%" stop-color="#18181b" stop-opacity="0.35"/>
+                            <stop offset="100%" stop-color="#18181b" stop-opacity="0.32"/>
                         </linearGradient>
                     </defs>
                     <rect x="20" y="38" width="180" height="98" rx="14" fill="url(#boxyGrad_${cam.id})" stroke="#64748b" stroke-width="1.8"/>
                     <rect x="64" y="33" width="22" height="6" rx="2" fill="#d4d4d8"/>
                     <rect x="148" y="48" width="22" height="10" rx="2" fill="#f8fafc" stroke="#94a3b8"/>
-                    <text x="58" y="64" text-anchor="middle" fill="${labelFill}" font-weight="bold" font-size="10">${cam.name.split(' ')[0]}</text>
+                    <text x="58" y="62" text-anchor="middle" fill="${labelFill}" font-weight="bold" font-size="10">${topBrand}</text>
+                    <text x="58" y="76" text-anchor="middle" fill="${labelFill}" font-size="7.5" opacity="0.85">${modelBadge}</text>
                     <circle cx="128" cy="90" r="35" fill="#e4e4e7" stroke="#52525b" stroke-width="2"/>
                     <circle cx="128" cy="90" r="24" fill="#27272a"/>
                     <circle cx="128" cy="90" r="14" fill="#09090b"/>
-                    <circle cx="123" cy="85" r="3.5" fill="rgba(255,255,255,0.75)"/>
+                    <circle cx="122" cy="84" r="3.8" fill="rgba(255,255,255,0.75)"/>
                 </svg>`;
             }
 
@@ -1298,22 +1365,23 @@
             const isDarkBg = ['ixus80', 'ixus120', 'ixy3', 'ixy50s'].includes(cam.id);
             const brandColor = isDarkBg ? '#ffffff' : '#1e293b';
             const subColor = isDarkBg ? '#f5d0c5' : '#475569';
+            const shortName = cam.name.replace('CANON ', '');
             return `
             <svg viewBox="0 0 200 200" class="w-36 h-36 sm:w-40 sm:h-40 mx-auto drop-shadow-lg float-cute">
                 <defs>
                     <linearGradient id="slimGrad_${cam.id}" x1="0" y1="0" x2="1" y2="1">
                         <stop offset="0%" stop-color="${cam.colorHex}"/>
-                        <stop offset="100%" stop-color="#0f172a" stop-opacity="0.28"/>
+                        <stop offset="100%" stop-color="#0f172a" stop-opacity="0.26"/>
                     </linearGradient>
                 </defs>
                 <g transform="rotate(12 100 100)">
                     <rect x="50" y="24" width="100" height="152" rx="16" fill="url(#slimGrad_${cam.id})" stroke="#64748b" stroke-width="1.8"/>
-                    <text x="100" y="55" text-anchor="middle" fill="${brandColor}" font-family="serif" font-weight="bold" font-size="12">Canon</text>
-                    <text x="100" y="70" text-anchor="middle" fill="${subColor}" font-size="7.5" font-weight="bold">${cam.name.replace('CANON ', '')}</text>
+                    <text x="100" y="54" text-anchor="middle" fill="${brandColor}" font-family="serif" font-weight="bold" font-size="12">Canon</text>
+                    <text x="100" y="69" text-anchor="middle" fill="${subColor}" font-size="7.5" font-weight="bold">${shortName}</text>
                     <circle cx="100" cy="116" r="35" fill="#e4e4e7" stroke="#52525b" stroke-width="2"/>
                     <circle cx="100" cy="116" r="24" fill="#27272a"/>
                     <circle cx="100" cy="116" r="14" fill="#09090b"/>
-                    <circle cx="95" cy="111" r="4" fill="rgba(255,255,255,0.75)"/>
+                    <circle cx="94" cy="110" r="4" fill="rgba(255,255,255,0.75)"/>
                     <rect x="132" y="132" width="7" height="22" rx="2" fill="#f8fafc"/>
                 </g>
             </svg>`;
@@ -1830,13 +1898,9 @@
             };
 
             bookings.unshift(newBooking);
-            saveBookings();
+            persistNewBooking(newBooking);
 
-            renderAvailabilityCalendar();
-            renderSelectedCameraQueues();
-            renderHistoryTable();
-            renderCatalog();
-            updateBookingCalculation();
+            refreshAllRealtimeViews();
 
             openReceiptModal(newBooking);
             showToast(`จองคิว ${cam.name} สำเร็จแล้ว! (#${newBooking.id})`);
@@ -2001,23 +2065,15 @@
             const target = bookings.find(b => b.id === bookingId);
             if (!target) return;
             target.status = newStatus;
-            saveBookings();
-            renderHistoryTable();
-            renderAvailabilityCalendar();
-            renderSelectedCameraQueues();
-            renderCatalog();
-            updateBookingCalculation();
+            persistBookingUpdate(target);
+            refreshAllRealtimeViews();
             showToast(`อัปเดตสถานะคิว #${bookingId} เรียบร้อยแล้ว`);
         }
 
         function deleteBookingRecord(bookingId) {
             bookings = bookings.filter(b => b.id !== bookingId);
-            saveBookings();
-            renderHistoryTable();
-            renderAvailabilityCalendar();
-            renderSelectedCameraQueues();
-            renderCatalog();
-            updateBookingCalculation();
+            persistBookingDelete(bookingId);
+            refreshAllRealtimeViews();
             showToast(`ลบรายการ #${bookingId} แล้ว`);
         }
 
@@ -2114,6 +2170,8 @@
             renderAvailabilityCalendar();
             renderSelectedCameraQueues();
             renderHistoryTable();
+
+            initRealtimeFirestore();
         }
 
         window.onload = initApp;
