@@ -1023,93 +1023,7 @@
             }
         }
 
-        async function initRealtimeFirestore() {
-            setLiveSyncBadge('connecting', 'กำลังเชื่อมต่อ Firestore (jiwliwcamera-ca89d)...');
-
-            try {
-                const appMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
-                const authMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
-                const fsMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
-
-                firestoreSdk = {
-                    collection: fsMod.collection,
-                    doc: fsMod.doc,
-                    addDoc: fsMod.addDoc,
-                    updateDoc: fsMod.updateDoc,
-                    deleteDoc: fsMod.deleteDoc,
-                    onSnapshot: fsMod.onSnapshot
-                };
-
-                const app = appMod.initializeApp(USER_FIREBASE_CONFIG);
-                firestoreAuth = authMod.getAuth(app);
-                firestoreDb = fsMod.getFirestore(app);
-
-                try {
-                    await authMod.signInAnonymously(firestoreAuth);
-                    firestoreUser = firestoreAuth.currentUser;
-                } catch (authErr) {
-                    console.warn('Anonymous auth fallback (proceeding with Firestore rules):', authErr);
-                }
-
-                firestoreBookingsCol = firestoreSdk.collection(firestoreDb, FIRESTORE_COLLECTION_NAME);
-                isCloudSyncActive = true;
-                setLiveSyncBadge('live', 'ซิงก์คิวแบบเรียลไทม์ข้ามทุกเครื่องแล้ว (jiwliwcamera-ca89d)');
-
-                if (unsubscribeBookingsListener) {
-                    unsubscribeBookingsListener();
-                }
-
-                unsubscribeBookingsListener = firestoreSdk.onSnapshot(
-                    firestoreBookingsCol,
-                    async (snapshot) => {
-                        if (snapshot.empty && !isSeedingDefaults) {
-                            isSeedingDefaults = true;
-                            const defaults = createDefaultBookings();
-                            bookings = defaults;
-                            saveBookingsToLocal();
-                            refreshAllRealtimeViews();
-                            for (const item of defaults) {
-                                try {
-                                    const createdRef = await firestoreSdk.addDoc(firestoreBookingsCol, item);
-                                    item.firestoreDocId = createdRef.id;
-                                } catch (seedErr) {
-                                    console.warn('Seed item skipped:', seedErr);
-                                }
-                            }
-                            saveBookingsToLocal();
-                            isSeedingDefaults = false;
-                            return;
-                        }
-
-                        const cloudItems = [];
-                        snapshot.forEach((docSnap) => {
-                            const data = docSnap.data();
-                            if (data && data.id) {
-                                cloudItems.push({
-                                    ...data,
-                                    firestoreDocId: docSnap.id
-                                });
-                            }
-                        });
-
-                        cloudItems.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-                        bookings = cloudItems;
-                        saveBookingsToLocal();
-                        refreshAllRealtimeViews();
-                    },
-                    (err) => {
-                        console.warn('Firestore snapshot listener error:', err);
-                        isCloudSyncActive = false;
-                        setLiveSyncBadge('fallback', 'โหมดสำรองในเครื่อง (ตรวจสอบ Firestore Rules ของ jiwliwcamera-ca89d)');
-                    }
-                );
-            } catch (err) {
-                console.warn('Firebase initialization error, using local fallback:', err);
-                isCloudSyncActive = false;
-                setLiveSyncBadge('fallback', 'โหมดสำรองในเครื่อง (ไม่สามารถเชื่อมต่อ Firestore ได้ชั่วคราว)');
-            }
-        }
-
+        
         function resetDemoBookings() {
             bookings = createDefaultBookings();
             saveBookingsToLocal();
@@ -2168,6 +2082,66 @@
         // ==================================================================
         // 12. INITIALIZATION
         // ==================================================================
+        function setSyncBadge(text, isLive = false, isError = false) {
+  const badge =
+    document.getElementById('syncStatusBadge') ||
+    document.querySelector('[data-sync-badge]') ||
+    Array.from(document.querySelectorAll('span, div, p')).find(el =>
+      el.children.length === 0 && /โหมดทดลองในเครื่อง|ซิงก์|Firebase/i.test(el.textContent || '')
+    );
+
+  if (!badge) return;
+  badge.textContent = text;
+  if (isLive) {
+    badge.style.background = '#dcfce7';
+    badge.style.color = '#166534';
+  } else if (isError) {
+    badge.style.background = '#fee2e2';
+    badge.style.color = '#991b1b';
+  }
+}
+
+async function initRealtimeFirestore(onBookingsChange) {
+  setSyncBadge('กำลังเชื่อมต่อ Firebase...', false, false);
+
+  try {
+    const [
+      { initializeApp, getApps, getApp },
+      { getAuth, signInAnonymously },
+      { getFirestore, collection, onSnapshot }
+    ] = await Promise.all([
+      import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
+      import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
+    ]);
+
+    const app = getApps().length ? getApp() : initializeApp(USER_FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    await signInAnonymously(auth);
+
+    const colRef = collection(db, FIRESTORE_COLLECTION_NAME);
+    setSyncBadge('เชื่อมต่อ Firebase สำเร็จ (กำลังซิงก์)', true, false);
+
+    return onSnapshot(
+      colRef,
+      (snapshot) => {
+        const items = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        setSyncBadge(`ซิงก์เรียลไทม์แล้ว (${items.length} คิว)`, true, false);
+        if (typeof onBookingsChange === 'function') {
+          onBookingsChange(items);
+        }
+      },
+      (err) => {
+        setSyncBadge(`Firestore Error: ${err.code || err.message}`, false, true);
+      }
+    );
+  } catch (err) {
+    setSyncBadge(`Auth/SDK Error: ${err.code || err.message}`, false, true);
+  }
+}
         function applyRealtimeBookings(items) {
   bookings = Array.isArray(items) ? items : [];
   if (typeof updateHistoryBadge === 'function') updateHistoryBadge();
