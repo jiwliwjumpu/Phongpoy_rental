@@ -165,26 +165,30 @@
             <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
                 <span id="live-sync-status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 shadow-2xs">
                     <span id="live-sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                    <span id="live-sync-label">โหมดทดลองในเครื่อง (เพิ่ม Firebase Config เพื่อซิงก์ข้ามเครื่องสด)</span>
+                    <span id="live-sync-label">กำลังเชื่อมต่อ Firestore (jiwliwcamera-ca89d)...</span>
                 </span>
+                <button type="button" id="reconnect-sync-btn" onclick="initRealtimeFirestore(true)"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 hover:bg-pink-50 text-pink-700 border border-pink-200 shadow-2xs transition cursor-pointer">
+                    ⚡ ซิงก์ใหม่
+                </button>
             </div>
 
             <!-- Navigation Tabs -->
             <nav aria-label="เมนูหลัก" class="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-                <button onclick="switchTab('catalog')" id="tab-catalog"
+                <button type="button" onclick="switchTab('catalog')" id="tab-catalog"
                     class="nav-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-gradient-to-r from-pink-500 to-rose-400 text-white shadow-md shadow-pink-300/50">
                     📷 รุ่นกล้อง & เรทราคา (25 รุ่น)
                 </button>
-                <button onclick="switchTab('booking')" id="tab-booking"
+                <button type="button" onclick="switchTab('booking')" id="tab-booking"
                     class="nav-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/85 text-pink-800 border border-pink-200 hover:bg-pink-50">
                     🗓️ จองคิว & เช็กคิวว่างเรียลไทม์
                 </button>
-                <button onclick="switchTab('history')" id="tab-history"
+                <button type="button" onclick="switchTab('history')" id="tab-history"
                     class="nav-tab px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/85 text-pink-800 border border-pink-200 hover:bg-pink-50 flex items-center gap-1.5">
                     <span>📜 ประวัติการจอง</span>
                     <span id="history-count-badge" class="px-2 py-0.5 text-[11px] rounded-full bg-pink-100 text-pink-700 font-bold">0</span>
                 </button>
-                <button onclick="openQuizModal()"
+                <button type="button" onclick="openQuizModal()"
                     class="px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-gradient-to-r from-purple-400 to-pink-400 text-white shadow-sm hover:opacity-95">
                     🔮 ควิซค้นหากล้องที่ใช่
                 </button>
@@ -206,23 +210,23 @@
                 </div>
 
                 <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
-                    <button onclick="filterCatalog('all')" id="filter-all"
+                    <button type="button" onclick="filterCatalog('all')" id="filter-all"
                         class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs cursor-pointer bg-pink-500 text-white font-medium shadow-xs">
                         ทั้งหมด (25)
                     </button>
-                    <button onclick="filterCatalog('ixus-ixy')" id="filter-ixus-ixy"
+                    <button type="button" onclick="filterCatalog('ixus-ixy')" id="filter-ixus-ixy"
                         class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs cursor-pointer bg-white text-gray-600 border border-pink-200 hover:bg-pink-50">
                         Canon IXY / IXUS (16)
                     </button>
-                    <button onclick="filterCatalog('powershot')" id="filter-powershot"
+                    <button type="button" onclick="filterCatalog('powershot')" id="filter-powershot"
                         class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs cursor-pointer bg-white text-gray-600 border border-pink-200 hover:bg-pink-50">
                         PowerShot (2)
                     </button>
-                    <button onclick="filterCatalog('nikon-casio-iphone')" id="filter-nikon-casio-iphone"
+                    <button type="button" onclick="filterCatalog('nikon-casio-iphone')" id="filter-nikon-casio-iphone"
                         class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs cursor-pointer bg-white text-gray-600 border border-pink-200 hover:bg-pink-50">
                         Nikon / Casio / iPhone (5)
                     </button>
-                    <button onclick="filterCatalog('ricoh-fuji')" id="filter-ricoh-fuji"
+                    <button type="button" onclick="filterCatalog('ricoh-fuji')" id="filter-ricoh-fuji"
                         class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs cursor-pointer bg-white text-gray-600 border border-pink-200 hover:bg-pink-50">
                         Ricoh / Fuji (2)
                     </button>
@@ -276,7 +280,7 @@
                             </div>
 
                             <div id="custom-days-wrapper" class="hidden pt-1">
-                                <label id="custom-days-label" class="block text-xs font-medium text-pink-700 mb-1">
+                                <label id="custom-days-label" for="book-custom-days" class="block text-xs font-medium text-pink-700 mb-1">
                                     จำนวนวันเช่า (4 วันขึ้นไป)
                                 </label>
                                 <input id="book-custom-days" type="number" min="4" max="30" value="4" onchange="updateBookingCalculation()" oninput="updateBookingCalculation()"
@@ -285,12 +289,12 @@
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                                 <div>
-                                    <label class="block text-xs font-medium text-gray-600 mb-1">วันที่รับกล้อง</label>
+                                    <label for="book-pickup-date" class="block text-xs font-medium text-gray-600 mb-1">วันที่รับกล้อง</label>
                                     <input id="book-pickup-date" type="date" required onchange="updateBookingCalculation(); renderAvailabilityCalendar();"
                                         class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-pink-400">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-medium text-gray-600 mb-1">เวลารับกล้อง</label>
+                                    <label for="book-pickup-time" class="block text-xs font-medium text-gray-600 mb-1">เวลารับกล้อง</label>
                                     <input id="book-pickup-time" type="time" required onchange="updateBookingCalculation()"
                                         class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-pink-400">
                                 </div>
@@ -324,12 +328,12 @@
                             <label class="block text-sm font-semibold text-gray-700">3. ข้อมูลผู้จองคิว 💌</label>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
-                                    <label class="block text-xs text-gray-600 mb-1">ชื่อ-นามสกุล หรือชื่อเล่น *</label>
+                                    <label for="book-name" class="block text-xs text-gray-600 mb-1">ชื่อ-นามสกุล หรือชื่อเล่น *</label>
                                     <input id="book-name" type="text" required placeholder="เช่น น้องปอย / พิมพ์ชนก"
                                         class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-pink-400">
                                 </div>
                                 <div>
-                                    <label class="block text-xs text-gray-600 mb-1">เบอร์โทรศัพท์ *</label>
+                                    <label for="book-phone" class="block text-xs text-gray-600 mb-1">เบอร์โทรศัพท์ *</label>
                                     <input id="book-phone" type="tel" required placeholder="08x-xxx-xxxx"
                                         class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-pink-400">
                                 </div>
@@ -337,12 +341,12 @@
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
-                                    <label class="block text-xs text-gray-600 mb-1">IG / LINE ID สำหรับส่งคิว</label>
+                                    <label for="book-social" class="block text-xs text-gray-600 mb-1">IG / LINE ID สำหรับส่งคิว</label>
                                     <input id="book-social" type="text" placeholder="@ig_ของฉัน หรือ LINE ID"
                                         class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-pink-400">
                                 </div>
                                 <div>
-                                    <label class="block text-xs text-gray-600 mb-1">วิธีรับ-คืนกล้อง</label>
+                                    <label for="book-delivery" class="block text-xs text-gray-600 mb-1">วิธีรับ-คืนกล้อง</label>
                                     <select id="book-delivery" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-pink-400">
                                         <option value="นัดรับตามจุด / BTS / MRT">นัดรับตามจุด / BTS / MRT</option>
                                         <option value="ส่งไรเดอร์ (Lalamove / Grab)">ส่งไรเดอร์ (Lalamove / Grab)</option>
@@ -352,7 +356,7 @@
                             </div>
 
                             <div>
-                                <label class="block text-xs text-gray-600 mb-1">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
+                                <label for="book-note" class="block text-xs text-gray-600 mb-1">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
                                 <input id="book-note" type="text" placeholder="เช่น ขอสายคล้องข้อมือสีชมพู / แนะนำทริคเปิดแฟลช"
                                     class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:border-pink-400">
                             </div>
@@ -408,16 +412,16 @@
                 <div class="y2k-window-header px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="text-sm font-bold text-pink-800">📜 ประวัติการจองคิวทั้งหมด</span>
-                        <span id="history-mode-note" class="text-xs text-pink-500">(บันทึกในเครื่อง • เชื่อม Firebase จะซิงก์ทุกเครื่องอัตโนมัติ)</span>
+                        <span id="history-mode-note" class="text-xs text-pink-500">(ซิงก์คิวแบบเรียลไทม์ข้ามทุกเครื่องผ่าน Firestore: jiwliwcamera-ca89d)</span>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
-                        <select id="history-camera-filter" onchange="renderHistoryTable()"
+                        <select id="history-camera-filter" aria-label="กรองตามรุ่นกล้อง" onchange="renderHistoryTable()"
                             class="px-3 py-1.5 rounded-xl border border-pink-200 bg-white text-xs sm:text-sm focus:outline-none max-w-[210px]">
                             <!-- Populated via JS -->
                         </select>
 
-                        <select id="history-status-filter" onchange="renderHistoryTable()"
+                        <select id="history-status-filter" aria-label="กรองตามสถานะคิว" onchange="renderHistoryTable()"
                             class="px-3 py-1.5 rounded-xl border border-pink-200 bg-white text-xs sm:text-sm focus:outline-none">
                             <option value="all">ทุกสถานะ</option>
                             <option value="confirmed">จองคิวแล้ว</option>
@@ -425,9 +429,9 @@
                             <option value="cancelled">ยกเลิกคิว</option>
                         </select>
 
-                        <button onclick="resetDemoBookings()"
+                        <button type="button" onclick="resetDemoBookings()"
                             class="px-3 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-700 text-xs font-semibold transition cursor-pointer">
-                            🔄 รีเซ็ตคิวตัวอย่าง
+                            🔄 ล้างคิวทั้งหมด / รีเซ็ตว่าง
                         </button>
                     </div>
                 </div>
@@ -447,7 +451,7 @@
         <div class="y2k-window max-w-md w-full overflow-hidden">
             <div class="y2k-window-header px-4 py-3 flex items-center justify-between">
                 <span class="text-xs sm:text-sm font-bold text-pink-800">🎀 ใบจองคิวกล้องดิจิตอล — PHONGPOY RENTAL</span>
-                <button onclick="closeReceiptModal()" class="w-7 h-7 rounded-full bg-white text-pink-600 font-bold text-xs hover:bg-pink-100 cursor-pointer">✕</button>
+                <button type="button" onclick="closeReceiptModal()" class="w-7 h-7 rounded-full bg-white text-pink-600 font-bold text-xs hover:bg-pink-100 cursor-pointer">✕</button>
             </div>
 
             <div class="p-5 space-y-4">
@@ -456,11 +460,11 @@
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-2.5">
-                    <button onclick="copyReceiptText()"
+                    <button type="button" onclick="copyReceiptText()"
                         class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-rose-400 text-white font-semibold text-xs sm:text-sm shadow-sm hover:opacity-95 cursor-pointer">
                         📋 คัดลอกข้อความส่งร้าน (LINE / IG)
                     </button>
-                    <button onclick="closeReceiptModal(); switchTab('history');"
+                    <button type="button" onclick="closeReceiptModal(); switchTab('history');"
                         class="py-2.5 px-4 rounded-xl bg-pink-100 text-pink-800 font-semibold text-xs sm:text-sm hover:bg-pink-200 cursor-pointer">
                         ดูประวัติการจอง
                     </button>
@@ -476,7 +480,7 @@
         <div class="y2k-window max-w-lg w-full overflow-hidden">
             <div class="y2k-window-header px-4 py-3 flex items-center justify-between">
                 <span class="text-xs sm:text-sm font-bold text-pink-800">🔮 ควิซค้นหากล้องดิจิตอลที่ใช่สำหรับคุณ</span>
-                <button onclick="closeQuizModal()" class="w-7 h-7 rounded-full bg-white text-pink-600 font-bold text-xs hover:bg-pink-100 cursor-pointer">✕</button>
+                <button type="button" onclick="closeQuizModal()" class="w-7 h-7 rounded-full bg-white text-pink-600 font-bold text-xs hover:bg-pink-100 cursor-pointer">✕</button>
             </div>
 
             <div id="quiz-body" class="p-5 space-y-4 max-h-[80vh] overflow-y-auto y2k-scroll">
@@ -842,43 +846,44 @@
         // Firestore live sync state
         let firestoreDb = null;
         let firestoreAuth = null;
-        let firestoreUser = null;
         let firestoreBookingsCol = null;
         let firestoreSdk = null;
         let unsubscribeBookingsListener = null;
         let isCloudSyncActive = false;
-        let isSeedingDefaults = false;
+
+        function getBookingDocRef(bookingObjOrId) {
+            if (!firestoreDb || !firestoreSdk) return null;
+            const idStr = typeof bookingObjOrId === 'string'
+                ? bookingObjOrId
+                : (bookingObjOrId?.id || bookingObjOrId?.firestoreDocId);
+            if (!idStr) return null;
+            return firestoreSdk.doc(firestoreDb, FIRESTORE_COLLECTION_NAME, idStr);
+        }
 
         function getRelativeDateStr(offsetDays) {
             const d = new Date();
             d.setDate(d.getDate() + offsetDays);
-            return d.toISOString().split('T')[0];
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
         }
 
-        function createDefaultBookings() {
-            return [
-                {
-                    id: 'PP-2001',
-                    cameraId: 'ixy510',
-                    cameraName: 'CANON IXY 510 IS',
-                    packageId: '1d',
-                    packageLabel: '1 วัน (รายวัน)',
-                    flashAddon: false,
-                    pickupDate: getRelativeDateStr(1),
-                    pickupTime: '10:00',
-                    returnDate: getRelativeDateStr(2),
-                    returnTime: '10:00',
-                    price: 270,
-                    customerName: 'น้องมายด์',
-                    phone: '081-234-5678',
-                    social: '@mindy.y2k',
-                    delivery: 'นัดรับตามจุด / BTS / MRT',
-                    note: 'ไปถ่ายคาเฟ่ริมแม่น้ำ',
-                    status: 'confirmed',
-                    createdAt: new Date().toISOString()
-                }
-        
-              function loadBookings() {
+        function formatLocalDateStr(dateObj) {
+            const year = dateObj.getFullYear();
+            const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const day = String(dateObj.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function updateHistoryBadge() {
+            const badge = document.getElementById('history-count-badge');
+            if (badge) {
+                badge.textContent = String(bookings.length);
+            }
+        }
+
+        function loadBookings() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
@@ -892,7 +897,7 @@
             } catch (err) {
                 console.warn('Storage read fallback:', err);
             }
-            bookings = createDefaultBookings();
+            bookings = [];
             saveBookingsToLocal();
         }
 
@@ -939,13 +944,15 @@
 
         async function persistNewBooking(newBooking) {
             saveBookingsToLocal();
-            if (isCloudSyncActive && firestoreBookingsCol && firestoreSdk) {
+            if (isCloudSyncActive && firestoreDb && firestoreSdk) {
                 try {
-                    const docRef = await firestoreSdk.addDoc(firestoreBookingsCol, newBooking);
-                    newBooking.firestoreDocId = docRef.id;
+                    const docRef = getBookingDocRef(newBooking);
+                    const payload = { ...newBooking, firestoreDocId: newBooking.id };
+                    await firestoreSdk.setDoc(docRef, payload, { merge: true });
+                    newBooking.firestoreDocId = newBooking.id;
                     saveBookingsToLocal();
                 } catch (err) {
-                    console.warn('Firestore addDoc failed, kept in local cache:', err);
+                    console.warn('Firestore setDoc failed, kept in local cache:', err);
                     showToast('บันทึกในเครื่องแล้ว (ขัดข้องชั่วคราวในการส่งขึ้น Firestore)', '⚠️');
                 }
             }
@@ -953,51 +960,138 @@
 
         async function persistBookingUpdate(bookingObj) {
             saveBookingsToLocal();
-            if (isCloudSyncActive && firestoreBookingsCol && firestoreSdk) {
+            if (isCloudSyncActive && firestoreDb && firestoreSdk) {
                 try {
-                    const targetDocId = bookingObj.firestoreDocId || bookingObj.id;
-                    await firestoreSdk.updateDoc(
-                        firestoreSdk.doc(firestoreDb, FIRESTORE_COLLECTION_NAME, targetDocId),
-                        { status: bookingObj.status }
-                    );
+                    const docRef = getBookingDocRef(bookingObj);
+                    if (docRef) {
+                        await firestoreSdk.setDoc(docRef, {
+                            ...bookingObj,
+                            firestoreDocId: bookingObj.id,
+                            status: bookingObj.status
+                        }, { merge: true });
+                    }
                 } catch (err) {
-                    console.warn('Firestore updateDoc failed:', err);
+                    console.warn('Firestore update failed:', err);
                 }
             }
         }
 
         async function persistBookingDelete(bookingId) {
-            const removed = bookings.find(b => b.id === bookingId);
             saveBookingsToLocal();
-            if (isCloudSyncActive && firestoreBookingsCol && firestoreSdk && removed) {
+            if (isCloudSyncActive && firestoreDb && firestoreSdk) {
                 try {
-                    const targetDocId = removed.firestoreDocId || removed.id;
-                    await firestoreSdk.deleteDoc(
-                        firestoreSdk.doc(firestoreDb, FIRESTORE_COLLECTION_NAME, targetDocId)
-                    );
+                    const docRef = getBookingDocRef(bookingId);
+                    if (docRef) {
+                        await firestoreSdk.deleteDoc(docRef);
+                    }
                 } catch (err) {
                     console.warn('Firestore deleteDoc failed:', err);
                 }
             }
         }
 
-        
-        function resetDemoBookings() {
-            bookings = createDefaultBookings();
+        async function initRealtimeFirestore(manualTrigger = false) {
+            if (manualTrigger) {
+                showToast('กำลังเชื่อมต่อและซิงก์คิวกับ Firebase Firestore...', '⚡');
+            }
+            setLiveSyncBadge('connecting', 'กำลังเชื่อมต่อ Firestore (jiwliwcamera-ca89d)...');
+
+            try {
+                const appMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+                const authMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+                const fsMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+
+                firestoreSdk = {
+                    collection: fsMod.collection,
+                    doc: fsMod.doc,
+                    setDoc: fsMod.setDoc,
+                    deleteDoc: fsMod.deleteDoc,
+                    getDocs: fsMod.getDocs,
+                    onSnapshot: fsMod.onSnapshot
+                };
+
+                const app = appMod.initializeApp(USER_FIREBASE_CONFIG, 'phongpoy-realtime-app');
+                const auth = authMod.getAuth(app);
+                firestoreDb = fsMod.getFirestore(app);
+
+                try {
+                    await authMod.signInAnonymously(auth);
+                } catch (authErr) {
+                    console.warn('Anonymous auth fallback (proceeding with Firestore rules):', authErr);
+                }
+
+                firestoreBookingsCol = firestoreSdk.collection(firestoreDb, FIRESTORE_COLLECTION_NAME);
+                isCloudSyncActive = true;
+                setLiveSyncBadge('live', 'ซิงก์คิวแบบเรียลไทม์ข้ามทุกเครื่องแล้ว (jiwliwcamera-ca89d)');
+
+                if (unsubscribeBookingsListener) {
+                    unsubscribeBookingsListener();
+                }
+
+                unsubscribeBookingsListener = firestoreSdk.onSnapshot(
+                    firestoreBookingsCol,
+                    (snapshot) => {
+                        if (snapshot.empty) {
+                            bookings = [];
+                            saveBookingsToLocal();
+                            refreshAllRealtimeViews();
+                            if (manualTrigger) {
+                                showToast('ซิงก์ข้อมูลคิวข้ามเครื่องเรียบร้อยแล้ว ✨');
+                            }
+                            return;
+                        }
+
+                        const cloudItems = [];
+                        snapshot.forEach((docSnap) => {
+                            const data = docSnap.data();
+                            if (data && (data.id || docSnap.id)) {
+                                const canonicalId = data.id || docSnap.id;
+                                cloudItems.push({
+                                    ...data,
+                                    id: canonicalId,
+                                    firestoreDocId: docSnap.id
+                                });
+                            }
+                        });
+
+                        cloudItems.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+                        bookings = cloudItems;
+                        saveBookingsToLocal();
+                        refreshAllRealtimeViews();
+
+                        if (manualTrigger) {
+                            showToast('ซิงก์ข้อมูลคิวข้ามเครื่องเรียบร้อยแล้ว ✨');
+                        }
+                    },
+                    (err) => {
+                        console.warn('Firestore snapshot listener error:', err);
+                        isCloudSyncActive = false;
+                        setLiveSyncBadge('fallback', 'โหมดสำรองในเครื่อง (ตรวจสอบ Firestore Rules ของ jiwliwcamera-ca89d)');
+                    }
+                );
+            } catch (err) {
+                console.warn('Firebase initialization error, using local fallback:', err);
+                isCloudSyncActive = false;
+                setLiveSyncBadge('fallback', 'โหมดสำรองในเครื่อง (ไม่สามารถเชื่อมต่อ Firestore ได้ชั่วคราว)');
+            }
+        }
+
+        async function resetDemoBookings() {
+            bookings = [];
             saveBookingsToLocal();
             refreshAllRealtimeViews();
+
             if (isCloudSyncActive && firestoreBookingsCol && firestoreSdk) {
-                bookings.forEach(async (item) => {
-                    try {
-                        const ref = await firestoreSdk.addDoc(firestoreBookingsCol, item);
-                        item.firestoreDocId = ref.id;
-                        saveBookingsToLocal();
-                    } catch (e) {
-                        console.warn('Reset sync error:', e);
+                try {
+                    const snap = await firestoreSdk.getDocs(firestoreBookingsCol);
+                    for (const docSnap of snap.docs) {
+                        await firestoreSdk.deleteDoc(docSnap.ref);
                     }
-                });
+                } catch (e) {
+                    console.warn('Reset cloud clear error:', e);
+                }
             }
-            showToast('รีเซ็ตคิวตัวอย่างเรียบร้อยแล้ว ✨');
+            showToast('ล้างรายการคิวทั้งหมดเรียบร้อยแล้ว ✨');
         }
 
         // ==================================================================
@@ -1060,10 +1154,10 @@
         // 4. DATE/TIME, PRICING & REAL-TIME CONFLICT ENGINE
         // ==================================================================
         function getRentalDaysCount(pkgId, customDays = 4) {
-            if (pkgId === 'custom') return Math.max(4, parseInt(customDays) || 4);
+            if (pkgId === 'custom') return Math.max(4, parseInt(customDays, 10) || 4);
             if (pkgId === '2d') return 2;
             if (pkgId === '3d') return 3;
-            return 1; // 3h, 5h, 1d count as 1 day unit for daily flash add-on
+            return 1;
         }
 
         function calculateReturnDateTime(pickupDate, pickupTime, pkgId, customDays = 4) {
@@ -1078,7 +1172,7 @@
             const end = new Date(start.getTime());
             const pkg = PACKAGES.find(p => p.id === pkgId);
             if (pkgId === 'custom') {
-                end.setDate(end.getDate() + Math.max(4, parseInt(customDays) || 4));
+                end.setDate(end.getDate() + Math.max(4, parseInt(customDays, 10) || 4));
             } else if (pkg && pkg.hours) {
                 end.setHours(end.getHours() + pkg.hours);
             } else if (pkg && pkg.days) {
@@ -1087,7 +1181,7 @@
                 end.setDate(end.getDate() + 1);
             }
 
-            const retDate = end.toISOString().split('T')[0];
+            const retDate = formatLocalDateStr(end);
             const retTime = end.toTimeString().slice(0, 5);
             const thaiDate = end.toLocaleDateString('th-TH', {
                 weekday: 'short',
@@ -1108,7 +1202,7 @@
         function calculateBasePrice(camera, pkgId, customDays = 4) {
             if (!camera) return 0;
             if (pkgId === 'custom') {
-                const days = Math.max(4, parseInt(customDays) || 4);
+                const days = Math.max(4, parseInt(customDays, 10) || 4);
                 return camera.rates['3d'] + (days - 3) * (camera.extraDayRate || 180);
             }
             return camera.rates[pkgId] || camera.rates['1d'];
@@ -1551,7 +1645,10 @@
                 `;
             }).join('');
 
-            document.getElementById('custom-days-wrapper').classList.toggle('hidden', selectedPackageId !== 'custom');
+            const customWrapper = document.getElementById('custom-days-wrapper');
+            if (customWrapper) {
+                customWrapper.classList.toggle('hidden', selectedPackageId !== 'custom');
+            }
         }
 
         function renderSpecialCameraPerk() {
@@ -1756,9 +1853,9 @@
                 return;
             }
 
-            const pkgObj = PACKAGES.find(p => p.id === selectedPackageId);
+            const pkgObj = PACKAGES.find(p => p.id === selectedPackageId) || PACKAGES[2];
             let pkgLabel = selectedPackageId === 'custom'
-                ? `${customDays} วัน (รายวัน)`
+                ? `${Math.max(4, parseInt(customDays, 10) || 4)} วัน (รายวัน)`
                 : `${pkgObj.fullLabel} (${pkgObj.type})`;
 
             const flashActive = cam.id === 'fujixa2' && includeFujiFlashAddon;
@@ -1801,6 +1898,13 @@
         // ==================================================================
         // 9. BOOKING RECEIPT MODAL & COPY TO CLIPBOARD
         // ==================================================================
+        function openReceiptModalById(bookingId) {
+            const target = bookings.find(b => b.id === bookingId);
+            if (target) {
+                openReceiptModal(target);
+            }
+        }
+
         function openReceiptModal(booking) {
             const modal = document.getElementById('receipt-modal');
             const box = document.getElementById('receipt-card-content');
@@ -1894,7 +1998,7 @@
                     <div class="text-center py-10 space-y-2">
                         <div class="text-3xl">🌸</div>
                         <div class="text-sm font-semibold text-pink-800">ยังไม่มีรายการจองในหมวดนี้</div>
-                        <button onclick="switchTab('booking')" class="mt-2 px-4 py-2 rounded-full bg-pink-500 text-white text-xs font-semibold cursor-pointer">
+                        <button type="button" onclick="switchTab('booking')" class="mt-2 px-4 py-2 rounded-full bg-pink-500 text-white text-xs font-semibold cursor-pointer">
                             ไปจองคิวกล้องเลย
                         </button>
                     </div>
@@ -1929,21 +2033,21 @@
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <button onclick='openReceiptModal(${JSON.stringify(b)})'
+                            <button type="button" onclick="openReceiptModalById('${b.id}')"
                                 class="px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 text-xs font-semibold cursor-pointer">
                                 🧾 ใบจอง
                             </button>
                             ${b.status === 'confirmed' ? `
-                                <button onclick="updateBookingStatus('${b.id}', 'returned')"
+                                <button type="button" onclick="updateBookingStatus('${b.id}', 'returned')"
                                     class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold cursor-pointer">
                                     ✓ คืนกล้องแล้ว
                                 </button>
-                                <button onclick="updateBookingStatus('${b.id}', 'cancelled')"
+                                <button type="button" onclick="updateBookingStatus('${b.id}', 'cancelled')"
                                     class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold cursor-pointer">
                                     ✕ ยกเลิกคิว
                                 </button>
                             ` : ''}
-                            <button onclick="deleteBookingRecord('${b.id}')"
+                            <button type="button" onclick="deleteBookingRecord('${b.id}')"
                                 class="px-2.5 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs font-semibold cursor-pointer">
                                 ลบ
                             </button>
@@ -1995,7 +2099,7 @@
                 </p>
                 <div class="space-y-2">
                     ${choices.map(ch => `
-                        <button onclick="showQuizResult('${ch.id}')" class="w-full p-3 rounded-2xl bg-pink-50/80 hover:bg-pink-100 border border-pink-200 text-left transition cursor-pointer">
+                        <button type="button" onclick="showQuizResult('${ch.id}')" class="w-full p-3 rounded-2xl bg-pink-50/80 hover:bg-pink-100 border border-pink-200 text-left transition cursor-pointer">
                             <div class="text-xs sm:text-sm font-bold text-gray-900">${ch.title}</div>
                             <div class="text-[11px] text-pink-600 font-medium">${ch.sub}</div>
                         </button>
@@ -2022,10 +2126,10 @@
                     </div>
                 </div>
                 <div class="flex gap-2.5">
-                    <button onclick="openQuizModal()" class="px-4 py-2.5 rounded-xl bg-pink-100 text-pink-800 text-xs sm:text-sm font-semibold cursor-pointer">
+                    <button type="button" onclick="openQuizModal()" class="px-4 py-2.5 rounded-xl bg-pink-100 text-pink-800 text-xs sm:text-sm font-semibold cursor-pointer">
                         ทำควิซใหม่
                     </button>
-                    <button onclick="closeQuizModal(); selectCameraAndBook('${cam.id}');" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-rose-400 text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
+                    <button type="button" onclick="closeQuizModal(); selectCameraAndBook('${cam.id}');" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-rose-400 text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
                         จองคิว ${cam.name} เลย 💖
                     </button>
                 </div>
@@ -2040,112 +2144,33 @@
         // ==================================================================
         // 12. INITIALIZATION
         // ==================================================================
-        function setSyncBadge(text, isLive = false, isError = false) {
-  const wrap = document.getElementById('live-sync-status');
-  const dot = document.getElementById('live-sync-dot');
-  const label = document.getElementById('live-sync-label');
+        function initApp() {
+            loadBookings();
+            updateHistoryBadge();
+            populateHistoryCameraFilter();
 
-  if (label) {
-    label.textContent = text;
-  }
+            const dateInput = document.getElementById('book-pickup-date');
+            const timeInput = document.getElementById('book-pickup-time');
+            if (dateInput && !dateInput.value) {
+                dateInput.value = getRelativeDateStr(0);
+            }
+            if (timeInput && !timeInput.value) {
+                timeInput.value = '11:00';
+            }
 
-  if (dot) {
-    dot.className = isLive
-      ? 'w-2 h-2 rounded-full bg-emerald-500'
-      : isError
-      ? 'w-2 h-2 rounded-full bg-red-500'
-      : 'w-2 h-2 rounded-full bg-amber-400';
-  }
+            renderCatalog();
+            renderBookingCameraSelector();
+            renderPackageButtons();
+            renderSpecialCameraPerk();
+            updateBookingCalculation();
+            renderAvailabilityCalendar();
+            renderSelectedCameraQueues();
+            renderHistoryTable();
 
-  if (wrap) {
-    if (isLive) {
-      wrap.style.background = '#dcfce7';
-      wrap.style.color = '#166534';
-    } else if (isError) {
-      wrap.style.background = '#fee2e2';
-      wrap.style.color = '#991b1b';
-    }
-  }
-}
-
-async function initRealtimeFirestore(onBookingsChange) {
-  setSyncBadge('กำลังเชื่อมต่อ Firebase...', false, false);
-
-  try {
-    const [
-      { initializeApp, getApps, getApp },
-      { getAuth, signInAnonymously },
-      { getFirestore, collection, onSnapshot }
-    ] = await Promise.all([
-      import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
-      import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
-      import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
-    ]);
-
-    const app = getApps().length ? getApp() : initializeApp(USER_FIREBASE_CONFIG);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    await signInAnonymously(auth);
-
-    const colRef = collection(db, FIRESTORE_COLLECTION_NAME);
-    setSyncBadge('เชื่อมต่อ Firebase สำเร็จ (กำลังซิงก์)', true, false);
-
-    return onSnapshot(
-      colRef,
-      (snapshot) => {
-        const items = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-        setSyncBadge(`ซิงก์เรียลไทม์แล้ว (${items.length} คิว)`, true, false);
-        if (typeof onBookingsChange === 'function') {
-          onBookingsChange(items);
+            initRealtimeFirestore();
         }
-      },
-      (err) => {
-        setSyncBadge(`Firestore Error: ${err.code || err.message}`, false, true);
-      }
-    );
-  } catch (err) {
-    setSyncBadge(`Auth/SDK Error: ${err.code || err.message}`, false, true);
-  }
-}
-        function applyRealtimeBookings(items) {
-  bookings = Array.isArray(items) ? items : [];
-  if (typeof updateHistoryBadge === 'function') updateHistoryBadge();
-  if (typeof populateHistoryCameraFilter === 'function') populateHistoryCameraFilter();
-  if (typeof updateBookingCalculation === 'function') updateBookingCalculation();
-  if (typeof renderAvailabilityCalendar === 'function') renderAvailabilityCalendar();
-  if (typeof renderSelectedCameraQueues === 'function') renderSelectedCameraQueues();
-  if (typeof renderHistoryTable === 'function') renderHistoryTable();
-}
 
-function initApp() {
-  if (typeof loadBookings === 'function') loadBookings();
-  if (typeof updateHistoryBadge === 'function') updateHistoryBadge();
-  if (typeof populateHistoryCameraFilter === 'function') populateHistoryCameraFilter();
-
-  const dateInput = document.getElementById('book-pickup-date');
-  const timeInput = document.getElementById('book-pickup-time');
-  if (dateInput && !dateInput.value && typeof getRelativeDateStr === 'function') {
-    dateInput.value = getRelativeDateStr(0);
-  }
-  if (timeInput && !timeInput.value) {
-    timeInput.value = '11:00';
-  }
-
-  if (typeof renderCatalog === 'function') renderCatalog();
-  if (typeof renderBookingCameraSelector === 'function') renderBookingCameraSelector();
-  if (typeof renderPackageButtons === 'function') renderPackageButtons();
-  if (typeof renderSpecialCameraPerk === 'function') renderSpecialCameraPerk();
-  if (typeof updateBookingCalculation === 'function') updateBookingCalculation();
-  if (typeof renderAvailabilityCalendar === 'function') renderAvailabilityCalendar();
-  if (typeof renderSelectedCameraQueues === 'function') renderSelectedCameraQueues();
-  if (typeof renderHistoryTable === 'function') renderHistoryTable();
-
-  initRealtimeFirestore(applyRealtimeBookings);
-}
-
-window.onload = initApp;
+        window.addEventListener('DOMContentLoaded', initApp);
     </script>
 </body>
 </html>
