@@ -2083,21 +2083,30 @@
         // 12. INITIALIZATION
         // ==================================================================
         function setSyncBadge(text, isLive = false, isError = false) {
-  const badge =
-    document.getElementById('syncStatusBadge') ||
-    document.querySelector('[data-sync-badge]') ||
-    Array.from(document.querySelectorAll('span, div, p')).find(el =>
-      el.children.length === 0 && /โหมดทดลองในเครื่อง|ซิงก์|Firebase/i.test(el.textContent || '')
-    );
+  const wrap = document.getElementById('live-sync-status');
+  const dot = document.getElementById('live-sync-dot');
+  const label = document.getElementById('live-sync-label');
 
-  if (!badge) return;
-  badge.textContent = text;
-  if (isLive) {
-    badge.style.background = '#dcfce7';
-    badge.style.color = '#166534';
-  } else if (isError) {
-    badge.style.background = '#fee2e2';
-    badge.style.color = '#991b1b';
+  if (label) {
+    label.textContent = text;
+  }
+
+  if (dot) {
+    dot.className = isLive
+      ? 'w-2 h-2 rounded-full bg-emerald-500'
+      : isError
+      ? 'w-2 h-2 rounded-full bg-red-500'
+      : 'w-2 h-2 rounded-full bg-amber-400';
+  }
+
+  if (wrap) {
+    if (isLive) {
+      wrap.style.background = '#dcfce7';
+      wrap.style.color = '#166534';
+    } else if (isError) {
+      wrap.style.background = '#fee2e2';
+      wrap.style.color = '#991b1b';
+    }
   }
 }
 
