@@ -856,9 +856,70 @@
         }
 
         function createDefaultBookings() {
-            return []
+            return [
+                {
+                    id: 'PP-2001',
+                    cameraId: 'ixy510',
+                    cameraName: 'CANON IXY 510 IS',
+                    packageId: '1d',
+                    packageLabel: '1 วัน (รายวัน)',
+                    flashAddon: false,
+                    pickupDate: getRelativeDateStr(1),
+                    pickupTime: '10:00',
+                    returnDate: getRelativeDateStr(2),
+                    returnTime: '10:00',
+                    price: 270,
+                    customerName: 'น้องมายด์',
+                    phone: '081-234-5678',
+                    social: '@mindy.y2k',
+                    delivery: 'นัดรับตามจุด / BTS / MRT',
+                    note: 'ไปถ่ายคาเฟ่ริมแม่น้ำ',
+                    status: 'confirmed',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'PP-2002',
+                    cameraId: 'ricohgr3x',
+                    cameraName: 'RICOH GR IIIX URBAN EDITION',
+                    packageId: '1d',
+                    packageLabel: '1 วัน (รายวัน) • ฟรีแฟลช F1',
+                    flashAddon: false,
+                    pickupDate: getRelativeDateStr(0),
+                    pickupTime: '12:00',
+                    returnDate: getRelativeDateStr(1),
+                    returnTime: '12:00',
+                    price: 555,
+                    customerName: 'คุณพราว',
+                    phone: '089-876-5432',
+                    social: '@praww.snap',
+                    delivery: 'ส่งไรเดอร์ (Lalamove / Grab)',
+                    note: 'ขอแฟลช F1 ตามโปรโมชั่น',
+                    status: 'confirmed',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 'PP-2003',
+                    cameraId: 'fujixa2',
+                    cameraName: 'FUJI XA2',
+                    packageId: '2d',
+                    packageLabel: '2 วัน (รายวัน) + FLASH +50/DAY',
+                    flashAddon: true,
+                    pickupDate: getRelativeDateStr(2),
+                    pickupTime: '10:30',
+                    returnDate: getRelativeDateStr(4),
+                    returnTime: '10:30',
+                    price: 500,
+                    customerName: 'น้องใบเฟิร์น',
+                    phone: '086-555-1212',
+                    social: '@baifern.film',
+                    delivery: 'รับเองหน้าร้าน PHONGPOY',
+                    note: 'เพิ่มแฟลช 2 วัน (+100 บาท)',
+                    status: 'confirmed',
+                    createdAt: new Date().toISOString()
+                }
+            ];
+        }
                 
-
         function loadBookings() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
